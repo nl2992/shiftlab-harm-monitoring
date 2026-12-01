@@ -1,3 +1,4 @@
+\clearpage
 \appendix
 \section{Intervals for the gain across disagreement rates}
 
@@ -33,6 +34,41 @@ E & 0.02 & 4.5 (4.0--5.1) & 4.8 (4.2--5.4) & 5.3 (4.5--6.4) \\
 E & 0.05 & 2.5 (2.4--2.7) & 2.7 (2.5--2.9) & 2.7 (2.5--3.0) \\
 E & 0.10 & 2.7 (2.5--2.9) & 2.7 (2.6--2.8) & 2.7 (2.6--2.8) \\
 E & 0.20 & 2.5 (2.4--2.7) & 2.7 (2.6--2.8) & 2.7 (2.6--2.8) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Gain on the second generator}
+
+\begin{table}[!h]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{The gain on the second generator varies between blocks and mostly sits below $q/r$ per stream. Gated-to-uniform (no proxy) growth ratios with bootstrap $95\%$ intervals; settings $(\tau,\delta)$: G $(0.35,1.5)$, H $(0.40,0.75)$, I $(0.30,1.5)$, J $(0.40,1.5)$, where the deployed policy acts when $P\ge\tau$ and $\delta$ is the harm size. $\dagger$ more than $15\%$ from $q/r$ (shown for the first block); n.i., interval not identified.}
+\label{tab:gen2}
+\begin{tabular}{lrrcccc}
+\toprule
+ & & & \multicolumn{2}{c}{Per-stream stake} & \multicolumn{2}{c}{One stake per cell} \\
+Setting & $r$ & $q/r$ & first & second & first & second \\
+\midrule
+G & 0.02 & 10.1 & 8.4 (6.6--11.2)$^\dagger$ & 6.6 (5.3--8.7)$^\dagger$ & 13.8 (8.8--29.0)$^\dagger$ & 8.5 (6.2--13.4)$^\dagger$ \\
+G & 0.05 & 10.1 & 11.2 (9.0--14.7) & 7.8 (6.6--9.5)$^\dagger$ & 15.1 (10.9--24.7)$^\dagger$ & 8.8 (7.1--11.5) \\
+G & 0.10 & 10.0 & 10.1 (8.6--12.0) & 8.0 (7.1--9.2)$^\dagger$ & 10.9 (9.1--13.5) & 8.5 (7.3--10.0)$^\dagger$ \\
+G & 0.20 & 5.0 & 5.5 (4.9--6.2) & 4.6 (4.1--5.1) & 5.7 (5.0--6.6) & 4.7 (4.2--5.3) \\
+\addlinespace
+H & 0.02 & 8.4 & 5.0 (3.7--7.0)$^\dagger$ & 5.1 (4.0--6.7)$^\dagger$ & 9.6 (4.7--23.1) & 8.4 (4.9--17.6) \\
+H & 0.05 & 8.4 & 7.3 (5.7--9.5) & 5.1 (4.1--6.5)$^\dagger$ & 12.4 (7.8--19.8)$^\dagger$ & 6.3 (4.7--9.7)$^\dagger$ \\
+H & 0.10 & 8.4 & 8.8 (7.5--10.7) & 6.0 (5.0--7.4)$^\dagger$ & 12.2 (9.3--15.2)$^\dagger$ & 7.7 (5.8--11.2) \\
+H & 0.20 & 5.0 & 5.1 (4.5--6.0) & 4.0 (3.5--4.7)$^\dagger$ & 6.0 (4.9--7.2)$^\dagger$ & 4.4 (3.6--5.5) \\
+\addlinespace
+I & 0.02 & 13.0 & 4.0 (2.9--5.7)$^\dagger$ & 4.8 (3.5--6.8)$^\dagger$ & n.i. & 8.1 (4.1--24.6)$^\dagger$ \\
+I & 0.05 & 13.0 & 6.1 (4.5--9.1)$^\dagger$ & 4.9 (3.8--6.4)$^\dagger$ & n.i. & 9.3 (5.3--16.7)$^\dagger$ \\
+I & 0.10 & 10.0 & 6.7 (5.0--9.5)$^\dagger$ & 5.0 (3.9--6.7)$^\dagger$ & 11.6 (7.6--21.7)$^\dagger$ & 8.3 (5.9--13.0)$^\dagger$ \\
+I & 0.20 & 5.0 & 4.7 (3.8--6.0) & 3.2 (2.6--4.0)$^\dagger$ & 7.1 (5.1--11.0)$^\dagger$ & 4.2 (3.4--5.5)$^\dagger$ \\
+\addlinespace
+J & 0.02 & 8.4 & 8.6 (6.9--11.1) & 6.9 (5.8--8.5)$^\dagger$ & 10.9 (8.1--16.2)$^\dagger$ & 7.8 (6.2--10.4) \\
+J & 0.05 & 8.4 & 9.5 (8.2--11.2) & 7.6 (6.6--8.9) & 10.0 (8.5--12.1)$^\dagger$ & 7.9 (6.8--9.4) \\
+J & 0.10 & 8.4 & 8.8 (8.0--9.7) & 7.8 (7.1--8.6) & 8.8 (8.1--9.8) & 7.8 (7.1--8.7) \\
+J & 0.20 & 5.0 & 5.2 (4.9--5.6) & 4.8 (4.5--5.1) & 5.2 (4.9--5.6) & 4.8 (4.5--5.2) \\
 \bottomrule
 \end{tabular}
 \end{table}
