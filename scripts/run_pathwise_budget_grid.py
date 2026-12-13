@@ -2,6 +2,14 @@
 
 Usage: python scripts/run_pathwise_budget_grid.py --block dev --stage wp1
 Blocks and seeds are fixed in docs/pathwise_harm_budget/charter.md, Section 9.
+
+WP5 (stages ``null`` and ``confirm``) is gated on WP4. WP4 recorded NO-GO
+(docs/pathwise_harm_budget/phase_report.md), so these stages refuse to run unless
+``--descriptive`` is passed; the flag is written to the manifest, and results from such a run
+cannot reopen the gate. Example:
+
+    python scripts/run_pathwise_budget_grid.py --block null --stage null \
+        --frozen raea_b40_k50 --descriptive
 """
 
 from __future__ import annotations
@@ -20,6 +28,7 @@ import pandas as pd
 from shiftlab.dive import pathwise_budget as pb
 
 ROOT = Path(__file__).resolve().parents[1]
+WP4_GATE_PASSED = False  # docs/pathwise_harm_budget/phase_report.md: NO-GO at WP4
 BLOCKS = {
     "smoke": ("G1", range(65_000_000, 65_000_020)),
     "dev": ("G1", range(65_100_000, 65_100_100)),
@@ -41,6 +50,15 @@ ABLATIONS = {
     "raea_noreserve": pb.RAEAConfig(reserve=0.0),
     "raea_reserveonly": pb.RAEAConfig(growth=False),
 }
+
+
+def check_gate(stage: str, descriptive: bool) -> None:
+    """Refuse WP5 stages after a failed WP4 gate unless the run is labelled descriptive."""
+    if stage in {"null", "confirm"} and not WP4_GATE_PASSED and not descriptive:
+        raise SystemExit(
+            f"stage {stage!r} is gated on WP4, which recorded NO-GO; pass --descriptive to run "
+            "it as a descriptive (non-confirmatory) result"
+        )
 
 
 def arms_for(stage: str, frozen: str | None) -> list[pb.Arm]:
@@ -105,10 +123,16 @@ def main() -> None:
         required=True,
     )
     parser.add_argument("--frozen", help="RAEA configuration name frozen after WP4")
+    parser.add_argument(
+        "--descriptive",
+        action="store_true",
+        help="run a gated WP5 stage after the WP4 NO-GO; recorded in the manifest",
+    )
     parser.add_argument("--budgets", default="0.02,0.05,0.10,0.20")
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--chunk", type=int, default=100, help="streams per job")
     args = parser.parse_args()
+    check_gate(args.stage, args.descriptive)
     generator, seeds = BLOCKS[args.block]
     out = ROOT / "outputs" / "pathwise_budget" / f"{args.stage}_{args.block}"
     if out.exists() and any(out.iterdir()):
@@ -148,6 +172,8 @@ def main() -> None:
         "budgets": budgets,
         "arms": [a.name for a in arms],
         "frozen": args.frozen,
+        "descriptive": bool(args.descriptive),
+        "wp4_gate_passed": WP4_GATE_PASSED,
         "harm_mean": pb.HARM_MEAN,
         "alt_mean": pb.ALT_MEAN,
         "git_head": head,

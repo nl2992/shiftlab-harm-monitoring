@@ -22,8 +22,8 @@ Branch `paper3-pathwise-harm-budget`, based on `ffdbe5d` (PR #1 head). Records:
 | WP4 pre-screen | Passed (1.51x) | Gain attributable to the reserve alone |
 | WP4 development grid | **Failed** | Best +16 points in S3 at 5% (0.24 vs 0.08). Reserve-only: +12 in S3, but -16 / -34 / -12 in S5 at 2 / 5 / 10%. Growth-step configurations also lose 46 points in S1 (growth defect, point 3) |
 | WP4 misaligned onsets | **Failed** | Over 12 cells, `raea_b40_k50` is worse in 8 (largest loss -27), better in 3 (at most +7); reserve-only worse in 8 (largest loss -54) |
-| WP5 null calibration, confirmation | Not run | Gate not met |
-| WP6 real data, manuscript | Not run | Algorithm track stopped. The EIA prospective window also needs the raw archive, which is not on this machine |
+| WP5 null calibration, confirmation | Not run; runnable with `--descriptive` | Gate not met. `scripts/analyze_pathwise_null.py` applies the A3.3 Bonferroni bound |
+| WP6 real data, manuscript | Not run; runnable with `--descriptive` | Algorithm track stopped. `scripts/run_pathwise_budget_eia.py` needs the raw archive, which is not on this machine. Negative-result outline in `papers/paper3_pathwise_harm_budget/manuscript_outline.md` |
 
 ## What was learned
 

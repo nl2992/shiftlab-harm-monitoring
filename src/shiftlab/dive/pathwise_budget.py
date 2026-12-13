@@ -385,10 +385,11 @@ def replay(
     """Replay one arm on all streams. ``alt_mean`` is the frozen alternative mean of ``D`` on a
     disagreement used by the growth-based arms; it is fixed before any comparison."""
     n = streams.n
+    horizon = streams.disagreement.shape[1]  # T for the generators; any length for real paths
     val_a, val_c = streams.val_disagreement, streams.val_tariff
     c_bar = val_c.mean(axis=1)
     budget = (
-        budget_rate * c_bar * T
+        budget_rate * c_bar * horizon
     )  # B, as in replay_gated: pacer.target * len(events)
     q_fixed = _fixed_q(val_a, val_c, budget_rate)
     r_val = val_a.mean(axis=1)
@@ -400,18 +401,18 @@ def replay(
 
     if arm.engine not in ENGINES:
         raise ValueError("unknown engine")
-    process = _Mixture(n, STARTS if arm.engine == "started" else (0,))
+    process = _Mixture(n, tuple(range(0, horizon, 400)) if arm.engine == "started" else (0,))
     spent = np.zeros(n)
     labels = np.zeros(n, dtype=int)
     first_alarm = np.full(n, -1)
-    exhausted_at = np.full(n, T)
+    exhausted_at = np.full(n, horizon)
     stopped = np.zeros(n, dtype=bool)
     q_post_sum = np.zeros(n)
     q_post_count = np.zeros(n)
     dollars_at_alarm = np.full(n, np.nan)
-    q_path = np.zeros((n, T)) if record_q else None
-    queried_path = np.zeros((n, T), dtype=bool) if record_q else None
-    bet_path = np.zeros((n, T), dtype=bool) if record_q else None
+    q_path = np.zeros((n, horizon)) if record_q else None
+    queried_path = np.zeros((n, horizon), dtype=bool) if record_q else None
+    bet_path = np.zeros((n, horizon), dtype=bool) if record_q else None
 
     # Arm-specific predictable state
     p_alt = None
@@ -442,7 +443,7 @@ def replay(
     if arm.kind == "oracle":
         onset = streams.onset
         post = np.where(
-            np.arange(T)[None, :] >= np.where(onset < 0, T, onset)[:, None], 1.0, 0.0
+            np.arange(horizon)[None, :] >= np.where(onset < 0, horizon, onset)[:, None], 1.0, 0.0
         )
         need = (streams.rate * post * c_bar[:, None]).sum(axis=1)
         q_oracle = np.where(
@@ -466,7 +467,7 @@ def replay(
             lam0 = np.where(choice <= q_fixed + 1e-12, value, lam0)
         lam = lam0.copy()
 
-    for t in range(T):
+    for t in range(horizon):
         # ---- predictable decisions (use only arrays from events < t) ----
         log_e_prev = process.log_e(t)
         remaining = budget - spent
@@ -500,10 +501,10 @@ def replay(
         elif arm.kind == "oracle":
             q = q_oracle.copy()
             allow &= t >= np.where(
-                onset < 0, T, onset
+                onset < 0, horizon, onset
             )  # spends nothing before the true onset
         elif arm.kind == "raea":
-            progress = t / T
+            progress = t / horizon
             scheduled = np.zeros(n)
             for edge, level in RELEASE_SCHEDULE:
                 scheduled = np.where(progress >= edge, level, scheduled)
@@ -558,7 +559,7 @@ def replay(
         window_a[:, slot] = a_t
         if arm.kind == "raea":
             compensator += a_t * q * c_t * allow
-            envelope = budget * (t + 1) / T
+            envelope = budget * (t + 1) / horizon
             lam = np.maximum(
                 0.0, lam + cfg.dual_step * lam0 * (compensator - envelope) / budget
             )
@@ -570,7 +571,7 @@ def replay(
         np.divide(
             q_post_sum, q_post_count, out=np.full(n, np.nan), where=q_post_count > 0
         ),
-        process.log_e(T),
+        process.log_e(horizon),
         budget,
         dollars_at_alarm,
         q_path,
@@ -585,16 +586,17 @@ def replay(
 
 def stream_metrics(streams: Streams, result: ReplayResult) -> dict[str, np.ndarray]:
     onset = streams.onset
+    horizon = streams.disagreement.shape[1]
     alarm = result.first_alarm
     has_onset = onset >= 0
     alarmed = alarm >= 0
     detected = has_onset & alarmed & (alarm >= onset)
     false_alarm = alarmed & (~has_onset | (alarm < onset))
-    horizon_left = np.where(has_onset, T - onset, 0)
+    horizon_left = np.where(has_onset, horizon - onset, 0)
     restricted = np.where(detected, alarm - onset, horizon_left).astype(float)
     restricted = np.where(has_onset & ~false_alarm, restricted, np.nan)
-    end = np.where(alarmed, alarm + 1, T)
-    excess = np.clip(streams.expected - EPSILON, 0, None)
+    end = np.where(alarmed, alarm + 1, horizon)
+    excess = np.clip(np.nan_to_num(streams.expected, nan=0.0) - EPSILON, 0, None)  # unknown on real paths
     cum = np.concatenate([np.zeros((streams.n, 1)), np.cumsum(excess, axis=1)], axis=1)
     harm_exposure = cum[np.arange(streams.n), np.maximum(end, 0)]
     return {
@@ -605,7 +607,7 @@ def stream_metrics(streams: Streams, result: ReplayResult) -> dict[str, np.ndarr
         "labels": result.labels,
         "dollars": result.dollars,
         "budget": result.budget,
-        "monitored_fraction": result.exhausted_at / T,
+        "monitored_fraction": result.exhausted_at / horizon,
         "harm_exposure": harm_exposure,
         "q_mean_post_onset": result.q_mean_post_onset,
         "dollars_at_alarm": result.dollars_at_alarm,
