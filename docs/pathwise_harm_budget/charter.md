@@ -198,3 +198,29 @@ evidence). The score is predicted post-onset log-growth, `sum_{t >= 2400} g_t(q_
 registered harm mean 2.0, over the events where budget remains. **Pass rule:** some
 RAEA grid configuration scores at least 1.2 times the larger of fixed and paced. Otherwise,
 simplify once (reserve-only) and rescore; if that also fails, stop the algorithm track.
+
+**A3 (2026-12-13, WP4 grid running, no WP4 result opened).**
+1. *Freeze rule.* Among RAEA configurations meeting the WP4 gate, freeze the one with the
+   fewest components whose S3 detection at `b = 0.05` is within 3 points of the best
+   configuration. Component counts: `raea_reserveonly` (reserve with time and evidence
+   release, fixed `q`) 1; `raea_noreserve` (growth step and price) 2; `raea_timeonly`
+   (reserve, growth, price) 3; grid configurations (reserve, evidence release, growth, price)
+   4. Ties go to higher S3 detection, then smaller `beta`. If reserve-only is frozen, the growth
+   step and price are not part of any claim.
+2. *Misaligned-onset cells.* The release edges (0.50, 0.75, 0.90 T) and every G1 late onset
+   (2400 = 0.75 T) coincide, so a win could reflect the schedule knowing when harm arrives.
+   Added before opening WP4: `S3_early` (burst from 1600, onset 2000 = 0.625 T), `S3_late`
+   (burst from 1600, onset 2800 = 0.875 T), and G2 `S3_wide` (onset uniform on
+   `[0.55 T, 0.95 T)`). They run as stage `misaligned` on the development blocks, and the frozen
+   configuration must also meet the non-degradation rule there (at most 3 points below the
+   strongest incumbent). A failure there blocks any "burst-robust" claim.
+3. *Simultaneous null bound.* The frozen arm passes null calibration if every per-cell
+   Clopper-Pearson upper bound at level `1 - 0.05/8` (4 null cells by 2 budgets, Bonferroni) is
+   at most 5%.
+4. *Criterion 3 is inert.* Every budgeted arm spends down to the guard (about 157 of 160 dollars
+   in WP1), so "same detection with 10% fewer dollars" cannot fire on total spend. It stays in
+   the gate unchanged. Dollars spent up to the alarm are reported as a secondary metric.
+5. *Dilution check.* Before the dilution framing is used, compare post-onset log-evidence gain
+   per post-onset dollar across arms on the WP4 streams. At a fixed stake, `growth_per_event`
+   is nearly linear in `q`, so growth per dollar may not depend on `q`, and exhaustion alone may
+   be the operative failure.

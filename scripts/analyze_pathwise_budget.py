@@ -30,12 +30,20 @@ def clopper_pearson_lower(k: int, n: int, level: float = 0.95) -> float:
 
 def summarise(frame: pd.DataFrame) -> pd.DataFrame:
     rows = []
-    for key, g in frame.groupby(["generator", "scenario", "budget_rate", "arm"], sort=False):
+    for key, g in frame.groupby(
+        ["generator", "scenario", "budget_rate", "arm"], sort=False
+    ):
         k, n = int(g.detected.sum()), len(g)
         fa = int(g.false_alarm.sum())
         rows.append(
             {
-                **dict(zip(["generator", "scenario", "budget_rate", "arm"], key, strict=True)),
+                **dict(
+                    zip(
+                        ["generator", "scenario", "budget_rate", "arm"],
+                        key,
+                        strict=True,
+                    )
+                ),
                 "kind": g.kind.iloc[0],
                 "engine": g.engine.iloc[0],
                 "n": n,
@@ -64,20 +72,26 @@ def summarise(frame: pd.DataFrame) -> pd.DataFrame:
 
 def strongest_incumbent(summary: pd.DataFrame) -> pd.DataFrame:
     inc = summary[summary.kind.isin(INCUMBENT_KINDS)].copy()
-    inc = inc.sort_values(["detection", "restricted_mean_delay"], ascending=[False, True])
+    inc = inc.sort_values(
+        ["detection", "restricted_mean_delay"], ascending=[False, True]
+    )
     return inc.groupby(["generator", "scenario", "budget_rate"], sort=False).head(1)
 
 
 def paired(frame, cell, arm, comparator, rng, reps=2000):
     g, s, b = cell
-    sel = frame[(frame.generator == g) & (frame.scenario == s) & (frame.budget_rate == b)]
+    sel = frame[
+        (frame.generator == g) & (frame.scenario == s) & (frame.budget_rate == b)
+    ]
     a = sel[sel.arm == arm].set_index("seed").sort_index()
     c = sel[sel.arm == comparator].set_index("seed").sort_index()
     if not a.index.equals(c.index):
         raise RuntimeError("arms were not run on the same streams")
     diffs = {
-        "detection": a.detected.astype(float).to_numpy() - c.detected.astype(float).to_numpy(),
-        "restricted_delay": a.restricted_delay.to_numpy() - c.restricted_delay.to_numpy(),
+        "detection": a.detected.astype(float).to_numpy()
+        - c.detected.astype(float).to_numpy(),
+        "restricted_delay": a.restricted_delay.to_numpy()
+        - c.restricted_delay.to_numpy(),
         "dollars": a.dollars.to_numpy() - c.dollars.to_numpy(),
     }
     n = len(a)
@@ -88,10 +102,14 @@ def paired(frame, cell, arm, comparator, rng, reps=2000):
             continue
         boot = np.nanmean(d[idx], axis=1)
         out[f"{name}_diff"] = float(np.nanmean(d))
-        out[f"{name}_lo"], out[f"{name}_hi"] = (float(x) for x in np.quantile(boot, [0.025, 0.975]))
+        out[f"{name}_lo"], out[f"{name}_hi"] = (
+            float(x) for x in np.quantile(boot, [0.025, 0.975])
+        )
     base_rmd = float(c.restricted_delay.mean())
     base_dollars = float(c.dollars.mean())
-    out["restricted_delay_rel"] = out.get("restricted_delay_diff", np.nan) / base_rmd if base_rmd else np.nan
+    out["restricted_delay_rel"] = (
+        out.get("restricted_delay_diff", np.nan) / base_rmd if base_rmd else np.nan
+    )
     out["dollars_rel"] = out["dollars_diff"] / base_dollars if base_dollars else np.nan
     return out
 
@@ -100,7 +118,10 @@ def primary_met(row: dict) -> list[str]:
     met = []
     if row["detection_diff"] >= 0.08:
         met.append("detection +8pp")
-    if row.get("restricted_delay_rel", np.nan) <= -0.15 and row["detection_diff"] >= -0.03:
+    if (
+        row.get("restricted_delay_rel", np.nan) <= -0.15
+        and row["detection_diff"] >= -0.03
+    ):
         met.append("restricted delay -15%")
     if abs(row["detection_diff"]) <= 0.03 and row["dollars_rel"] <= -0.10:
         met.append("same detection, -10% dollars")
@@ -133,7 +154,11 @@ def main() -> None:
                 }
             )
     comparisons = pd.DataFrame(rows)
-    gates: dict = {"strongest_incumbent": best[["generator", "scenario", "budget_rate", "arm", "detection"]].to_dict("records")}
+    gates: dict = {
+        "strongest_incumbent": best[
+            ["generator", "scenario", "budget_rate", "arm", "detection"]
+        ].to_dict("records")
+    }
     if len(comparisons):
         comparisons["primary_criteria_met"] = [
             ";".join(primary_met(r)) for r in comparisons.to_dict("records")
@@ -142,7 +167,9 @@ def main() -> None:
         verdict = {}
         for arm in candidates:
             mine = comparisons[comparisons.arm == arm]
-            prim = mine[(mine.scenario == PRIMARY[0]) & (mine.budget_rate == PRIMARY[1])]
+            prim = mine[
+                (mine.scenario == PRIMARY[0]) & (mine.budget_rate == PRIMARY[1])
+            ]
             degr = mine[mine.scenario.isin(NON_DEGRADATION)]
             verdict[arm] = {
                 "primary": prim.primary_criteria_met.tolist(),
@@ -153,9 +180,21 @@ def main() -> None:
                 and (not len(degr) or float(degr.detection_diff.min()) >= -0.03),
             }
         gates["raea"] = verdict
-    (args.run / "gates.json").write_text(json.dumps(gates, indent=2, default=float) + "\n")
+    (args.run / "gates.json").write_text(
+        json.dumps(gates, indent=2, default=float) + "\n"
+    )
     with pd.option_context("display.width", 200, "display.max_rows", 400):
-        cols = ["scenario", "budget_rate", "arm", "detection", "restricted_mean_delay", "dollars", "monitored_fraction", "exhausted_before_onset", "false_alarm"]
+        cols = [
+            "scenario",
+            "budget_rate",
+            "arm",
+            "detection",
+            "restricted_mean_delay",
+            "dollars",
+            "monitored_fraction",
+            "exhausted_before_onset",
+            "false_alarm",
+        ]
         print(summary[cols].round(3).to_string(index=False))
         if len(comparisons):
             print(comparisons.round(3).to_string(index=False))

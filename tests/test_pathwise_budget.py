@@ -5,7 +5,10 @@ import pytest
 
 from shiftlab.dive import pathwise_budget as pb
 from shiftlab.dive.gated_monitor_comparison import replay_gated
-from shiftlab.dive.query import EvidenceDirectedQueryPolicy, ExactMixtureGrowthQueryPolicy
+from shiftlab.dive.query import (
+    EvidenceDirectedQueryPolicy,
+    ExactMixtureGrowthQueryPolicy,
+)
 
 SEEDS = range(65000000, 65000006)
 
@@ -15,7 +18,9 @@ def s3():
     return pb.generate_g1(pb.G1_SCENARIOS["S3"], SEEDS, pb.HARM_MEAN)
 
 
-@pytest.mark.parametrize("registered,kind", [("gated_ht_fixed", "fixed"), ("gated_ht_paced", "paced")])
+@pytest.mark.parametrize(
+    "registered,kind", [("gated_ht_fixed", "fixed"), ("gated_ht_paced", "paced")]
+)
 @pytest.mark.parametrize("budget", [0.02, 0.10])
 def test_fixed_and_paced_match_replay_gated(s3, registered, kind, budget):
     mine = pb.replay(s3, pb.Arm(kind, kind), budget, alt_mean=pb.ALT_MEAN)
@@ -31,7 +36,9 @@ def test_fixed_and_paced_match_replay_gated(s3, registered, kind, budget):
             validation_tariffs=s3.val_tariff[i],
             budget_rate=budget,
         )
-        assert (ref.first_alarm if ref.first_alarm is not None else -1) == mine.first_alarm[i]
+        assert (
+            ref.first_alarm if ref.first_alarm is not None else -1
+        ) == mine.first_alarm[i]
         assert ref.dollars == pytest.approx(mine.dollars[i], abs=1e-9)
         assert ref.budget == pytest.approx(mine.budget[i])
         assert ref.log_e[-1] == pytest.approx(mine.log_e_final[i], abs=1e-9)
@@ -54,7 +61,11 @@ def test_vector_exact_growth_matches_class():
     for q_fixed in (0.2, 0.4, 0.55, 1.0):
         q_min = max(0.05, q_fixed / 2)
         policy = ExactMixtureGrowthQueryPolicy(
-            target_rate=q_fixed, q_min=q_min, q_max=1.0, bound=5 / q_min + 0.1, initial_stake=0.31
+            target_rate=q_fixed,
+            q_min=q_min,
+            q_max=1.0,
+            bound=5 / q_min + 0.1,
+            initial_stake=0.31,
         ).fit_multiplier(
             proxy=np.array([-0.1]),
             probability_positive=np.array([0.6]),
@@ -95,6 +106,7 @@ def test_growth_matches_direct_expectation():
     q, eta, r, p = 0.3, 0.4, 0.2, 0.7
     b = 5 / q + 0.1
     direct = (1 - r * q) * np.log(1 - eta * 0.1 / b) + r * q * (
-        p * np.log(1 + eta * (-0.1 + 5 / q) / b) + (1 - p) * np.log(1 + eta * (-0.1 - 5 / q) / b)
+        p * np.log(1 + eta * (-0.1 + 5 / q) / b)
+        + (1 - p) * np.log(1 + eta * (-0.1 - 5 / q) / b)
     )
     assert pb.growth_per_event(q, eta, r, p) == pytest.approx(direct)

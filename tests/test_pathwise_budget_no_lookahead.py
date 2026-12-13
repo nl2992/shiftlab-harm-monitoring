@@ -5,21 +5,29 @@ import pytest
 
 from shiftlab.dive import pathwise_budget as pb
 
-ARMS = [a for a in pb.standard_arms(
-    {"raea": pb.RAEAConfig(), "raea_reserve_only": pb.RAEAConfig(growth=False)}
-) if a.kind not in {"full_feedback", "oracle"}]
+ARMS = [
+    a
+    for a in pb.standard_arms(
+        {"raea": pb.RAEAConfig(), "raea_reserve_only": pb.RAEAConfig(growth=False)}
+    )
+    if a.kind not in {"full_feedback", "oracle"}
+]
 CUT = 2000
 
 
 def _streams():
-    return pb.generate_g1(pb.G1_SCENARIOS["S3"], range(65000000, 65000003), pb.HARM_MEAN)
+    return pb.generate_g1(
+        pb.G1_SCENARIOS["S3"], range(65000000, 65000003), pb.HARM_MEAN
+    )
 
 
 @pytest.mark.parametrize("arm", ARMS, ids=lambda a: a.name)
 def test_future_perturbation_leaves_past_unchanged(arm):
     base, changed = _streams(), _streams()
     rng = np.random.default_rng(7)
-    changed.disagreement[:, CUT:] = rng.random(changed.disagreement[:, CUT:].shape) < 0.5
+    changed.disagreement[:, CUT:] = (
+        rng.random(changed.disagreement[:, CUT:].shape) < 0.5
+    )
     changed.cost[:, CUT:] = np.where(changed.disagreement[:, CUT:], 5.0, 0.0)
     changed.tariff[:, CUT:] = 2.5
     a = pb.replay(base, arm, 0.05, alt_mean=pb.ALT_MEAN, record_q=True)

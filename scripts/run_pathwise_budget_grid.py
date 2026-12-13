@@ -30,7 +30,9 @@ BLOCKS = {
     "g2confirm": ("G2", range(65_400_000, 65_400_300)),
 }
 GRID = {
-    f"raea_b{int(beta * 100)}_k{int(kappa * 100)}": pb.RAEAConfig(reserve=beta, kappa=kappa)
+    f"raea_b{int(beta * 100)}_k{int(kappa * 100)}": pb.RAEAConfig(
+        reserve=beta, kappa=kappa
+    )
     for beta in (0.2, 0.3, 0.4)
     for kappa in (0.25, 0.5)
 }
@@ -45,28 +47,36 @@ def arms_for(stage: str, frozen: str | None) -> list[pb.Arm]:
     incumbents = [a for a in pb.standard_arms({}) if a.kind != "raea"]
     if stage == "wp1":
         return incumbents
-    if stage == "wp4":
+    if stage in {"wp4", "misaligned"}:
         return pb.standard_arms({**GRID, **ABLATIONS})
     if stage in {"null", "confirm"}:
         if frozen is None:
-            raise ValueError("--frozen is required: the RAEA configuration fixed after WP4")
+            raise ValueError(
+                "--frozen is required: the RAEA configuration fixed after WP4"
+            )
         config = {**GRID, **ABLATIONS}[frozen]
-        return pb.standard_arms({frozen: config, **{k: v for k, v in ABLATIONS.items()}})
+        return pb.standard_arms(
+            {frozen: config, **{k: v for k, v in ABLATIONS.items()}}
+        )
     raise ValueError(stage)
 
 
 def scenarios_for(stage: str, generator: str) -> list[str]:
     if stage == "null":
         return list(pb.NULL_SCENARIOS) if generator == "G1" else ["N2_benign_burst"]
+    if stage == "misaligned":
+        return list(pb.MISALIGNED_SCENARIOS) if generator == "G1" else ["S3_wide"]
     if generator == "G2":
-        return [s for s in pb.G2_SCENARIOS if not s.startswith("N")]
+        return [s for s in pb.G2_SCENARIOS if not s.startswith("N") and s != "S3_wide"]
     return list(pb.G1_SCENARIOS)
 
 
 def _job(args):
     generator, scenario, seeds, budget, arm = args
     if generator == "G1":
-        spec = {**pb.G1_SCENARIOS, **pb.NULL_SCENARIOS}[scenario]
+        spec = {**pb.G1_SCENARIOS, **pb.MISALIGNED_SCENARIOS, **pb.NULL_SCENARIOS}[
+            scenario
+        ]
         streams = pb.generate_g1(spec, seeds, pb.HARM_MEAN)
     else:
         streams = pb.generate_g2(scenario, seeds, pb.HARM_MEAN)
@@ -89,7 +99,11 @@ def _job(args):
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--block", choices=list(BLOCKS), required=True)
-    parser.add_argument("--stage", choices=["wp1", "wp4", "null", "confirm"], required=True)
+    parser.add_argument(
+        "--stage",
+        choices=["wp1", "wp4", "misaligned", "null", "confirm"],
+        required=True,
+    )
     parser.add_argument("--frozen", help="RAEA configuration name frozen after WP4")
     parser.add_argument("--budgets", default="0.02,0.05,0.10,0.20")
     parser.add_argument("--workers", type=int, default=8)
@@ -105,7 +119,9 @@ def main() -> None:
         budgets = [0.05, 0.20]
     arms = arms_for(args.stage, args.frozen)
     seed_list = list(seeds)
-    chunks = [seed_list[i : i + args.chunk] for i in range(0, len(seed_list), args.chunk)]
+    chunks = [
+        seed_list[i : i + args.chunk] for i in range(0, len(seed_list), args.chunk)
+    ]
     jobs = [
         (generator, scenario, chunk, budget, arm)
         for scenario in scenarios_for(args.stage, generator)
@@ -118,8 +134,12 @@ def main() -> None:
         results = list(pool.map(_job, jobs))
     frame = pd.concat([r[0] for r in results], ignore_index=True)
     frame.to_parquet(out / "streams.parquet", index=False)
-    head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    dirty = subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True)
+    head = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+    ).strip()
+    dirty = subprocess.check_output(
+        ["git", "status", "--porcelain"], cwd=ROOT, text=True
+    )
     manifest = {
         "stage": args.stage,
         "block": args.block,

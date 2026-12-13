@@ -22,7 +22,9 @@ from scipy.special import logsumexp
 
 from .query import ExactMixtureGrowthQueryPolicy
 
-PAPER3_TAG = 3_032_026  # mixed into every seed so streams never coincide with earlier papers'
+PAPER3_TAG = (
+    3_032_026  # mixed into every seed so streams never coincide with earlier papers'
+)
 M = 5.0  # |D_t| <= M
 EPSILON = 0.1
 ALPHA = 0.05
@@ -47,7 +49,9 @@ class Scenario:
     burst: tuple[int, int] | None  # [start, end) of r = R_BURST, monitor-time indices
     onset: int | None  # first harmful event, monitor-time index
     tariff_shift: int | None = None  # tariffs move from [0.5,1.5] to [1.5,2.5] here
-    variance_shift: int | None = None  # costs move from {-5,+5} to {-1,+1} here (null only)
+    variance_shift: int | None = (
+        None  # costs move from {-5,+5} to {-1,+1} here (null only)
+    )
     boundary_null: bool = False  # E[D_t] = eps exactly on every event (hardest null)
 
 
@@ -60,11 +64,19 @@ G1_SCENARIOS = {
     "S6": Scenario("S6", (1600, 2400), 2400),
     "S7": Scenario("S7", None, 2400, tariff_shift=1600),
 }
+MISALIGNED_SCENARIOS = {  # charter A3: onsets away from the release edges
+    "S3_early": Scenario("S3_early", (1600, T), 2000),
+    "S3_late": Scenario("S3_late", (1600, T), 2800),
+}
 NULL_SCENARIOS = {
     "N1_stationary": Scenario("N1_stationary", None, None, boundary_null=True),
     "N2_benign_burst": Scenario("N2_benign_burst", (1600, T), None, boundary_null=True),
-    "N3_tariff_change": Scenario("N3_tariff_change", None, None, 1600, boundary_null=True),
-    "N4_variance_change": Scenario("N4_variance_change", (1600, T), None, None, 1600, True),
+    "N3_tariff_change": Scenario(
+        "N3_tariff_change", None, None, 1600, boundary_null=True
+    ),
+    "N4_variance_change": Scenario(
+        "N4_variance_change", (1600, T), None, None, 1600, True
+    ),
 }
 
 
@@ -95,7 +107,9 @@ def _rng(generator: str, seed: int) -> np.random.Generator:
 def _cost_mean_on_disagreement(expected: np.ndarray, rate: np.ndarray) -> np.ndarray:
     mean = np.divide(expected, rate, out=np.zeros_like(expected), where=rate > 0)
     if np.any(np.abs(mean) > M + 1e-12):
-        raise ValueError("harm intensity needs a mean beyond the cost bound at this rate")
+        raise ValueError(
+            "harm intensity needs a mean beyond the cost bound at this rate"
+        )
     return mean
 
 
@@ -156,7 +170,7 @@ def generate_g1(scenario: Scenario, seeds, harm_mean: float) -> Streams:
     )
 
 
-G2_SCENARIOS = ("S1", "S2", "S3", "S4", "N2_benign_burst")
+G2_SCENARIOS = ("S1", "S2", "S3", "S4", "N2_benign_burst", "S3_wide")
 
 
 def generate_g2(name: str, seeds, harm_mean: float) -> Streams:
@@ -184,13 +198,15 @@ def generate_g2(name: str, seeds, harm_mean: float) -> Streams:
         start = int(rng.integers(int(0.4 * T), int(0.6 * T)))
         end = int(rng.integers(int(0.7 * T), T + 1))
         harm = int(rng.integers(int(0.7 * T), int(0.8 * T)))
-        if name in {"S3", "S4", "N2_benign_burst"}:
+        if name == "S3_wide":
+            harm = int(rng.integers(int(0.55 * T), int(0.95 * T)))
+        if name in {"S3", "S4", "N2_benign_burst", "S3_wide"}:
             rate[i, start:end] = R_BURST
         if name == "N2_benign_burst":
             expected[i] = EPSILON
         if name == "S1":
             harm = int(rng.integers(int(0.2 * T), int(0.3 * T)))
-        if name in {"S1", "S2", "S3"}:
+        if name in {"S1", "S2", "S3", "S3_wide"}:
             expected[i, harm:] = rate[i, harm:] * harm_mean
             onset[i] = harm
         mean = _cost_mean_on_disagreement(expected[i], rate[i])
@@ -209,7 +225,9 @@ def generate_g2(name: str, seeds, harm_mean: float) -> Streams:
         active[i] = rng.random(T) < rate[i]
         cost[i] = np.where(active[i], M * (2 * rng.beta(a_param, b_param) - 1), 0.0)
         coin[i] = rng.random(T)
-    return Streams(active, cost, tariff, coin, expected, rate, onset, val_a, val_c, seeds)
+    return Streams(
+        active, cost, tariff, coin, expected, rate, onset, val_a, val_c, seeds
+    )
 
 
 # ----------------------------------------------------------------------------------------------
@@ -234,12 +252,18 @@ def growth_per_event(q, eta, rate, p_up, epsilon=EPSILON):
 @dataclass(frozen=True)
 class RAEAConfig:
     reserve: float = 0.30  # beta
-    kappa: float | None = 0.50  # early release when log E >= kappa log(1/alpha); None = off
-    growth: bool = True  # False: fixed q inside the released budget (reserve-only ablation)
+    kappa: float | None = (
+        0.50  # early release when log E >= kappa log(1/alpha); None = off
+    )
+    growth: bool = (
+        True  # False: fixed q inside the released budget (reserve-only ablation)
+    )
     dual_step: float = 10.0  # eta_lambda, in units of lambda_0 per unit of B overspend
 
 
-STARTS = tuple(range(0, T, 400))  # started-mixture engine: fixed, equally weighted starts
+STARTS = tuple(
+    range(0, T, 400)
+)  # started-mixture engine: fixed, equally weighted starts
 HARM_MEAN = 2.0  # frozen from the pilot rule in the charter
 ALT_MEAN = 1.5  # frozen alternative for growth-based allocation (charter amendment A1)
 INCUMBENT_KINDS = ("fixed", "paced", "evidence_directed", "exact_growth", "de_onoff")
@@ -251,7 +275,9 @@ class Arm:
     name: str
     kind: str
     raea: RAEAConfig | None = None
-    engine: str = "plain"  # "plain": one process from event 0; "started": mixture over STARTS
+    engine: str = (
+        "plain"  # "plain": one process from event 0; "started": mixture over STARTS
+    )
 
 
 def standard_arms(raea_configs: dict[str, RAEAConfig] | None = None) -> list[Arm]:
@@ -259,7 +285,10 @@ def standard_arms(raea_configs: dict[str, RAEAConfig] | None = None) -> list[Arm
     arms = [Arm(f"{k}__{e}", k, engine=e) for k in INCUMBENT_KINDS for e in ENGINES]
     for name, config in (raea_configs or {"raea": RAEAConfig()}).items():
         arms += [Arm(f"{name}__{e}", "raea", config, e) for e in ENGINES]
-    arms += [Arm("oracle", "oracle"), Arm("full_feedback__started", "full_feedback", engine="started")]
+    arms += [
+        Arm("oracle", "oracle"),
+        Arm("full_feedback__started", "full_feedback", engine="started"),
+    ]
     return arms
 
 
@@ -272,6 +301,9 @@ class ReplayResult:
     q_mean_post_onset: np.ndarray
     log_e_final: np.ndarray
     budget: np.ndarray
+    dollars_at_alarm: np.ndarray | None = (
+        None  # spend up to and including the alarm event
+    )
     q_path: np.ndarray | None = None  # (n, T) when record_q
     queried_path: np.ndarray | None = None
     bet_path: np.ndarray | None = None
@@ -297,7 +329,9 @@ class _Mixture:
         post = np.exp(logs - logsumexp(logs, axis=(1, 2), keepdims=True))
         return np.sum(post * STAKES[None, None, :], axis=(1, 2))
 
-    def update(self, t: int, value: np.ndarray, bound: np.ndarray, bet: np.ndarray) -> None:
+    def update(
+        self, t: int, value: np.ndarray, bound: np.ndarray, bet: np.ndarray
+    ) -> None:
         if np.any(bet & (np.abs(value) > bound * (1 + 1e-12))):
             raise ValueError("increment exceeds its predictable support bound")
         factors = np.log1p(STAKES[None, :] * (value / bound)[:, None])
@@ -353,7 +387,9 @@ def replay(
     n = streams.n
     val_a, val_c = streams.val_disagreement, streams.val_tariff
     c_bar = val_c.mean(axis=1)
-    budget = budget_rate * c_bar * T  # B, as in replay_gated: pacer.target * len(events)
+    budget = (
+        budget_rate * c_bar * T
+    )  # B, as in replay_gated: pacer.target * len(events)
     q_fixed = _fixed_q(val_a, val_c, budget_rate)
     r_val = val_a.mean(axis=1)
     # Past-only window of A*C (pacer) and A (rate estimate), seeded from validation.
@@ -372,6 +408,7 @@ def replay(
     stopped = np.zeros(n, dtype=bool)
     q_post_sum = np.zeros(n)
     q_post_count = np.zeros(n)
+    dollars_at_alarm = np.full(n, np.nan)
     q_path = np.zeros((n, T)) if record_q else None
     queried_path = np.zeros((n, T), dtype=bool) if record_q else None
     bet_path = np.zeros((n, T), dtype=bool) if record_q else None
@@ -404,9 +441,13 @@ def replay(
         exact_vector = _vector_exact_policy(exact)
     if arm.kind == "oracle":
         onset = streams.onset
-        post = np.where(np.arange(T)[None, :] >= np.where(onset < 0, T, onset)[:, None], 1.0, 0.0)
+        post = np.where(
+            np.arange(T)[None, :] >= np.where(onset < 0, T, onset)[:, None], 1.0, 0.0
+        )
         need = (streams.rate * post * c_bar[:, None]).sum(axis=1)
-        q_oracle = np.where(need > 0, np.minimum(1.0, budget / np.maximum(need, 1e-9)), 1.0)
+        q_oracle = np.where(
+            need > 0, np.minimum(1.0, budget / np.maximum(need, 1e-9)), 1.0
+        )
         process = _Mixture(n, (0,))
     if arm.kind == "raea":
         cfg = arm.raea
@@ -431,7 +472,9 @@ def replay(
         remaining = budget - spent
         allow = (~stopped) & (remaining + 1e-12 >= C_MAX)
         if arm.kind == "full_feedback":
-            allow = np.ones(n, dtype=bool)  # reference only: labels everything, no budget
+            allow = np.ones(
+                n, dtype=bool
+            )  # reference only: labels everything, no budget
         newly = (~stopped) & ~allow
         exhausted_at = np.where(newly, t, exhausted_at)
         stopped |= newly
@@ -440,17 +483,25 @@ def replay(
         elif arm.kind == "paced":
             q = np.clip(pacer_target / np.maximum(sum_ac / WINDOW, 1e-6), 0.10, 1.0)
         elif arm.kind == "evidence_directed":
-            q = evidence_directed_q(log_e_prev, np.clip(remaining / budget, 0, 1), ed_min, 1.0)
+            q = evidence_directed_q(
+                log_e_prev, np.clip(remaining / budget, 0, 1), ed_min, 1.0
+            )
         elif arm.kind == "exact_growth":
             q = exact_vector(process.stake(t), p_alt)
         elif arm.kind == "de_onoff":
             # DE-CuSum-style observation control: sample sparsely while there is no evidence.
-            q = np.where(log_e_prev > 0, np.minimum(1.0, 2 * q_fixed), np.maximum(0.05, q_fixed / 2))
+            q = np.where(
+                log_e_prev > 0,
+                np.minimum(1.0, 2 * q_fixed),
+                np.maximum(0.05, q_fixed / 2),
+            )
         elif arm.kind == "full_feedback":
             q = np.ones(n)
         elif arm.kind == "oracle":
             q = q_oracle.copy()
-            allow &= t >= np.where(onset < 0, T, onset)  # spends nothing before the true onset
+            allow &= t >= np.where(
+                onset < 0, T, onset
+            )  # spends nothing before the true onset
         elif arm.kind == "raea":
             progress = t / T
             scheduled = np.zeros(n)
@@ -495,6 +546,7 @@ def replay(
         log_e_now = process.log_e(t + 1)
         hit = (first_alarm < 0) & (log_e_now >= LOG_THRESHOLD) & allow
         first_alarm = np.where(hit, t, first_alarm)
+        dollars_at_alarm = np.where(hit, spent, dollars_at_alarm)
         post_onset = (streams.onset >= 0) & (t >= streams.onset) & allow
         q_post_sum += np.where(post_onset, q, 0.0)
         q_post_count += post_onset
@@ -507,15 +559,20 @@ def replay(
         if arm.kind == "raea":
             compensator += a_t * q * c_t * allow
             envelope = budget * (t + 1) / T
-            lam = np.maximum(0.0, lam + cfg.dual_step * lam0 * (compensator - envelope) / budget)
+            lam = np.maximum(
+                0.0, lam + cfg.dual_step * lam0 * (compensator - envelope) / budget
+            )
     return ReplayResult(
         first_alarm,
         labels,
         spent,
         exhausted_at,
-        np.divide(q_post_sum, q_post_count, out=np.full(n, np.nan), where=q_post_count > 0),
+        np.divide(
+            q_post_sum, q_post_count, out=np.full(n, np.nan), where=q_post_count > 0
+        ),
         process.log_e(T),
         budget,
+        dollars_at_alarm,
         q_path,
         queried_path,
         bet_path,
@@ -551,4 +608,6 @@ def stream_metrics(streams: Streams, result: ReplayResult) -> dict[str, np.ndarr
         "monitored_fraction": result.exhausted_at / T,
         "harm_exposure": harm_exposure,
         "q_mean_post_onset": result.q_mean_post_onset,
+        "dollars_at_alarm": result.dollars_at_alarm,
+        "log_e_final": result.log_e_final,
     }
