@@ -241,7 +241,7 @@ class RAEAConfig:
 
 STARTS = tuple(range(0, T, 400))  # started-mixture engine: fixed, equally weighted starts
 HARM_MEAN = 2.0  # frozen from the pilot rule in the charter
-ALT_MEAN = 1.0  # frozen alternative for growth-based allocation
+ALT_MEAN = 1.5  # frozen alternative for growth-based allocation (charter amendment A1)
 INCUMBENT_KINDS = ("fixed", "paced", "evidence_directed", "exact_growth", "de_onoff")
 ENGINES = ("plain", "started")
 

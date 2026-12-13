@@ -99,8 +99,8 @@ coins and guard.
    Released budget never re-locks.
 2. Within the released budget choose `q` from `{0.05, 0.1, 0.2, 0.4, 0.8, 1}` maximising
    `g(q) - lambda_t * r_hat_t * c_bar * q`, where `g` is the exact one-step expected log growth
-   of the gated bet with bound `5/q + eps` under the frozen alternative (mean 1.0 on a
-   disagreement), at the posterior-mean stake, and `r_hat_t` is the past 200-event
+   of the gated bet with bound `5/q + eps` under the frozen alternative (mean 1.5 on a
+   disagreement; amendment A1), at the posterior-mean stake, and `r_hat_t` is the past 200-event
    disagreement rate.
 3. Dual price: `lambda_0` is the smallest price at which the validation choice is at most
    `q_fixed`; `lambda_{t+1} = [lambda_t + 10 lambda_0 (S_hat_t - B t/T) / B]_+` with the
@@ -180,4 +180,12 @@ Replay is vectorised over streams on CPU. Generation is cheap; the Colab T4 note
 
 ## 11. Amendments
 
-(none)
+**A1 (2026-12-13, before any RAEA or `exact_growth` result was opened).** The frozen
+alternative for growth-based allocation changes from mean 1.0 to **1.5** on a disagreement.
+Reason: an analytic check of `growth_per_event` showed that mean 1.0 at the base rate gives a
+per-event mean of 0.09, below `eps = 0.1`. It is then not an alternative, predicted growth is
+negative for every `q`, and a growth-maximiser stops spending at base rate. Mean 1.5 gives
+0.135 at base rate and 0.63 in a burst, which is an alternative in both regimes and still
+conservative against the true harm mean 2.0. The WP1 incumbent run had already started with
+1.0. Its `exact_growth` rows therefore use 1.0 and are superseded by the WP4 run, which repeats
+every incumbent on the same development block.
