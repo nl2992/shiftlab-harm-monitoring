@@ -18,7 +18,7 @@ the condition under which we stop looking for a new Paper 1 monitoring algorithm
 | M7 | Boundary/interior PPI anchor making the one-sided range free of `q` | ADG G1 analytic pre-screen | At most 1.23× over gating against a required 1.5× | **Failed** |
 | M5 | Disagreement gating | WP1 S0–S3; WP4 real-data check | S2 null passed; WP4: fixed gating matches full-feedback delay from a 5% budget on EIA | **Foundation, credited to DISCERN**; not claimable |
 | M6 | Better betting engine (stakes up to 1, adaptive engines) | Supplied to every arm in WP1 S3 | — | **Foundation (fairness)**; not claimable |
-| M8 | Burst-robust budget allocation over time (observed in WP4: paced `q` collapses during disagreement bursts) | Paper 3 WP4 development grid plus misaligned onsets ([phase report](pathwise_harm_budget/phase_report.md)) | Best RAEA +16 points in S3 at 5%, but -46 (S1), -34 (S5) and up to -23 on misaligned onsets; evidence per dollar is flat in `q` | **Failed** (2026-12-13): the reserve is a prior on onset time |
+| M8 | Burst-robust budget allocation over time (observed in WP4: paced `q` collapses during disagreement bursts) | Paper 3 WP4 development grid plus misaligned onsets ([phase report](pathwise_harm_budget/phase_report.md)) | Best RAEA +16 points in S3 at 5%; the reserve alone (reserve-only ablation) costs -34 in S5 and up to -54 on misaligned onsets (worse in 8 of 12 cells); evidence per dollar is flat in `q` | **Failed** (2026-12-13): the reserve is a prior on onset time |
 
 **M8 reasoning.** Under a hard label budget and an unknown disagreement count, a gated HT monitor
 trades two costs:

@@ -2,7 +2,8 @@
 
 **Outcome (2026-12-13): evidenced NO-GO at WP4.** Reserve-aware evidence allocation (RAEA)
 gains in the registered late-onset burst cell but fails the non-degradation rule, and its gain
-does not survive onsets away from its release schedule. The algorithm track stops before null
+does not survive onsets away from its release schedule. The verdict rests on the reserve alone:
+the reserve-only ablation, which has no growth step, also fails. The algorithm track stops before null
 calibration and confirmation. The confirmation seed blocks are unopened.
 
 Branch `paper3-pathwise-harm-budget`, based on `ffdbe5d` (PR #1 head). Records:
@@ -19,8 +20,8 @@ Branch `paper3-pathwise-harm-budget`, based on `ffdbe5d` (PR #1 head). Records:
 | WP2 literature and theory | Done; narrowing applied | Components credited to Chernoff/WCC (growth), DE-CuSum (evidence-triggered sampling), dual pacing (price). T1 and T2 are standard. T3 not proved. Remark: pricing with the *current* tariff breaks validity under the population null |
 | WP3 implementation | Done | `src/shiftlab/dive/pathwise_budget.py`. Tests: exact agreement with registered `replay_gated` and the registered policies, zero overspend (including adversarial tariffs), reserve accounting, no lookahead (future and current-event perturbation), support bounds, Monte Carlo `E[E_T] <= 1` at the boundary null |
 | WP4 pre-screen | Passed (1.51x) | Gain attributable to the reserve alone |
-| WP4 development grid | **Failed** | Best +16 points in S3 at 5% (0.24 vs 0.08), but -46 points in S1 and -10 to -34 points in S5 |
-| WP4 misaligned onsets | **Failed** | Worse than the strongest incumbent in 5 of 6 rows, by up to 23 points |
+| WP4 development grid | **Failed** | Best +16 points in S3 at 5% (0.24 vs 0.08). Reserve-only: +12 in S3, but -16 / -34 / -12 in S5 at 2 / 5 / 10%. Growth-step configurations also lose 46 points in S1 (growth defect, point 3) |
+| WP4 misaligned onsets | **Failed** | Over 12 cells, `raea_b40_k50` is worse in 8 (largest loss -27), better in 3 (at most +7); reserve-only worse in 8 (largest loss -54) |
 | WP5 null calibration, confirmation | Not run | Gate not met |
 | WP6 real data, manuscript | Not run | Algorithm track stopped. The EIA prospective window also needs the raw archive, which is not on this machine |
 
@@ -31,10 +32,12 @@ Branch `paper3-pathwise-harm-budget`, based on `ffdbe5d` (PR #1 head). Records:
    the dollars left after onset (S3 at 5%: paced 23, oracle 154). The plan's
    exhaustion-versus-dilution framing should become exhaustion versus *timing*. Dilution is a
    second-order effect (about 15% per dollar at `q = 0.12`).
-2. **A reserve is a prior on onset time.** Any rule that does not know the onset can only
-   shift spending earlier or later. RAEA's reserve buys late-onset power with early-onset power
-   (S3 +16, S5 -10 to -34, `S3_early` -17). The release schedule worked in S3 because its 0.75 T
-   edge coincided with the onset.
+2. **A reserve is a prior on onset time.** A rule that does not know the onset can only shift
+   spending earlier or later. Reserve-only numbers isolate the effect: +12 in S3 at 5%, but
+   -34 in S5 at 5% and -54 in `S3_early` at 10%, and only 0 to -7 in S1. The reserve costs
+   nothing when the onset is early enough for the active budget to cover it. It costs a lot
+   when harm starts after the active budget has drained but before the release. The release
+   schedule worked in S3 because its 0.75 T edge coincided with the onset.
 3. **A growth-maximising allocator can starve itself.** Planning at the posterior-mean stake
    under a weak alternative predicts negative growth at the base rate. It then samples almost
    nothing and detects 0.01 where fixed allocation detects 0.47 (S1). This affects any use of
@@ -54,8 +57,9 @@ degrading another onset regime.
 
 ## What would be needed to reopen
 
-A prior or forecast on onset time that the monitor is entitled to: for example a deployment
-calendar, or a model update known in advance. With such a prior the problem becomes
-allocation against a known hazard, which the oracle results show is worth up to about 90
-detection points. Without one, the results here suggest there is no uniform improvement to be
-had from allocation alone.
+A prior or forecast on onset time that the monitor is entitled to, for example a deployment
+calendar or a model update known in advance. The oracle's gap of up to about 90 detection
+points is the value of knowing the onset *exactly* (it spends nothing until the true onset).
+It is an upper limit, not what a hazard prior would recover; how much a realistic prior
+recovers is untested. Without such information, these results suggest that allocation alone
+gives no uniform improvement.
