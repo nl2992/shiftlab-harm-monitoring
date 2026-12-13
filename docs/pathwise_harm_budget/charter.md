@@ -189,3 +189,12 @@ negative for every `q`, and a growth-maximiser stops spending at base rate. Mean
 conservative against the true harm mean 2.0. The WP1 incumbent run had already started with
 1.0. Its `exact_growth` rows therefore use 1.0 and are superseded by the WP4 run, which repeats
 every incumbent on the same development block.
+
+**A2 (2026-12-13, after WP1, before any RAEA run).** Add the analytic pre-screen that the
+plan places at the start of WP4. `scripts/run_pathwise_budget_prescreen.py` runs a mean-field
+version of each allocation rule on the S3 schedule at `b = 0.05`: expected disagreements
+`r_t`, tariff `c_bar = 1`, fixed stake `eta = 0.2`, evidence release off (it needs realised
+evidence). The score is predicted post-onset log-growth, `sum_{t >= 2400} g_t(q_t)` under the
+registered harm mean 2.0, over the events where budget remains. **Pass rule:** some
+RAEA grid configuration scores at least 1.2 times the larger of fixed and paced. Otherwise,
+simplify once (reserve-only) and rescore; if that also fails, stop the algorithm track.

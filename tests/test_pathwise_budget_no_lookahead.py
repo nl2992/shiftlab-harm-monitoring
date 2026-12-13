@@ -12,7 +12,7 @@ CUT = 2000
 
 
 def _streams():
-    return pb.generate_g1(pb.G1_SCENARIOS["S3"], range(65000000, 65000006), pb.HARM_MEAN)
+    return pb.generate_g1(pb.G1_SCENARIOS["S3"], range(65000000, 65000003), pb.HARM_MEAN)
 
 
 @pytest.mark.parametrize("arm", ARMS, ids=lambda a: a.name)

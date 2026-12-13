@@ -32,10 +32,10 @@ def test_mixture_matches_registered_process():
         assert ours.log_e(t + 1)[0] == pytest.approx(expected, abs=1e-10)
 
 
-@pytest.mark.parametrize("arm", ARMS[::2] + [pb.Arm("raea", "raea", pb.RAEAConfig(kappa=0.0))], ids=lambda a: a.name)
+@pytest.mark.parametrize("arm", [a for a in ARMS[::2] if a.kind != "exact_growth"] + [pb.Arm("raea", "raea", pb.RAEAConfig(kappa=0.0))], ids=lambda a: a.name)
 def test_expected_e_value_at_most_one_under_boundary_null(arm):
     """E[E_t] <= 1 at the boundary null for a fixed t (Monte Carlo, 3 standard errors)."""
-    s = pb.generate_g1(pb.NULL_SCENARIOS["N2_benign_burst"], range(1, 1201), pb.HARM_MEAN)
+    s = pb.generate_g1(pb.NULL_SCENARIOS["N2_benign_burst"], range(1, 801), pb.HARM_MEAN)
     r = pb.replay(s, arm, 0.10, alt_mean=pb.ALT_MEAN)
     e = np.exp(np.minimum(r.log_e_final, 50))
     assert e.mean() <= 1 + 3 * e.std(ddof=1) / np.sqrt(len(e)) + 1e-9

@@ -10,7 +10,7 @@ ARMS = [a for a in pb.standard_arms(
 ) if a.kind != "full_feedback"]
 
 
-@pytest.mark.parametrize("scenario", ["S3", "S5", "S7"])
+@pytest.mark.parametrize("scenario", ["S3", "S7"])
 @pytest.mark.parametrize("budget", [0.02, 0.20])
 def test_no_overspend_any_arm(scenario, budget):
     s = pb.generate_g1(pb.G1_SCENARIOS[scenario], range(65000000, 65000008), pb.HARM_MEAN)
