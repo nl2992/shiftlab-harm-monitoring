@@ -38,3 +38,21 @@ cells can show degradation only.
 Paper 1's saved runs (`outputs/gated_monitor_compare_rerun`) give the registered ordering
 under harmful adaptation on its own generator: fixed 0.02/0.24/0.79/1.00 against paced
 0.00/0.20/0.80/1.00 (100 streams per cell).
+
+## WP4 analytic pre-screen (charter A2)
+
+`scripts/run_pathwise_budget_prescreen.py`, S3, `b = 0.05`, mean-field, `eta = 0.2`.
+
+| Rule | Predicted post-onset log-growth | Pre-onset spend (of 160) | Post-onset `q` | Post-onset events with budget |
+|---|---|---|---|---|
+| fixed | 0.00 | 157.7 | — | 0 |
+| paced | 1.42 | 129.7 | 0.12 | 557 |
+| RAEA, `beta` 0.2 / 0.3 / 0.4 | 1.09 / 1.62 / 2.15 | 136 / 126 / 115 | 1.00 | 51 / 76 / 101 |
+| Reserve-only, `beta` 0.2 / 0.3 / 0.4 | 1.09 / 1.63 / 2.17 | 136 / 126 / 115 | 0.56 | 92 / 137 / 183 |
+| RAEA without reserve | 0.00 | 157.7 | — | 0 |
+
+**Pass** (best grid 2.15 against 1.42, ratio 1.51 >= 1.2). Attribution is already visible:
+the reserve carries the whole predicted gain. The growth step and dual price add nothing over
+reserve-only, and without the reserve RAEA exhausts exactly like fixed. The price does not slow
+spending in the benign burst, because predicted growth is highest exactly when disagreements
+are frequent.
