@@ -51,13 +51,20 @@ def main() -> None:
     parser.add_argument("--descriptive", action="store_true")
     parser.add_argument("--replicates", type=int, default=200)
     parser.add_argument("--budgets", default="0.05,0.20")
+    parser.add_argument(
+        "--streams-dir",
+        type=Path,
+        default=STREAMS_DIR,
+        help="paired-reserve streams built from a different archive snapshot",
+    )
     args = parser.parse_args()
+    streams_dir = args.streams_dir.resolve()
     grid = _grid()
     if not grid.WP4_GATE_PASSED and not args.descriptive:
         raise SystemExit("WP6 is gated on WP4, which recorded NO-GO; pass --descriptive")
-    if not (STREAMS_DIR / "streams.parquet").exists():
+    if not (streams_dir / "streams.parquet").exists():
         raise SystemExit(
-            f"{STREAMS_DIR}/streams.parquet is missing: place data/raw/eia/EBA.zip, then run "
+            f"{streams_dir}/streams.parquet is missing: place data/raw/eia/EBA.zip, then run "
             "scripts/build_eia_paired_reserve.py"
         )
     if OUT.exists() and any(OUT.iterdir()):
@@ -67,7 +74,7 @@ def main() -> None:
     )
 
     config = {**grid.GRID, **grid.ABLATIONS}[args.frozen]
-    by_key = {(s.respondent, s.window): s for s in read_streams(STREAMS_DIR)}
+    by_key = {(s.respondent, s.window): s for s in read_streams(streams_dir)}
     arms = eia_arms(args.frozen, config)
     budgets = [float(b) for b in args.budgets.split(",")]
     started = time.perf_counter()
@@ -117,9 +124,10 @@ def main() -> None:
         "replicates": args.replicates,
         "budgets": budgets,
         "paths": [list(p) for p in PATHS],
+        "streams_dir": str(streams_dir.relative_to(ROOT)),
         "streams_manifest": json.loads(
-            (STREAMS_DIR / "manifest.json").read_text(encoding="utf-8")
-        ).get("streams_parquet_sha256"),
+            (streams_dir / "manifest.json").read_text(encoding="utf-8")
+        ),
         "git_head": head,
         "wall_seconds": time.perf_counter() - started,
     }

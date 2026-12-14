@@ -46,10 +46,10 @@ plain and started engines. Source: `src/shiftlab/dive/pathwise_budget.py`, chart
 - 5.5 Misaligned onsets: 12 cells, worse in 8. From `misaligned_dev` and `misaligned_g2dev`.
 - 5.6 Dilution check: evidence per post-onset dollar against post-onset `q`; post-onset dollars
   (paced 23, oracle 154).
-- 5.7 *(descriptive)* Null calibration of the arms on `null` block
-  (`scripts/analyze_pathwise_null.py`).
-- 5.8 *(descriptive)* EIA paired-reserve paths: alarm frequency and spend
-  (`scripts/run_pathwise_budget_eia.py`).
+- 5.7 *(descriptive)* Null calibration: all 20 arms pass at 2,000 streams per cell, worst bound
+  4.26% (`wp5_wp6_descriptive.md`).
+- 5.8 *(descriptive)* EIA paths: the budget never binds; RAEA misses the one alarming path
+  (`wp5_wp6_descriptive.md`).
 
 ## 6. Discussion
 Value of onset knowledge (oracle gap is an upper limit, not what a hazard prior recovers);
