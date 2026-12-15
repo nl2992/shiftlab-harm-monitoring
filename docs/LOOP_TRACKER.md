@@ -60,7 +60,7 @@ Results: docs/pacing_confirm_results.md (protocol ec7bfa3, seeds 68000000-199). 
 - [ ] Cross-domain comparison and provenance
 
 ## 6. Submission
-- [ ] papers/paper1_decision_drift/CLAIM_EVIDENCE_REGISTER.md
+- [x] papers/paper1_decision_drift/CLAIM_EVIDENCE_REGISTER.md (draft; Gas row pending)
 - [ ] Prior-art and novelty audit
 - [ ] Reorganise to four contributions
 - [ ] Abstract and conclusion
