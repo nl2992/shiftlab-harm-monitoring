@@ -55,3 +55,15 @@ At $r=0.02$ the reserve of about $140$--$170$ labels runs out before the summer 
 After onset, injected disagreements rise from about $0.1\%$ to $6$--$15\%$ of events. The past-only $200$-event pacer then pushes $q$ toward its $0.10$ floor, and the bound $5/q+\varepsilon$ grows with it.
 Paced gating is slower than fixed gating on these paths and the empirical-Bernstein engine is slowest, the same ordering as the synthetic intervention sweep of Section~\ref{sec:pacing}.
 A pacing floor and window are therefore design choices to register in any prospective deployment.
+
+\paragraph{Provenance and a prospective window.}
+The registered archive snapshot was not retained; the frozen streams were built from a later snapshot (retrieved 2026-12-13), and the stream manifest records this. We rebuilt the streams through 2026-12-14 and verified that every pre-cutoff event, cost and frozen prediction reproduces exactly.
+The $53$ days after the freeze contained $1{,}283$ (CISO) and $1{,}332$ (ERCO) hourly events and \emph{no} natural disagreements. The registered null, the unmodified analysis and the injected-harm control all returned zero alarms, and the injection changed only $6$ actions in ERCO and none in CISO.
+These analyses are therefore vacuous: they cannot test calibration or power, and we draw no prospective conclusion.
+
+\section{An external domain: sensor drift}\label{sec:gas}
+We used the Gas Sensor Array Drift data ($13{,}910$ readings, ten chronological batches, six gases; file order within a batch is assumed to be time order). For each gas, the deployed policy is a logistic regression frozen on batches $1$--$2$, the reference is the same model refit on all earlier batches at each batch start, and costs are imposed (missed gas $5$, false alarm $1$).
+The protocol was frozen before any monitor ran (seeds $69000000$--$69000199$; null $69100000$--$69100999$).
+Calibration held: $0$ false alarms in $1{,}000$ sign-flipped replicates in each of $24$ cells, although this null is weak because its mean cost is far below $\epsilon$. Where full feedback stayed silent (tasks $2$, $3$, $4$) gated monitoring never alarmed.
+Gated monitoring used $1.1$ to $13.4$ times fewer labels. The detection endpoint \emph{failed}: full feedback alarms in tasks $1$, $5$ and $6$; gating matched it in task $1$, but in task $5$ it detected in $0.0\%$ and $0.5\%$ of replicates at budgets $0.05$ and $0.10$ against $6.5\%$ and $16.5\%$ for uniform labelling, and in task $6$ it detected $9.5\%$ against $100\%$ at $0.05$ and alarmed later than uniform at $0.10$ and $0.20$.
+Disagreement is concentrated in a few batches, so the $200$-event pacing window and the $5/q+\epsilon$ support bound plausibly hurt, but we did not test this and did not retune. On real drifting data, gating is a label saver with control of false alarms, not a reliable detection improvement.

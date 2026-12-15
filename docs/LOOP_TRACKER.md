@@ -62,10 +62,10 @@ Results: docs/pacing_confirm_results.md (protocol ec7bfa3, seeds 68000000-199). 
 ## 6. Submission
 - [x] papers/paper1_decision_drift/CLAIM_EVIDENCE_REGISTER.md (draft; Gas row pending)
 - [x] Prior-art and novelty audit (screening only; docs/PRIOR_ART_AUDIT.md; authors must read 3 papers)
-- [ ] Reorganise to four contributions
-- [ ] Abstract and conclusion
+- [x] Reorganise to four contributions (abstract, intro list, new sec6b_confirmatory, sec7 additions, conclusion)
+- [x] Abstract and conclusion (rewritten to the evidence; limits stated)
 - [ ] Regenerate figures and tables
-- [ ] Compile anonymous TMLR PDF (+ LaTeX CI job)
+- [ ] Compile anonymous TMLR PDF: compiles, 14 pages, 0 undefined refs; LaTeX CI job still to add
 - [ ] Clean-checkout reproduction script
 - [ ] Independent adversarial review
 - [ ] Freeze final submission commit
