@@ -27,7 +27,7 @@ Each item gets evidence (commit, doc path, or number) when checked.
 - [x] Run four disagreement regimes (docs/fair_comparison_results.md; 7,200 streams, seeds 66000000-66000299)
 - [ ] 2,000-stream null calibrations
 - [x] Paired detection and growth intervals (growth LCB>1.5; detection non-inferiority margin 5pp at high disagreement) E1 met (17.5x, LCB 14.4), E2 met (+0.49), E3 met but uninformative (both arms ~0)
-- [ ] Comparator fidelity audit
+- [x] Comparator fidelity audit: tests/test_fair_comparison_generator.py (spend<=budget, queries only on disagreements, bounds 5/q+eps, propensity range, matched coins/tariffs)
 
 ## 3. Temporal and delayed feedback
 - [ ] Third AR generator (phi 0, 0.5, 0.9)
