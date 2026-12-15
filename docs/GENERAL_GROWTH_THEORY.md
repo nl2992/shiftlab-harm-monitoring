@@ -36,3 +36,19 @@ E[Z_u^2]/E[Z_g^2] ~ q/r when the eps terms are small.
 ## Not done
 Second-generator diagnosis (skew, clustering, finite horizon, between-stream heterogeneity), fresh-stream
 validation of an improved predictor, a manuscript proposition.
+
+## Second-generator diagnosis, step 1 (exploratory, pilot seeds 64100000-64100099, no monitor)
+Script: `scripts/diagnose_second_generator_growth.py`; output `outputs/second_generator_diagnosis/diagnosis.csv`.
+Exact gated/uniform growth ratio, computed from the pooled post-onset cost law of the pilot paths, with the
+replay's stake grid and bounds (lam = s/(5/q+eps)):
+- Continuous-stake exact ratio and grid-stake exact ratio both equal q/r to within about 1% in all 16 cells
+  (e.g. G r=0.02: 10.18 vs 10.15; I r=0.02: 13.12 vs 13.07; H r=0.2: 5.05 vs 5.00).
+- So the stake grid, the support bound, the epsilon terms and the shape of the conditional cost law
+  (skew from -0.62 to +0.09) do not explain the second-generator shortfall. Setting J has the most skew and fits
+  best, so skew is not the cause either.
+- Measured per-stream ratios (100 streams per cell) are 3.2-11.2 against q/r 5-13, with the fresh block lower
+  than the first in most cells. The population-level theory is fine; the gap is between the population
+  quantity and what 1600 post-onset events with a few dozen labels give per stream.
+- Next test: finite-horizon sampling. Separate coin noise (enumerate the coin as `stake_growth` does) from path
+  noise (stream to stream), and check in-sample best-stake selection bias, on the fresh seeds.
+Status: hypothesis "approximation error" rejected; "finite-sample/in-sample maximisation" untested.

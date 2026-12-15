@@ -88,3 +88,9 @@ def gated_to_uniform_ratio(*, rho: float, q: float, r: float, eps: float, d: np.
     g, _ = optimal_growth(rho=rho, q=q, eps=eps, d=d)
     u, _ = optimal_growth(rho=1.0, q=r, eps=eps, d=pooled)
     return (g / u if u > 0 else float("inf")), g, u
+
+
+def grid_growth(stakes, bound: float, *, rho: float, q: float, eps: float, d: np.ndarray) -> float:
+    """Best expected log-growth over a discrete stake grid, lam = stake / bound (as the replay does)."""
+    values = [log_growth(s / bound, rho=rho, q=q, eps=eps, d=d) for s in stakes]
+    return max(max(values), 0.0)
