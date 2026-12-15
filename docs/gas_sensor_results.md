@@ -20,7 +20,7 @@ Full feedback alarms in tasks 1 (event 1,784, batch 6), 5 (7,718, batch 8) and 6
 - Labels: gated spends well below nominal (e.g. task 6, budget 0.20: 894 vs 2,386; task 3: 90 vs 591 at 0.05) and below uniform in every task.
 
 ## Reading
-On a real drifting stream, disagreement gating is not reliably better than uniform labelling for detection. It never produced a spurious alarm and used 1.3 to 6.6 times fewer labels (a lower bound
+On a real drifting stream, disagreement gating is not reliably better than uniform labelling for detection. It never produced a spurious alarm and used 1.1 to 13.4 times fewer labels across the 36 task-budget cells (a lower bound
 on what is saved is not claimed), but in two of three alarming tasks it missed or delayed the alarm that uniform sampling found at low budgets. Likely contributors (not tested here; do not retune): disagreement is concentrated in batches
 7 and 10, the 200-event pacing/propensity window is seeded from batches 3-4 where there is almost no disagreement (task 6 has none before batch 7), and the support bound 5/q + epsilon is large at low q.
 The prediction q/r does not apply, because the harm here is not a stable-rate mean shift. This is a negative/mixed result for the gated arm's detection claim and a positive one for label savings and calibration.
