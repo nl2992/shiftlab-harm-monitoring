@@ -17,7 +17,7 @@ Each item gets evidence (commit, doc path, or number) when checked.
 - [x] Small-signal approximation and conditions (30-40% low when bound-limited; documented, tested)
 - [x] Time-varying disagreement extension (cumulative_growth, common stake; not yet applied to burst streams)
 - [x] Support-bound and stake-grid effects: exact grid ratio = q/r within ~1% on all 16 second-generator cells
-- [ ] Diagnose second-generator failures: step 1 done (theory, grid, skew ruled out; see GENERAL_GROWTH_THEORY.md); step 2 finite-horizon/in-sample selection test pending
+- [x] Diagnose second-generator failures: step 1 done (theory, grid, skew ruled out; see GENERAL_GROWTH_THEORY.md); step 2 done: in-sample best-stake selection (~25%) + pacing/prefix explain the gap; pacing share not isolated
 - [ ] Validate improved predictor on fresh streams (target: >=80% cells within 20% at budget >=10%)
 
 ## 2. Fair confirmatory comparison
