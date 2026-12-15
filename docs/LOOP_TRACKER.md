@@ -30,6 +30,7 @@ Each item gets evidence (commit, doc path, or number) when checked.
 - [x] Comparator fidelity audit: tests/test_fair_comparison_generator.py (spend<=budget, queries only on disagreements, bounds 5/q+eps, propensity range, matched coins/tariffs)
 
 ## 3. Temporal and delayed feedback
+Status: protocol frozen (docs/temporal_protocol.md, 3012f7a + amendment), runner scripts/run_temporal.py smoke-tested on pilot seeds (delay buffer 9/9 matches formula); factorials A/B/C, null, delay not yet run (CPU shared with fair-comparison null run).
 - [ ] Third AR generator (phi 0, 0.5, 0.9)
 - [ ] Vary autocorrelation and disagreement clustering
 - [ ] Separate harm severity from disagreement frequency

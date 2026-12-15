@@ -81,7 +81,7 @@ def buffered_alarm(queried, increments, alarm, d):
         pending_max = max(pending_max, buf.pending_count)
         for r in released:
             if r.event_index == alarm:
-                wall = r.available_time
+                wall = float(tau)  # release time; available_time is only when that event's own value arrived
     return wall, pending_max
 
 
