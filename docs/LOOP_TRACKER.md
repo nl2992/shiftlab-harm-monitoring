@@ -53,8 +53,8 @@ Results: docs/pacing_confirm_results.md (protocol ec7bfa3, seeds 68000000-199). 
 - [x] Build prospective EIA stream (consistency check exact; 0 natural disagreements; docs/eia_prospective_results.md)
 - [x] Re-run registered null: 0 alarms, VACUOUS (no disagreements)
 - [x] Positive-control experiment: run, UNINFORMATIVE (injection flipped 0 CISO / 6 ERCO actions; nothing to detect)
-- [ ] Gas Sensor Array Drift: verify licence/chronology, acquire (BLOCKED on user)
-- [ ] Network intrusion: verify licence/chronology/cost matrix, acquire (BLOCKED on user)
+- [x] Gas Sensor Array Drift acquired (user-approved; docs/external_datasets_provenance.md); protocol and frozen pair still to do
+- [ ] Network intrusion (UNSW-NB15, CIC-IDS2017): approved but NOT downloadable by me: UNSW is a SharePoint folder, CIC requires a personal-details form. BLOCKED on user action (see provenance doc)
 - [ ] Frozen deployed/reference pairs
 - [ ] External-domain null and positive controls
 - [ ] Cross-domain comparison and provenance
