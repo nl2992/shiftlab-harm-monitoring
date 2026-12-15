@@ -7,7 +7,7 @@ Each item gets evidence (commit, doc path, or number) when checked.
 ## 0. Stabilise
 - [x] Review PR #1 branch state (11 ahead of main, ffdbe5d)
 - [x] Verify tests: 186 passed locally (34 s, .venv py3.12.2), 2026-12-15
-- [ ] Reconcile manuscript with research records (hypotheses.md, experimental_protocol.md, related_work.md marked superseded)
+- [x] Reconcile research records: hypotheses, experimental_protocol, related_work marked superseded (commit on branch)
 - [ ] Audit quantitative claims vs experiment records (7.20x, 7.77x, 15/20, 28/32, 5.1x)
 - [ ] Clean baseline commit
 
