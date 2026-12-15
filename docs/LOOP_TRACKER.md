@@ -61,7 +61,7 @@ Results: docs/pacing_confirm_results.md (protocol ec7bfa3, seeds 68000000-199). 
 
 ## 6. Submission
 - [x] papers/paper1_decision_drift/CLAIM_EVIDENCE_REGISTER.md (draft; Gas row pending)
-- [ ] Prior-art and novelty audit
+- [x] Prior-art and novelty audit (screening only; docs/PRIOR_ART_AUDIT.md; authors must read 3 papers)
 - [ ] Reorganise to four contributions
 - [ ] Abstract and conclusion
 - [ ] Regenerate figures and tables
