@@ -36,8 +36,8 @@ increment sequence are the same as with immediate labels. Delay therefore only c
 Each queried event `t` gets a label delay `d_t`; unqueried events resolve immediately; the buffer releases the contiguous
 resolved prefix. Regimes: immediate (0), fixed 3, fixed 12, random uniform on {0,...,6}, bursty (90% delay 3, 10% delay 60).
 Checks, all pre-stated: (1) the event index of the first alarm through the buffer equals the immediate-feedback alarm
-index in every stream (exact equality); (2) wall-clock alarm minus event-index alarm equals the largest delay
-among queried events up to and including the alarm event, never negative; (3) pending-label count and budget
+index in every stream (exact equality); (2) wall-clock release of the alarm event `i` equals `max(i, max over queried j <= i of (j + d_j))`, so the wall-clock minus
+event-index gap equals `max(0, max_j (j + d_j) - i)` and is never negative; (3) pending-label count and budget
 exhaustion are reported. Event-time and wall-clock delays are both reported. No claim is made for delays that depend on the label
 value or on the monitor's decisions.
 
@@ -58,3 +58,8 @@ value or on the monitor's decisions.
 - T3 fails at some `phi`: report the dependence level where the advantage disappears and narrow the operating claim.
 - Under clustered disagreement the realised label rate can exceed budget in bursts; budget exhaustion is reported, not corrected.
 - No correction term or retuning is fitted to these seeds.
+
+## Amendment before any test-seed run (same day)
+Check (2) originally read 'the largest delay among queried events up to and including the alarm event'. That is wrong: a
+label requested long before the alarm has partly expired. The formula above is the correct statement of the buffer's
+contiguous-prefix rule and was fixed before any test-seed run of `run_temporal.py`.
