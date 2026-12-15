@@ -67,3 +67,9 @@ The protocol was frozen before any monitor ran (seeds $69000000$--$69000199$; nu
 Calibration held: $0$ false alarms in $1{,}000$ sign-flipped replicates in each of $24$ cells, although this null is weak because its mean cost is far below $\epsilon$. Where full feedback stayed silent (tasks $2$, $3$, $4$) gated monitoring never alarmed.
 Gated monitoring used $1.1$ to $13.4$ times fewer labels. The detection endpoint \emph{failed}: full feedback alarms in tasks $1$, $5$ and $6$; gating matched it in task $1$, but in task $5$ it detected in $0.0\%$ and $0.5\%$ of replicates at budgets $0.05$ and $0.10$ against $6.5\%$ and $16.5\%$ for uniform labelling, and in task $6$ it detected $9.5\%$ against $100\%$ at $0.05$ and alarmed later than uniform at $0.10$ and $0.20$.
 Disagreement is concentrated in a few batches, so the $200$-event pacing window and the $5/q+\epsilon$ support bound plausibly hurt, but we did not test this and did not retune. On real drifting data, gating is a label saver with control of false alarms, not a reliable detection improvement.
+
+\paragraph{A second external domain: network flows.}
+We repeated the design on UNSW-NB15 ($2{,}540{,}047$ raw flows; every $100$th flow after the first $200{,}000$, giving $23{,}401$ events) with five imposed-cost tasks, a frozen logistic regression and a block-refit reference (seeds $70000000$--$70000099$; null $70100000$--$70100399$).
+Disagreement is only $0.3$--$1.1\%$ of events, and full feedback never alarmed in any task, so the detection endpoint is vacuous: this study cannot show that gating detects harm on intrusion data.
+Calibration held ($0$ false alarms in $400$ replicates in each of $20$ cells, a weak null) and gated monitoring used about $5$ to $60$ times fewer labels.
+

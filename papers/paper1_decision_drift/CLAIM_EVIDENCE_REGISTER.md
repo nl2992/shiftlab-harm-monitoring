@@ -18,7 +18,7 @@ Status key: **R** registered confirmatory (protocol frozen before the run), **E*
 | C11 | Prospective EIA validation | V | eia_prospective_results.md: 0 natural disagreements in 53 days, injection flips 0 (CISO) and 6 (ERCO) actions, nothing detected by any arm | "the prospective window was too quiet to test anything" | Any prospective validation claim |
 | C12 | Alarm-time prediction | E | alarm_time_prediction_results.md: 28/32 correct, mostly non-detection | "weak predictor of delay" | Detection-time guarantee |
 | C13 | Gas Sensor external domain (6 imposed-cost tasks, real drift) | R | gas_sensor_results.md; 69000000-199, null 69100000-999 | "calibrated (0/1000 false alarms, weakly informative), no spurious alarms, uses fewer labels; detection not reliably better than uniform (X2 fails in tasks 5 and 6)" | Detection superiority on real drift |
-| C14 | Network-intrusion external domains | not done | no data (UNSW needs a manual SharePoint download; CIC needs a personal-details form) | "not evaluated" | Any claim |
+| C14 | UNSW-NB15 external domain (5 tasks, imposed costs) | R | unsw_results.md; 70000000-99, null 70100000-399 | "0/400 false alarms per cell (weakly informative); full feedback never alarms so detection is untested (X2 vacuous); label-cheap" | Any detection claim on network-intrusion data. CIC-IDS2017 not evaluated (needs user form) |
 | C15 | 100 discordant wins, 0 losses at r=0.05 (McNemar p=7.9e-31) | R (earlier generator, sparse regime) | gated_monitor_comparison_results.md:16 (P2, 100 streams) | "in the registered sparse-regime block" | Generalise beyond sparse regime; fair_comparison E2 (300 streams) supersedes it as the confirmatory number |
 
 ## Stated limitations to carry into the manuscript
