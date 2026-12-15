@@ -21,9 +21,9 @@ Seeds 68000000-68000199, 200 retained streams in every cell, strengths 0.75 and 
   gives up most of the horizon benefit for a small delay benefit. The plan's wording was "without materially reducing the horizon advantage"; that is not supported at 0.05.
 - Budget 0.20: all three paced floors are identical (the floor never binds); the paced arms take about 1.4-1.7x longer than fixed
   (731 against 510 at strength 0.75; 604 against 363 at 1.00) for a full 2400-event horizon against about 2000 and 1800. Fixed spends 478 labels
-  against 410, which is the reserve it exhausts.
-- Detection probability is not improved by pacing at 0.05 (fixed 0.16 and 0.26; paced 0.10 0.13 and 0.24) and is about 8 to 10 points higher
-  at 0.10 (0.64 against 0.56; 0.76 against 0.74 is within noise). That is not claimed as a pacing benefit.
+  against 410 for paced.
+- Detection probability is not improved by pacing at 0.05 (fixed 0.16 and 0.26; paced 0.10 0.13 and 0.24) and is 8 points higher at 0.10 for strength 0.75
+  (0.64 against 0.56) and 2 points higher at strength 1.00 (0.76 against 0.74). That is not claimed as a pacing benefit.
 
 ## Survival-style summaries
 - Restricted mean time to detection (undetected counted at the window) is the primary summary and the one the claims use.
