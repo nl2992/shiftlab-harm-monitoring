@@ -60,3 +60,10 @@ def test_rejects_bad_inputs():
         gt.log_growth(0.1, rho=2, q=0.5, eps=0.1, d=np.array([1.0]))
     with pytest.raises(ValueError):
         gt.log_growth(50.0, rho=0.2, q=0.5, eps=0.1, d=np.array([1.0]))
+
+
+def test_grid_growth_never_exceeds_continuous_optimum():
+    d = np.random.default_rng(4).normal(0.8, 0.5, 300)
+    best, _ = gt.optimal_growth(rho=0.2, q=0.5, eps=0.1, d=d)
+    grid = gt.grid_growth((0.05, 0.1, 0.2, 0.4, 0.8), 5 / 0.5 + 0.1, rho=0.2, q=0.5, eps=0.1, d=d)
+    assert 0 <= grid <= best + 1e-12
