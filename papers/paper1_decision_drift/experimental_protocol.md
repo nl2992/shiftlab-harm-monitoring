@@ -1,3 +1,5 @@
+> **SUPERSEDED (kept for history).** This is the early shared-Gaussian / KS-vs-CUSUM scoping note. The current paper is the gating growth study: see `contributions.md`, `manuscript/main.tex`, and the registered protocols in `docs/`.
+
 # Initial protocol
 
 Use the shared four-family iid Gaussian regression benchmark, seeds 11,22,33, n=1200,
