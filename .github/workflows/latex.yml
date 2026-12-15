@@ -1,0 +1,14 @@
+name: latex
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: papers/paper1_decision_drift/manuscript
+          root_file: main.tex
+          latexmk_use_pdflatex: true
+      - name: fail on undefined references
+        run: "! grep -q 'undefined' papers/paper1_decision_drift/manuscript/main.log"
