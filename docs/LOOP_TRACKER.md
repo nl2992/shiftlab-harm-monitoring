@@ -64,8 +64,8 @@ Results: docs/pacing_confirm_results.md (protocol ec7bfa3, seeds 68000000-199). 
 - [x] Prior-art and novelty audit (screening only; docs/PRIOR_ART_AUDIT.md; authors must read 3 papers)
 - [x] Reorganise to four contributions (abstract, intro list, new sec6b_confirmatory, sec7 additions, conclusion)
 - [x] Abstract and conclusion (rewritten to the evidence; limits stated)
-- [ ] Regenerate figures and tables
-- [ ] Compile anonymous TMLR PDF: compiles, 14 pages, 0 undefined refs; LaTeX CI job still to add
+- [x] Figures: new fig_confirm (scripts/make_confirm_figure.py) from fair-comparison CSV; older figures unchanged and not regenerated
+- [ ] Compile anonymous TMLR PDF: compiles, 14 pages, 0 undefined refs; LaTeX CI job added (.github/workflows/latex.yml, not yet run on GitHub)
 - [ ] Clean-checkout reproduction script
 - [ ] Independent adversarial review
 - [ ] Freeze final submission commit
