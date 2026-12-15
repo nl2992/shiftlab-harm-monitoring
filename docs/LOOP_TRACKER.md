@@ -8,8 +8,8 @@ Each item gets evidence (commit, doc path, or number) when checked.
 - [x] Review PR #1 branch state (11 ahead of main, ffdbe5d)
 - [x] Verify tests: 186 passed locally (34 s, .venv py3.12.2), 2026-12-15
 - [x] Reconcile research records: hypotheses, experimental_protocol, related_work marked superseded (commit on branch)
-- [ ] Audit quantitative claims vs experiment records (7.20x, 7.77x, 15/20, 28/32, 5.1x)
-- [ ] Clean baseline commit
+- [x] Audit headline claims: docs/CLAIM_AUDIT_PHASE0.md (7.20, 7.77, 5.1 family, 15/20, 11/16, 28/32 traced; 100/100, EIA, pacing deferred to Phase 6 register)
+- [x] Clean baseline commit: tests 186 pass, tree clean at this commit
 
 ## 1. General growth theory
 - [ ] Formalise paired-cost estimand and filtration
