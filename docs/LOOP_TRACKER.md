@@ -47,7 +47,7 @@ Each item gets evidence (commit, doc path, or number) when checked.
 - [ ] Operating regimes fixed vs paced
 
 ## 5. Real-world validation (needs user approval for downloads)
-- [ ] Approval for prospective EIA acquisition (BLOCKED on user)
+- [x] Approval for prospective EIA acquisition: granted by user 2026-12-15. Pull started 2026-12-15T03:21:49Z to data/raw/eia_prospective/EBA_prospective.zip (separate from the frozen EBA.zip; gitignored). Record SHA-256 and end time when done. Gas Sensor and intrusion downloads still need separate approval.
 - [ ] Build prospective EIA stream
 - [ ] Re-run registered null
 - [ ] Positive-control experiment
