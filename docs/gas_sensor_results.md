@@ -25,3 +25,5 @@ on what is saved is not claimed), but in two of three alarming tasks it missed o
 7 and 10, the 200-event pacing/propensity window is seeded from batches 3-4 where there is almost no disagreement (task 6 has none before batch 7), and the support bound 5/q + epsilon is large at low q.
 The prediction q/r does not apply, because the harm here is not a stable-rate mean shift. This is a negative/mixed result for the gated arm's detection claim and a positive one for label savings and calibration.
 No claim of natural operational harm is made; a frozen-model drift cost under imposed costs is detected by full feedback in three of six tasks.
+
+Note (2026-12-15): in the null script replicate s draws signs from default_rng(seed+1) and replicate s+1 draws coins from default_rng(seed+1), and the last replicate's sign seed is 69101000, outside the declared block. Adjacent replicates are therefore not fully independent; with 0 alarms in every cell the verdict is unchanged. A protocol deviation.

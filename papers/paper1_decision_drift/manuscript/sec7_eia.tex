@@ -57,7 +57,7 @@ Paced gating is slower than fixed gating on these paths and the empirical-Bernst
 A pacing floor and window are therefore design choices to register in any prospective deployment.
 
 \paragraph{Provenance and a prospective window.}
-The registered archive snapshot was not retained; the frozen streams were built from a later snapshot (retrieved 2026-12-13), and the stream manifest records this. We rebuilt the streams through 2026-12-14 and verified that every pre-cutoff event, cost and frozen prediction reproduces exactly.
+The registered archive snapshot (retrieved 2026-10-20) is not on the machine used here. The stream set we rebuilt came from a snapshot retrieved 2026-12-13, and its manifest records that it is not the registered one; its disagreement counts (CISO-2026: $150$) match those of the registered results, but its stream hash differs from the one recorded at the freeze, so we cannot show that the registered results used identical streams. The prospective extension reproduces the December-13 streams exactly for all pre-cutoff events.
 The $53$ days after the freeze contained $1{,}283$ (CISO) and $1{,}332$ (ERCO) hourly events and \emph{no} natural disagreements. The registered null, the unmodified analysis and the injected-harm control all returned zero alarms, and the injection changed only $6$ actions in ERCO and none in CISO.
 These analyses are therefore vacuous: they cannot test calibration or power, and we draw no prospective conclusion.
 

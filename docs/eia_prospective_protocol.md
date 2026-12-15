@@ -41,3 +41,8 @@ Per analysis: the table from the registered functions on the two prospective pat
 parameter is retuned. Results that cannot support a claim are labelled as such, and no prospective-validation claim of calibration or of natural harm detection is made.
 Registered analysis code is reused as is (`collect_paths`, `null_analysis`, `unmodified_analysis`, `injected_analysis`); coin streams depend on path index and length
 so they differ from the registered run's.
+
+## Provenance correction (added 2026-12-15 after the results, before any claim was drawn; the frozen text above is unchanged)
+The statement above that earlier real-data results "rest on that December snapshot" is stronger than what was checked. What is known: the local streams were built from the 2026-12-13 snapshot; their disagreement counts (CISO-2026 150; the
+other paths 1-13 including the 2024 rehearsal) match the registered results' counts; their stream hash `f248541a...` differs from `streams_sha256` `bcb3bcbe...` in `eia_real_data_validity_freeze.json`, which may reflect serialisation or a different
+snapshot and was not resolved. The registered October file is not on this machine; the user may still hold it. The consistency check proves only that the prospective build reproduces the Dec-13 streams.

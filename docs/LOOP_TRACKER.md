@@ -67,5 +67,5 @@ Results: docs/pacing_confirm_results.md (protocol ec7bfa3, seeds 68000000-199). 
 - [x] Figures: new fig_confirm (scripts/make_confirm_figure.py) from fair-comparison CSV; older figures unchanged and not regenerated
 - [ ] Compile anonymous TMLR PDF: compiles, 14 pages, 0 undefined refs; LaTeX CI job added (.github/workflows/latex.yml, not yet run on GitHub)
 - [x] Clean-checkout reproduction script (scripts/reproduce_from_clean_checkout.sh ran clean: 199 tests pass, figure and PDF rebuilt; raw-data studies not rerun)
-- [ ] Independent adversarial review
-- [ ] Freeze final submission commit
+- [~] Adversarial review: advisor review done and its fixes applied (exploratory/confirmatory labels, EIA provenance wording, null scope, body contradictions, anonymity checked); a FRESH human or separate-session reader is still needed
+- [ ] Freeze final submission commit (waits on: push so LaTeX CI runs green; user decision on intrusion datasets; fresh reader)

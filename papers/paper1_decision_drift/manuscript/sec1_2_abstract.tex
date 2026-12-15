@@ -2,11 +2,11 @@
 A team replaces or adapts a deployed model and wants to know, as costly labels trickle in, whether its decisions now cost more than a reference policy's.
 We study this selective-label harm monitoring problem with anytime-valid betting e-processes and pre-registered protocols.
 Querying labels only where the two policies disagree multiplies evidence growth by about $q/r$ over uniform labelling at the same label rate $r$, where $q$ is the paced query probability on disagreements.
-With the stake fixed before the test stream the prediction holds within $20\%$ in $7$ of $8$ cells at budgets of $10\%$ or more (median error $3.3\%$), and in $15$ of $16$ cells of a confirmatory comparison;
+With the stake fixed before the test stream the prediction holds within $20\%$ in $7$ of $8$ cells at budgets of $10\%$ or more (median error $3.3\%$), and in $15$ of $16$ cells of a later comparison (descriptive; its three headline endpoints were confirmatory);
 at the sparse regime ($5\%$ disagreement, $5\%$ budget) gated monitoring detects $0.49$ more of the injected harm than uniform labelling (lower bound $0.44$) with labels within $6\%$.
 The advantage is regime-bound: it shrinks to about $2.4\times$ at $40\%$ disagreement, and the prediction fails under strong serial clustering of disagreements (autocorrelation $0.9$), where growth falls $30$--$75\%$ below it.
 Pacing the query rate keeps the monitor running longer but does not raise detection probability, and a higher floor gives up most of the horizon gain at a $5\%$ budget.
-False-alarm control held in every null we ran ($0$ to $1.9\%$ upper bounds), including four electricity-demand paths ($68$ of $68$ registered cells) and six tasks on the Gas Sensor Array Drift data.
+False-alarm control held in every registered null at tolerance $\epsilon=0.1$ (largest exact upper bound $1.9\%$), including four electricity-demand paths ($68$ of $68$ registered cells) and six tasks on the Gas Sensor Array Drift data, whose sign-flip null is only weakly informative (it cannot come near the tolerance).
 The real-data evidence is limited: costs are imposed, a $53$-day prospective electricity window contained no natural disagreements and so tested nothing,
 and on drifting gas-sensor data gating saved labels ($1.1$--$13\times$) and raised no spurious alarm but did not reliably detect better than uniform labelling.
 \end{abstract}
@@ -36,16 +36,16 @@ and detection-delay consequence at the operator's actual budget, and the behavio
 We address both with pre-registered studies of selective-label harm monitoring. We make four contributions, each stated with the evidence that bounds it:
 \begin{enumerate}
 \item \textbf{A growth predictor with a stated domain.} Per-event log-growth of an inverse-propensity betting e-process, computed with each arm's own support bound, predicts the gated-to-uniform growth ratio as about $q/r$.
-It holds when the stake is fixed before the test stream ($7$ of $8$ cells at $r\ge0.10$ within $20\%$, median error $3.3\%$; $15$ of $16$ cells in a confirmatory comparison), whereas the in-sample best-stake endpoint is biased about $25\%$ low.
+It holds when the stake is fixed before the test stream ($7$ of $8$ cells at $r\ge0.10$ within $20\%$, median error $3.3\%$; $15$ of $16$ cells in a later descriptive comparison), whereas the in-sample best-stake endpoint is biased about $25\%$ low.
 It fails under strong clustering of disagreements (autocorrelation $0.9$: $1$ of $3$ cells within $20\%$). The earlier registered $7.20\times$ (95\% interval $6.88$--$7.55$) gain over bound-inflated uniform PPI is reported with that caveat, and the $5.1\times$ to $12.8\times$ gains over uniform without a proxy remain exploratory.
 \item \textbf{An operating-region map.} Gating's detection advantage is large only at low disagreement and budgets of $5\%$ or more ($+0.49$ at $5\%$ disagreement; lower bound $0.44$) and nearly vanishes at $40\%$ disagreement ($2.4\times$ growth, detection gains $\le0.04$). Weak harm is undetectable for every arm, and late onset defeats both.
 \item \textbf{Pacing is a horizon device, not a detection device.} Confirmed on fresh seeds: fixed gating detects earlier at budgets of $10\%$ and $20\%$, pacing processes more events at $5\%$, and a floor of $0.40$ shortens delay at $10\%$ but loses about $83\%$ of the horizon gain at $5\%$. Pacing does not raise detection probability.
-\item \textbf{Calibration, delay handling and real-data limits.} No null exceeded a $1.9\%$ upper bound in synthetic, EIA ($68$ of $68$ cells) or Gas Sensor ($24$ cells) nulls; an event-order buffer reproduces the immediate alarm in $109$ of $109$ alarms under five delay regimes.
+\item \textbf{Calibration, delay handling and real-data limits.} No registered null at $\epsilon=0.1$ had an upper bound above $1.9\%$ (synthetic, EIA $68$ of $68$ cells, Gas Sensor $24$ cells; the Gas Sensor null is weakly informative); an event-order buffer reproduces the immediate alarm in $109$ of $109$ alarms under five delay regimes.
 On real data the evidence is limited and partly negative: costs are imposed; a $53$-day prospective EIA window had no natural disagreements (vacuous); on Gas Sensor drift gating raised no spurious alarm and used $1.1$--$13\times$ fewer labels, but its detection endpoint failed in two of three alarming tasks.
 \end{enumerate}
 
 Section~\ref{sec:prediction} derives the growth prediction, Section~\ref{sec:protocol} describes the registered protocol, Section~\ref{sec:gating} reports the gating results,
-Section~\ref{sec:pacing} studies pacing and the label reserve, Section~\ref{sec:confirm} reports confirmatory follow-up studies, Section~\ref{sec:eia} reports the real-data results, and Section~\ref{sec:limits} collects guidance for deployment.
+Section~\ref{sec:pacing} studies pacing and the label reserve, Section~\ref{sec:confirm} reports follow-up studies, Section~\ref{sec:eia} reports the real-data results, and Section~\ref{sec:limits} collects guidance for deployment.
 
 \section{Related work}\label{sec:related}
 
