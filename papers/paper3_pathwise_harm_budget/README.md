@@ -1,7 +1,7 @@
 # Paper 3: pathwise harm budget
 
-Status: algorithm track stopped at WP4 (evidenced NO-GO, 2026-12-13). No manuscript has been
-drafted; [manuscript_outline.md](manuscript_outline.md) is the skeleton for a negative-result paper. See [the phase report](../../docs/pathwise_harm_budget/phase_report.md) and the
+Status: algorithm track stopped at WP4 (evidenced NO-GO, 2026-12-13). First manuscript draft:
+[manuscript.md](manuscript.md), built from [manuscript_outline.md](manuscript_outline.md). See [the phase report](../../docs/pathwise_harm_budget/phase_report.md) and the
 records it links.
 
 Reproduce (CPU, about 30 minutes in total on 8 cores):
