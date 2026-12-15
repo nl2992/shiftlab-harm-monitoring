@@ -29,8 +29,7 @@ growth is near zero, so the ratio is unstable and is not read as support.
 ## T3 and T4: detection under dependence (stable harm, sparse regime)
 Detection gain (gated minus uniform) at r = 0.05: +0.585 (phi 0), +0.500 (0.5), +0.405 (0.9). At r = 0.10: +0.590, +0.595, +0.450.
 Gated detection falls with clustering; uniform stays near zero. At low disagreement the gain at r = 0.10 is +0.42, +0.42, +0.31.
-At the medium regime the gain is within 0.05 at all phi and its lower bound is at or below zero in two cells (phi 0.5 r = 0.05 and r = 0.10; phi 0.9
-r = 0.10). The advantage persists under dependence in the sparse and low regimes but shrinks.
+At the medium regime the gain is within 0.05 at all phi and its lower bound is at or below zero in three cells (phi 0.5 at r = 0.05 and 0.10; phi 0.9 at r = 0.10). The advantage persists under dependence in the sparse and low regimes but shrinks.
 Pre-onset alarms in the alternative streams rise slightly with clustering for gated (up to 2 of 200 at sparse, phi 0.9, r = 0.10), under the 5% level.
 The T1 null shows the same pattern: 26 of 2000 (1.3%) for gated at sparse, phi 0.9, against 3 for uniform. Still inside the bound, but the monitor's
 conservativeness shrinks as disagreement clusters.
@@ -44,8 +43,7 @@ harm is too small to detect within the horizon at these budgets, so this experim
 disagreement itself rises. A stronger-harm version is the obvious follow-up and is not claimed here.
 
 ## T6 onset timing (sparse, stable harm)
-Detection falls steeply with later onset because the post-onset window shrinks (onset 1400 / 2000 / 2600 = 800 / 1200 / ... of the monitored events
-remaining; here monitored events start at 800). At phi 0, r = 0.05: gated 0.78 / 0.095 / 0.00, uniform 0.00 / 0.00 / 0.00. At phi 0.9,
+Detection falls steeply with later onset because the post-onset window shrinks (1800, 1200 and 600 events remain after onset 1400, 2000 and 2600 of 3200). At phi 0, r = 0.05: gated 0.78 / 0.095 / 0.00, uniform 0.00 / 0.00 / 0.00. At phi 0.9,
 r = 0.10: gated 0.645 / 0.315 / 0.085 against uniform 0.11 / 0.025 / 0.005. Gated is ahead wherever either arm detects anything; at onset 2600 and
 phi 0 or 0.5 nothing is detected by either.
 
