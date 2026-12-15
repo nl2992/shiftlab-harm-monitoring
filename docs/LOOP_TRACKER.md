@@ -54,7 +54,7 @@ Results: docs/pacing_confirm_results.md (protocol ec7bfa3, seeds 68000000-199). 
 - [x] Re-run registered null: 0 alarms, VACUOUS (no disagreements)
 - [x] Positive-control experiment: run, UNINFORMATIVE (injection flipped 0 CISO / 6 ERCO actions; nothing to detect)
 - [x] Gas Sensor Array Drift acquired (user-approved; docs/external_datasets_provenance.md); protocol and frozen pair still to do
-- [ ] Network intrusion (UNSW-NB15, CIC-IDS2017): approved but NOT downloadable by me: UNSW is a SharePoint folder, CIC requires a personal-details form. BLOCKED on user action (see provenance doc)
+- [~] Network intrusion: UNSW-NB15 acquired (user download, docs/external_datasets_provenance.md); protocol still to write; CIC-IDS2017 not yet downloaded (needs user form)
 - [x] Frozen deployed/reference pairs (Gas Sensor only; docs/gas_sensor_protocol.md)
 - [x] External-domain null and controls: Gas Sensor X1 pass, X3 pass, X2 FAIL in tasks 5,6 (docs/gas_sensor_results.md); intrusion sets not done
 - [ ] Cross-domain comparison and provenance

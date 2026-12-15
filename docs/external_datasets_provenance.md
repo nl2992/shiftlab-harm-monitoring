@@ -11,9 +11,12 @@ extracted into its own directory, never executed, read only as text.
   within a batch is treated as time order (an assumption).
 - Licence: the UCI page lists CC BY 4.0 and also says research use only; research-only is treated as the binding restriction. Cite the source papers (Vergara et al. 2012; Rodriguez-Lujan et al. 2014).
 
-## UNSW-NB15 -- not downloaded
-Official source is a SharePoint folder (`unsw-my.sharepoint.com/...`), not a direct file URL; per-file sizes are not on the project page. Free academic use with citation of the authors' papers. Needs the folder opened in a browser;
-I did not try to fetch it by script. Needed files if the user supplies them: `UNSW-NB15_1.csv` ... `_4.csv`, `UNSW-NB15_features.csv`.
+## UNSW-NB15 -- downloaded by the user from the official SharePoint folder (2026-12-15)
+- File `OneDrive_2_15-12-2026.zip` (copied to `data/raw/unsw_nb15/`), SHA-256 `8d68cf90bc6626d0fe9c9a9a7c396c16aa9be1120f5eda3da57938e78d7df1b7`. Extracted (PDF skipped) to `data/raw/unsw_nb15/extracted/`.
+- Raw flow CSVs (no header; 49 columns from `NUSW-NB15_features.csv`, latin-1 encoded): `UNSW-NB15_1.csv` ... `_4.csv`, 2,540,044 rows (700,001 / 700,001 / 700,001 / 440,044), SHA-256 in `data/raw/unsw_nb15/csv.sha256`.
+- Time: `Stime` and `Ltime` are epoch seconds. Capture spans 2015-01-22 11:49 to 19:44 UTC (file 1, and the start of file 2), then a gap to 2015-02-18 (end of file 2, files 3 and 4, to 12:21 UTC). Rows are nearly but not strictly sorted by `Stime`.
+- The pre-processed training/testing split CSVs (`OneDrive_1`) have no timestamps and are not used.
+- Licence: free for academic research, cite the UNSW papers.
 
 ## CIC-IDS2017 -- not downloaded
 The official download link goes to a "CIC DATASET DOWNLOAD FORM" page (`cicresearch.ca/CICDataset/CIC-IDS-2017/`) that asks for personal details. I have not submitted it: entering the user's personal data into a
