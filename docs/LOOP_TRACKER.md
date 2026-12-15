@@ -25,7 +25,7 @@ Each item gets evidence (commit, doc path, or number) when checked.
 - [x] Keep uniform PPI secondary (docs/fair_comparison_protocol.md, frozen 2bb8c6e)
 - [x] Fresh-seed confirmation protocol (budgets 2/5/10/20%, disagreement ~5/9/25/40%, 300 seeds/cell) (docs/fair_comparison_protocol.md, frozen 2bb8c6e)
 - [x] Run four disagreement regimes (docs/fair_comparison_results.md; 7,200 streams, seeds 66000000-66000299)
-- [ ] 2,000-stream null calibrations
+- [x] 2,000-stream null calibrations: all 16 rows upper CP bound <=1.2% (docs/fair_comparison_results.md)
 - [x] Paired detection and growth intervals (growth LCB>1.5; detection non-inferiority margin 5pp at high disagreement) E1 met (17.5x, LCB 14.4), E2 met (+0.49), E3 met but uninformative (both arms ~0)
 - [x] Comparator fidelity audit: tests/test_fair_comparison_generator.py (spend<=budget, queries only on disagreements, bounds 5/q+eps, propensity range, matched coins/tariffs)
 
