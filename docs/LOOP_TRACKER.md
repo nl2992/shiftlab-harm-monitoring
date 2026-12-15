@@ -21,9 +21,9 @@ Each item gets evidence (commit, doc path, or number) when checked.
 - [x] Validate improved predictor on fresh streams: 7/8 cells at r>=0.10 within 20%, median error 3.3% (docs/heldout_stake_growth_results.md; setting I low-r unstable; constant q only)
 
 ## 2. Fair confirmatory comparison
-- [ ] Freeze uniform HT (no proxy) as primary comparator
-- [ ] Keep uniform PPI secondary
-- [ ] Fresh-seed confirmation protocol (budgets 2/5/10/20%, disagreement ~5/9/25/40%, 300 seeds/cell)
+- [x] Freeze uniform HT (no proxy) as primary comparator (docs/fair_comparison_protocol.md, frozen 2bb8c6e)
+- [x] Keep uniform PPI secondary (docs/fair_comparison_protocol.md, frozen 2bb8c6e)
+- [x] Fresh-seed confirmation protocol (budgets 2/5/10/20%, disagreement ~5/9/25/40%, 300 seeds/cell) (docs/fair_comparison_protocol.md, frozen 2bb8c6e)
 - [ ] Run four disagreement regimes
 - [ ] 2,000-stream null calibrations
 - [ ] Paired detection and growth intervals (growth LCB>1.5; detection non-inferiority margin 5pp at high disagreement)
