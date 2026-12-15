@@ -41,11 +41,12 @@ Results: docs/temporal_results.md (protocol 3012f7a; runner 800092e). T1 pass, T
 - [x] Fresh null calibration (max upper bound 1.9%) and alternative confirmation
 
 ## 4. Pacing
-- [ ] Freeze floors 0.10/0.25/0.40 comparison
-- [ ] Fresh paired seeds (>=200/cell)
-- [ ] Restricted mean detection time, KM-style curves
-- [ ] Horizon and label expenditure
-- [ ] Operating regimes fixed vs paced
+Results: docs/pacing_confirm_results.md (protocol ec7bfa3, seeds 68000000-199). P1, P2, P3a, P3b all met as pre-stated; at budget 0.05 a 0.40 floor gives up ~83% of the horizon gain, so not recommended there.
+- [x] Freeze floors 0.10/0.25/0.40 comparison
+- [x] Fresh paired seeds (200/cell)
+- [x] Restricted mean detection time, KM-style curves (KM is a sensitivity only; stopping is not independent censoring)
+- [x] Horizon and label expenditure
+- [x] Operating regimes fixed vs paced
 
 ## 5. Real-world validation (needs user approval for downloads)
 - [x] Approval for prospective EIA acquisition: granted by user 2026-12-15. Pull started 2026-12-15T03:21:49Z to data/raw/eia_prospective/EBA_prospective.zip (separate from the frozen EBA.zip; gitignored). DONE 2026-12-15T03:22:01Z: 710,892,932 bytes, SHA-256 ea9ac4b4...2070 (full in data/raw/eia_prospective/EBA_prospective.zip.sha256), server Last-Modified 2026-12-14T20:39:31Z, differs from frozen EBA.zip. Gas Sensor and intrusion downloads still need separate approval.
