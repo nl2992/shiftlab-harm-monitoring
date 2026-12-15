@@ -27,4 +27,4 @@ the table says what must be checked by the authors reading the papers before sub
 - Disagreement gating as new without comparing to other query-selection rules from the active-testing literature (not implemented here; algorithm searches are out of scope for the loop).
 
 ## Actions for the authors
-Read 2605.28533, 2406.10490 and Amoukou et al. in full and add missing citations (Amoukou, Kilian et al.). The "100/100 discordant wins" and any "first" language should be removed unless a source record and a full literature check support it.
+Read 2605.28533, 2406.10490 and Amoukou et al. in full and add missing citations (Amoukou, Kilian et al.). Any "first" language should be removed unless a source record and a full literature check support it.
