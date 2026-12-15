@@ -29,9 +29,10 @@ whether gating is as good as uniform in that regime, only that neither detects 2
 *Uniform growth is near zero at r = 0.02 in the high regime, so that ratio has no usable interval.
 
 ## Reading
-- Growth: the held-out-stake ratio tracks q/r in 13 of the 16 strong-harm cells to within about 20% (exceptions: low r = 0.02,
-  -19%; sparse r = 0.05, -14% is inside; high r = 0.02 undefined). The advantage in evidence growth falls with the
-  disagreement rate as predicted, from about 17x at 5% disagreement to about 2.4x at 40%.
+- Growth: the held-out-stake ratio is within 20% of q/r in 15 of the 16 strong-harm cells (largest errors: low r = 0.02, -19%;
+  sparse r = 0.05, -14%). The exception is high r = 0.02, where uniform growth is near zero and the ratio (35.6 against 5.0)
+  is not meaningful. The advantage in evidence growth falls with the disagreement rate as predicted, from about 17x at 5%
+  disagreement to about 2.4x at 40%.
 - Detection: the advantage in power is large only where disagreement is sparse (0.05-0.09) and the budget is at least 5%;
   at 25-40% disagreement it is within a few points of zero. Growth ratios of 2-4x there do not translate into
   detection here because absolute detection is low (at most 13%).
