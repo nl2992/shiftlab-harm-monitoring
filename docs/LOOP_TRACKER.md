@@ -18,7 +18,7 @@ Each item gets evidence (commit, doc path, or number) when checked.
 - [x] Time-varying disagreement extension (cumulative_growth, common stake; not yet applied to burst streams)
 - [x] Support-bound and stake-grid effects: exact grid ratio = q/r within ~1% on all 16 second-generator cells
 - [x] Diagnose second-generator failures: step 1 done (theory, grid, skew ruled out; see GENERAL_GROWTH_THEORY.md); step 2 done: in-sample best-stake selection (~25%) + pacing/prefix explain the gap; pacing share not isolated
-- [ ] Validate improved predictor on fresh streams (target: >=80% cells within 20% at budget >=10%)
+- [x] Validate improved predictor on fresh streams: 7/8 cells at r>=0.10 within 20%, median error 3.3% (docs/heldout_stake_growth_results.md; setting I low-r unstable; constant q only)
 
 ## 2. Fair confirmatory comparison
 - [ ] Freeze uniform HT (no proxy) as primary comparator
