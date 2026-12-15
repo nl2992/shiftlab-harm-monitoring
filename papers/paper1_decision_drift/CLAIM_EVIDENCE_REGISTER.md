@@ -17,7 +17,7 @@ Status key: **R** registered confirmatory (protocol frozen before the run), **E*
 | C10 | EIA injected-harm detection with known onset | E (descriptive) | same doc, analysis (c) | "descriptive positive control with evaluator-injected harm" | Natural harm |
 | C11 | Prospective EIA validation | V | eia_prospective_results.md: 0 natural disagreements in 53 days, injection flips 0 (CISO) and 6 (ERCO) actions, nothing detected by any arm | "the prospective window was too quiet to test anything" | Any prospective validation claim |
 | C12 | Alarm-time prediction | E | alarm_time_prediction_results.md: 28/32 correct, mostly non-detection | "weak predictor of delay" | Detection-time guarantee |
-| C13 | Gas Sensor external domain | pending | gas_sensor_protocol.md (frozen 6e1e740), seeds 69000000-199 alt, 69100000-999 null | filled after results | Anything before the run is read |
+| C13 | Gas Sensor external domain (6 imposed-cost tasks, real drift) | R | gas_sensor_results.md; 69000000-199, null 69100000-999 | "calibrated (0/1000 false alarms, weakly informative), no spurious alarms, uses fewer labels; detection not reliably better than uniform (X2 fails in tasks 5 and 6)" | Detection superiority on real drift |
 | C14 | Network-intrusion external domains | not done | no data (UNSW needs a manual SharePoint download; CIC needs a personal-details form) | "not evaluated" | Any claim |
 | C15 | "100/100 discordant wins" | untraceable | No source found in docs or manuscript .tex in this branch | Do not use | Any use until a source record is found |
 
