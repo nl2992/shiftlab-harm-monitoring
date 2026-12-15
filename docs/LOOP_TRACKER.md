@@ -24,9 +24,9 @@ Each item gets evidence (commit, doc path, or number) when checked.
 - [x] Freeze uniform HT (no proxy) as primary comparator (docs/fair_comparison_protocol.md, frozen 2bb8c6e)
 - [x] Keep uniform PPI secondary (docs/fair_comparison_protocol.md, frozen 2bb8c6e)
 - [x] Fresh-seed confirmation protocol (budgets 2/5/10/20%, disagreement ~5/9/25/40%, 300 seeds/cell) (docs/fair_comparison_protocol.md, frozen 2bb8c6e)
-- [ ] Run four disagreement regimes
+- [x] Run four disagreement regimes (docs/fair_comparison_results.md; 7,200 streams, seeds 66000000-66000299)
 - [ ] 2,000-stream null calibrations
-- [ ] Paired detection and growth intervals (growth LCB>1.5; detection non-inferiority margin 5pp at high disagreement)
+- [x] Paired detection and growth intervals (growth LCB>1.5; detection non-inferiority margin 5pp at high disagreement) E1 met (17.5x, LCB 14.4), E2 met (+0.49), E3 met but uninformative (both arms ~0)
 - [ ] Comparator fidelity audit
 
 ## 3. Temporal and delayed feedback
