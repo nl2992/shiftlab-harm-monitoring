@@ -66,6 +66,6 @@ Results: docs/pacing_confirm_results.md (protocol ec7bfa3, seeds 68000000-199). 
 - [x] Abstract and conclusion (rewritten to the evidence; limits stated)
 - [x] Figures: new fig_confirm (scripts/make_confirm_figure.py) from fair-comparison CSV; older figures unchanged and not regenerated
 - [ ] Compile anonymous TMLR PDF: compiles, 14 pages, 0 undefined refs; LaTeX CI job added (.github/workflows/latex.yml, not yet run on GitHub)
-- [ ] Clean-checkout reproduction script
+- [x] Clean-checkout reproduction script (scripts/reproduce_from_clean_checkout.sh ran clean: 199 tests pass, figure and PDF rebuilt; raw-data studies not rerun)
 - [ ] Independent adversarial review
 - [ ] Freeze final submission commit
