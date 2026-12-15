@@ -52,3 +52,26 @@ replay's stake grid and bounds (lam = s/(5/q+eps)):
 - Next test: finite-horizon sampling. Separate coin noise (enumerate the coin as `stake_growth` does) from path
   noise (stream to stream), and check in-sample best-stake selection bias, on the fresh seeds.
 Status: hypothesis "approximation error" rejected; "finite-sample/in-sample maximisation" untested.
+
+## Second-generator diagnosis, step 2: finite-horizon sampling (exploratory, fresh block seeds 64300000-64300099)
+Script: `scripts/diagnose_second_generator_finite.py`; output `outputs/second_generator_diagnosis/finite_horizon.csv`.
+Constant q (no pacing, no reserve stop), 1600 post-onset events per stream, medians over the 16 cells:
+
+| Estimator | Median ratio | What it keeps |
+|---|---|---|
+| q/r | 8.37 | prediction |
+| E1 path only (coin enumerated, best stake from each stream's expected growth) | 8.40 | stream-to-stream path noise |
+| E3 coin sampled, one population stake per arm | 8.41 | + label-coin noise |
+| E2 coin sampled, in-sample best stake per stream | 6.35 | + in-sample stake selection |
+| measured (replay with pacing and reserve stop) | 5.09 | + pacing, prefix truncation |
+
+Reading: path noise and coin noise leave the ratio at q/r. The drop comes from taking the best stake in-sample on each
+stream (about 25%), and a further drop comes from pacing and the reserve-stop prefix. In-sample selection helps the
+uniform arm more than the gated arm, so the per-stream "best fixed-stake growth" endpoint is biased against gating
+when labels are few. Caveats: setting I at r<=0.05 has near-zero uniform growth and ratios of 20-51 under E3, so
+means are unreliable there (medians used); the pacing/prefix share is the difference E2 to measured and was not isolated.
+
+Consequences for the confirmatory design (Workstream 2): estimate growth with a stake fixed before the test stream
+(pilot-chosen or cross-fitted) and report the in-sample-best-stake endpoint only as a secondary; and pre-register q/r
+as a population quantity, not a per-stream one. Conditional-tree outcome for A5: "Partially" -- q/r is exact at the
+population level, the shortfall is an estimator artefact. This is exploratory and not yet checked on a new block.
