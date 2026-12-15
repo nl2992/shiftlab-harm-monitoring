@@ -1,10 +1,9 @@
-# Fair confirmatory comparison: results (alternatives; null calibration pending)
+# Fair confirmatory comparison: results
 
 Protocol `fair_comparison_protocol.md`, frozen at 2bb8c6e before the run; harness commit b568b74. Alternative streams
 66000000-66000299, 300 per cell, strong harm in all 16 cells, weak harm at r = 0.05, 0.10. Per-cell table:
 `fair_comparison_alt_summary.csv`. Raw per-stream rows are in `outputs/fair_comparison/alt_streams.parquet` (gitignored).
-Endpoints E1-E3 are confirmatory as pre-stated; everything else is descriptive. Null calibration (2,000 streams per
-primary cell) has not been run, so the calibration criterion is not yet assessed.
+Endpoints E1-E3 are confirmatory as pre-stated; everything else is descriptive. Null calibration is reported in the last section.
 
 ## Endpoints
 
@@ -46,3 +45,14 @@ whether gating is as good as uniform in that regime, only that neither detects 2
 ## Not claimed
 Anything about harmful adaptation (moved to Workstream 3), serial dependence or delays (i.i.d. events here),
 the PPI comparator, or natural harm. The detection results are for one generator and one harm size.
+
+## Null calibration (seeds 66100000-66101999, 2,000 streams per cell, both arms)
+Table: `fair_comparison_null_summary.csv`. Four primary cells (sparse and high regimes, r = 0.05 and 0.20), under the
+below-boundary null (excess 0.05) and the boundary null (excess 0.10); an alarm anywhere in the stream counts.
+
+- False alarms per 2,000: gated 0-13, uniform 0-14. Worst cells: high regime, boundary null, gated r = 0.05 (13, rate 0.65%, upper 95%
+  Clopper-Pearson bound 1.11%) and uniform r = 0.20 (14, 0.70%, upper 1.17%).
+- All 16 cell-arm rows have an upper bound at most 1.2%, well under the declared 5%. The criterion is met with margin; the
+  monitor is conservative at these cells, as expected for a mixture of stakes with a Ville threshold of 20.
+- E2's calibration condition (no false-alarm excess) is met. The gated arm has more false alarms than uniform in the high
+  regime at r = 0.05 (13 against 2), still far inside the bound; both are rare.
