@@ -12,11 +12,11 @@ Each item gets evidence (commit, doc path, or number) when checked.
 - [x] Clean baseline commit: tests 186 pass, tree clean at this commit
 
 ## 1. General growth theory
-- [ ] Formalise paired-cost estimand and filtration
-- [ ] Exact expected log-growth expression
-- [ ] Small-signal approximation and conditions
-- [ ] Time-varying disagreement extension
-- [ ] Support-bound and stake-grid effects
+- [x] Formalise paired-cost estimand and filtration (docs/GENERAL_GROWTH_THEORY.md)
+- [x] Exact expected log-growth expression (growth_theory.py, MC-verified, 193 tests pass)
+- [x] Small-signal approximation and conditions (30-40% low when bound-limited; documented, tested)
+- [x] Time-varying disagreement extension (cumulative_growth, common stake; not yet applied to burst streams)
+- [ ] Support-bound and stake-grid effects (bound limit covered; discrete stake grid not yet)
 - [ ] Diagnose second-generator failures (docs/SECOND_GENERATOR_DIAGNOSIS.md)
 - [ ] Validate improved predictor on fresh streams (target: >=80% cells within 20% at budget >=10%)
 
