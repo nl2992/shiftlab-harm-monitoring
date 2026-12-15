@@ -1,0 +1,69 @@
+# Harm Monitoring 8/10 loop tracker
+
+Branch: `research/harm-monitoring-8of10` (from `origin/paper1-reproducibility-and-wording` @ ffdbe5d). Not pushed.
+Rules: freeze protocol before running; fresh seed blocks only (never 58400000 / 63200000 series); label registered vs exploratory; injected harm is never natural harm; no new algorithm search; ask before push, merge, or large downloads (EIA ~700 MB, new datasets).
+Each item gets evidence (commit, doc path, or number) when checked.
+
+## 0. Stabilise
+- [x] Review PR #1 branch state (11 ahead of main, ffdbe5d)
+- [x] Verify tests: 186 passed locally (34 s, .venv py3.12.2), 2026-12-15
+- [ ] Reconcile manuscript with research records (hypotheses.md, experimental_protocol.md, related_work.md marked superseded)
+- [ ] Audit quantitative claims vs experiment records (7.20x, 7.77x, 15/20, 28/32, 5.1x)
+- [ ] Clean baseline commit
+
+## 1. General growth theory
+- [ ] Formalise paired-cost estimand and filtration
+- [ ] Exact expected log-growth expression
+- [ ] Small-signal approximation and conditions
+- [ ] Time-varying disagreement extension
+- [ ] Support-bound and stake-grid effects
+- [ ] Diagnose second-generator failures (docs/SECOND_GENERATOR_DIAGNOSIS.md)
+- [ ] Validate improved predictor on fresh streams (target: >=80% cells within 20% at budget >=10%)
+
+## 2. Fair confirmatory comparison
+- [ ] Freeze uniform HT (no proxy) as primary comparator
+- [ ] Keep uniform PPI secondary
+- [ ] Fresh-seed confirmation protocol (budgets 2/5/10/20%, disagreement ~5/9/25/40%, 300 seeds/cell)
+- [ ] Run four disagreement regimes
+- [ ] 2,000-stream null calibrations
+- [ ] Paired detection and growth intervals (growth LCB>1.5; detection non-inferiority margin 5pp at high disagreement)
+- [ ] Comparator fidelity audit
+
+## 3. Temporal and delayed feedback
+- [ ] Third AR generator (phi 0, 0.5, 0.9)
+- [ ] Vary autocorrelation and disagreement clustering
+- [ ] Separate harm severity from disagreement frequency
+- [ ] Early/middle/late onset
+- [ ] Fixed and random delays
+- [ ] Validate event-order buffer vs scalar reference
+- [ ] Event-time and wall-clock delay
+- [ ] Fresh null calibration and alternative confirmation
+
+## 4. Pacing
+- [ ] Freeze floors 0.10/0.25/0.40 comparison
+- [ ] Fresh paired seeds (>=200/cell)
+- [ ] Restricted mean detection time, KM-style curves
+- [ ] Horizon and label expenditure
+- [ ] Operating regimes fixed vs paced
+
+## 5. Real-world validation (needs user approval for downloads)
+- [ ] Approval for prospective EIA acquisition (BLOCKED on user)
+- [ ] Build prospective EIA stream
+- [ ] Re-run registered null
+- [ ] Positive-control experiment
+- [ ] Gas Sensor Array Drift: verify licence/chronology, acquire (BLOCKED on user)
+- [ ] Network intrusion: verify licence/chronology/cost matrix, acquire (BLOCKED on user)
+- [ ] Frozen deployed/reference pairs
+- [ ] External-domain null and positive controls
+- [ ] Cross-domain comparison and provenance
+
+## 6. Submission
+- [ ] papers/paper1_decision_drift/CLAIM_EVIDENCE_REGISTER.md
+- [ ] Prior-art and novelty audit
+- [ ] Reorganise to four contributions
+- [ ] Abstract and conclusion
+- [ ] Regenerate figures and tables
+- [ ] Compile anonymous TMLR PDF (+ LaTeX CI job)
+- [ ] Clean-checkout reproduction script
+- [ ] Independent adversarial review
+- [ ] Freeze final submission commit
