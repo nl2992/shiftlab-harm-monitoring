@@ -30,15 +30,15 @@ Each item gets evidence (commit, doc path, or number) when checked.
 - [x] Comparator fidelity audit: tests/test_fair_comparison_generator.py (spend<=budget, queries only on disagreements, bounds 5/q+eps, propensity range, matched coins/tariffs)
 
 ## 3. Temporal and delayed feedback
-Status: protocol frozen (docs/temporal_protocol.md, 3012f7a + amendment), runner scripts/run_temporal.py smoke-tested on pilot seeds (delay buffer 9/9 matches formula); factorials A/B/C, null, delay not yet run (CPU shared with fair-comparison null run).
-- [ ] Third AR generator (phi 0, 0.5, 0.9)
-- [ ] Vary autocorrelation and disagreement clustering
-- [ ] Separate harm severity from disagreement frequency
-- [ ] Early/middle/late onset
-- [ ] Fixed and random delays
-- [ ] Validate event-order buffer vs scalar reference
-- [ ] Event-time and wall-clock delay
-- [ ] Fresh null calibration and alternative confirmation
+Results: docs/temporal_results.md (protocol 3012f7a; runner 800092e). T1 pass, T3 pass, T7 pass (109/109), T2 FAILS at phi 0.9 (1/3), T5 inconclusive (harm too weak).
+- [x] Third generator (Markov-clustered disagreement, patterns stable/burst/gradual)
+- [x] Vary autocorrelation and disagreement clustering (phi 0, 0.5, 0.9)
+- [x] Separate harm severity from disagreement frequency (by construction; per-event excess fixed across regimes)
+- [x] Early/middle/late onset (1400/2000/2600)
+- [x] Fixed and random delays
+- [x] Validate event-order buffer vs closed-form reference (109/109)
+- [x] Event-time and wall-clock delay
+- [x] Fresh null calibration (max upper bound 1.9%) and alternative confirmation
 
 ## 4. Pacing
 - [ ] Freeze floors 0.10/0.25/0.40 comparison
