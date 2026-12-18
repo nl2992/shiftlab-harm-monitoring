@@ -1,16 +1,14 @@
 \begin{abstract}
 A team replaces or adapts a deployed model and wants to know, as costly labels trickle in, whether its decisions now cost more than a reference policy's.
-We study this selective-label harm monitoring problem with anytime-valid betting e-processes and a pre-registered protocol.
-At a $20\%$ budget, querying only the events where the two policies disagree grows evidence $7.20\times$ faster than uniform prediction-powered labelling
-(95\% interval $6.88$--$7.55$; $5.1\times$ against uniform labelling without a proxy in an exploratory follow-up, the rest being the proxy arm's wider support bound), and at a $5\%$ budget it wins $100$ of $100$ discordant detection comparisons.
-A growth-rate prediction registered before the monitor runs matches the measured gain within $15\%$ at every budget.
-In exploratory work on the main stream generator, across disagreement rates of $5\%$ to $42\%$, the gain over no-proxy uniform labelling is within $15\%$ of its pre-stated value in $15$ of $20$ cells on each of two seed blocks, including all ten at budgets of $10\%$ or more.
-When a policy intervention raises disagreement from $9\%$ to $41\%$, past-paced gating at a $5\%$ budget runs $1.9\times$ longer than fixed-rate gating at identical label counts;
-across budgets it detects about as often, and at $10\%$ and $20\%$ it takes $1.4$--$2\times$ longer to alarm.
-A sweep over $5$ intervention strengths and $4$ budgets maps which budgets suffice for this stream generator:
-at $20\%$, gated Horvitz--Thompson monitors detect $0.87$ to $0.99$ of moderate or stronger interventions, while at $5\%$ or less detection is at most $0.29$.
-Null calibration passes on $2{,}000$ streams per cell.
-On four retrospective electricity-demand paths with imposed costs, no monitor alarms in any of the $68$ registered null cells, and from a $5\%$ budget fixed-rate gating detects injected under-procurement as fast as full feedback.
+We study this selective-label harm monitoring problem with anytime-valid betting e-processes and pre-registered protocols.
+Querying labels only where the two policies disagree multiplies evidence growth by about $q/r$ over uniform labelling at the same label rate $r$, where $q$ is the paced query probability on disagreements.
+With the stake fixed before the test stream the prediction holds within $20\%$ in $7$ of $8$ cells at budgets of $10\%$ or more (median error $3.3\%$), and in $15$ of $16$ cells of a later comparison (descriptive; its three headline endpoints were confirmatory);
+at the sparse regime ($5\%$ disagreement, $5\%$ budget) gated monitoring detects $0.49$ more of the injected harm than uniform labelling (lower bound $0.44$) with labels within $6\%$.
+The advantage is regime-bound: it shrinks to about $2.4\times$ at $40\%$ disagreement, and the prediction fails under strong serial clustering of disagreements (autocorrelation $0.9$), where growth falls $30$--$75\%$ below it.
+Pacing the query rate keeps the monitor running longer but does not raise detection probability, and a higher floor gives up most of the horizon gain at a $5\%$ budget.
+False-alarm control held in every registered null at tolerance $\epsilon=0.1$ (largest exact upper bound $1.9\%$), including four electricity-demand paths ($68$ of $68$ registered cells) and six tasks on the Gas Sensor Array Drift data, whose sign-flip null is only weakly informative (it cannot come near the tolerance).
+The real-data evidence is limited: costs are imposed, a $53$-day prospective electricity window contained no natural disagreements and so tested nothing,
+and on drifting gas-sensor data gating saved labels ($1.1$--$13\times$) and raised no spurious alarm but did not reliably detect better than uniform labelling.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -35,27 +33,19 @@ and detection-delay consequence at the operator's actual budget, and the behavio
 \label{fig:overview}
 \end{figure}
 
-We address both with a pre-registered study of selective-label harm monitoring. Our contributions are:
-\begin{itemize}
-\item Under the same label budget, disagreement gating grows evidence $7.20\times$ faster than correctly bounded uniform PPI at a $20\%$ budget
-(95\% interval $6.88$--$7.55$) and wins $100$ to $0$ in discordant detection comparisons at $5\%$ ($p=7.9\times10^{-31}$), with null calibration on $2{,}000$ streams per cell. At $20\%$, gating used fewer than half as many labels as uniform PPI in the CPU replication.
-\item A growth-rate prediction registered before the monitor runs ($18/18/15/7.5$ across the four budgets) matches the measured ratios
-($17.5/20.6/14.7/7.2$) within $15\%$. Per-event log-growth of an inverse-propensity betting e-process, computed with each arm's own support bound,
-accounts for it: the variance argument gives $\min(1/\rho,1/r)$ and the support-bound range penalty accounts for the rest.
-An exploratory follow-up against uniform labelling without a proxy measures $12.8/11.5/9.5/5.1$, within $8\%$ of $\min(1/\rho,1/r)$.
-\item In exploratory work, the same growth quantities, computed from pilot streams, predict whether each arm alarms within the window, erring towards a later alarm: a parameter-free rule meets its pre-stated reading in $28$ of $32$ cases, and in $24$ of $24$ on each of two test blocks of a second generator.
-\item Pacing the query rate to past disagreement keeps the monitor alive longer under a policy intervention but does not change how often it detects,
-and it lengthens detection delay by a factor of $1.4$ to $2$ through the same range penalty.
-\item Over $2{,}000$ streams spanning five intervention strengths and four budgets, detection rises with both,
-which tells an operator what budget to provision; at $5\%$ or less, gated monitors reach up to $0.29$ where uniform PPI detects nothing.
-\item Registered regime predictions with falsification criteria, covering full feedback, ample and scarce label budgets, policy adaptation and live data,
-are evaluated against Timans GRAPA, Xu active betting, prediction-powered e-values and empirical-Bernstein engines under identical gating, bounds, budgets and query coins:
-at budgets of $5\%$ or less on localised harm, gated arms detect $0.82$ to $1.00$ and the registered ungated arms at most $0.01$.
-\item On four electricity-demand paths, all $68$ registered null cells raise no alarm, and under injected under-procurement fixed gating matches the full-feedback median delay in all ten harm cells from a $5\%$ budget upward, using $338$ to $701$ labels.
-\end{itemize}
+We address both with pre-registered studies of selective-label harm monitoring. We make four contributions, each stated with the evidence that bounds it:
+\begin{enumerate}
+\item \textbf{A growth predictor with a stated domain.} Per-event log-growth of an inverse-propensity betting e-process, computed with each arm's own support bound, predicts the gated-to-uniform growth ratio as about $q/r$.
+It holds when the stake is fixed before the test stream ($7$ of $8$ cells at $r\ge0.10$ within $20\%$, median error $3.3\%$; $15$ of $16$ cells in a later descriptive comparison), whereas the in-sample best-stake endpoint is biased about $25\%$ low.
+It fails under strong clustering of disagreements (autocorrelation $0.9$: $1$ of $3$ cells within $20\%$). The earlier registered $7.20\times$ (95\% interval $6.88$--$7.55$) gain over bound-inflated uniform PPI is reported with that caveat, and the $5.1\times$ to $12.8\times$ gains over uniform without a proxy remain exploratory.
+\item \textbf{An operating-region map.} Gating's detection advantage is large only at low disagreement and budgets of $5\%$ or more ($+0.49$ at $5\%$ disagreement; lower bound $0.44$) and nearly vanishes at $40\%$ disagreement ($2.4\times$ growth, detection gains $\le0.04$). Weak harm is undetectable for every arm, and late onset defeats both.
+\item \textbf{Pacing is a horizon device, not a detection device.} Confirmed on fresh seeds: fixed gating detects earlier at budgets of $10\%$ and $20\%$, pacing processes more events at $5\%$, and a floor of $0.40$ shortens delay at $10\%$ but loses about $83\%$ of the horizon gain at $5\%$. Pacing does not raise detection probability.
+\item \textbf{Calibration, delay handling and real-data limits.} No registered null at $\epsilon=0.1$ had an upper bound above $1.9\%$ (synthetic, EIA $68$ of $68$ cells, Gas Sensor $24$ cells; the Gas Sensor null is weakly informative); an event-order buffer reproduces the immediate alarm in $109$ of $109$ alarms under five delay regimes.
+On real data the evidence is limited and partly negative: costs are imposed; a $53$-day prospective EIA window had no natural disagreements (vacuous); on Gas Sensor drift gating raised no spurious alarm and used $1.1$--$13\times$ fewer labels, but its detection endpoint failed in two of three alarming tasks.
+\end{enumerate}
 
 Section~\ref{sec:prediction} derives the growth prediction, Section~\ref{sec:protocol} describes the registered protocol, Section~\ref{sec:gating} reports the gating results,
-Section~\ref{sec:pacing} studies pacing and the label reserve, Section~\ref{sec:eia} reports the real-data results, and Section~\ref{sec:limits} collects guidance for deployment.
+Section~\ref{sec:pacing} studies pacing and the label reserve, Section~\ref{sec:confirm} reports follow-up studies, Section~\ref{sec:eia} reports the real-data results, and Section~\ref{sec:limits} collects guidance for deployment.
 
 \section{Related work}\label{sec:related}
 

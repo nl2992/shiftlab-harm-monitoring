@@ -1,0 +1,45 @@
+{
+  "cutoff_utc": "2026-10-19T17:00:00Z",
+  "new_archive_sha256": "ea9ac4b426e85fba620393f931dde0eec97067e4e16e72d8581096f3a2c26070",
+  "old_archive_sha256": "074c0004b2268a41fa86472a794169701afe0ca5acdf1a0b8a01b89b96008c8a",
+  "hours_added_by_series": {
+    "EBA.CISO-ALL.NG.H": 1334,
+    "EBA.ERCO-ALL.NG.H": 1332,
+    "EBA.CISO-ALL.TI.H": 1308,
+    "EBA.ERCO-ALL.TI.H": 1332,
+    "EBA.CISO-ALL.D.H": 1346,
+    "EBA.ERCO-ALL.D.H": 1346,
+    "EBA.CISO-ALL.DF.H": 1334,
+    "EBA.ERCO-ALL.DF.H": 1357
+  },
+  "consistency": {
+    "CISO": {
+      "events_before_cutoff": 6954,
+      "frozen_events": 6954,
+      "same_event_times": true,
+      "same_paired_cost": true,
+      "same_frozen_predictions": true
+    },
+    "ERCO": {
+      "events_before_cutoff": 6810,
+      "frozen_events": 6810,
+      "same_event_times": true,
+      "same_paired_cost": true,
+      "same_frozen_predictions": true
+    }
+  },
+  "prospective": {
+    "CISO": {
+      "events": 1283,
+      "disagreements": 0,
+      "first": "2026-10-19 18:00:00+00:00",
+      "last": "2026-12-14 07:00:00+00:00"
+    },
+    "ERCO": {
+      "events": 1332,
+      "disagreements": 0,
+      "first": "2026-10-19 18:00:00+00:00",
+      "last": "2026-12-14 05:00:00+00:00"
+    }
+  }
+}

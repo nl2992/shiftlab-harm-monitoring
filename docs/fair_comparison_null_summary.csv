@@ -1,0 +1,17 @@
+regime,harm,budget,arm,streams,false_alarms,rate,cp_upper95
+high,null_below,0.05,gated,2000,6,0.003,0.00651821860997453
+high,null_below,0.05,uniform,2000,2,0.001,0.0036076285698285315
+high,null_below,0.2,gated,2000,4,0.002,0.005112808605346209
+high,null_below,0.2,uniform,2000,5,0.0025,0.005824445334518517
+high,null_boundary,0.05,gated,2000,13,0.0065,0.011089549271656375
+high,null_boundary,0.05,uniform,2000,2,0.001,0.0036076285698285315
+high,null_boundary,0.2,gated,2000,6,0.003,0.00651821860997453
+high,null_boundary,0.2,uniform,2000,14,0.007,0.01171694577053208
+sparse,null_below,0.05,gated,2000,0,0.0,0.0018427397934059364
+sparse,null_below,0.05,uniform,2000,0,0.0,0.0018427397934059364
+sparse,null_below,0.2,gated,2000,0,0.0,0.0018427397934059364
+sparse,null_below,0.2,uniform,2000,0,0.0,0.0018427397934059364
+sparse,null_boundary,0.05,gated,2000,0,0.0,0.0018427397934059364
+sparse,null_boundary,0.05,uniform,2000,1,0.0005,0.0027826398346589465
+sparse,null_boundary,0.2,gated,2000,0,0.0,0.0018427397934059364
+sparse,null_boundary,0.2,uniform,2000,3,0.0015,0.004377320104529616
