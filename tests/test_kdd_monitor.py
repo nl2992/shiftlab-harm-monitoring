@@ -3,7 +3,7 @@ import pytest
 
 from shiftlab.dive.eprocess import PredictableBoundMeanEProcess
 from shiftlab.kdd.burst import SCENARIOS, StreamSpec, make_stream
-from shiftlab.kdd.monitor import POLICIES, FastEProcess, run_monitor
+from shiftlab.kdd.monitor import POLICIES, FastEProcess, make_arm, run_monitor
 
 
 def test_fast_eprocess_matches_reference():
@@ -24,12 +24,17 @@ def test_generator_excess_matches_target(family):
         assert (st.onset is None) == (sc in ("stable_null", "benign_burst"))
 
 
-@pytest.mark.parametrize("name", list(POLICIES))
+CAPPED = [p for p in POLICIES if p != "full_feedback"]
+ARMS = CAPPED + ["fixed_gate@grapa", "paced_gate@grapa", "fixed_gate@sr", "paced_gate@sr"]
+
+
+@pytest.mark.parametrize("name", ARMS)
 @pytest.mark.parametrize("tariffs", ["unit", "variable"])
 def test_hard_budget_never_violated(name, tariffs):
     for sc in ("harmful_burst", "benign_burst"):
         st = make_stream(StreamSpec(sc, n=800, n_val=200, harm="strong"), 5, tariffs)
-        r = run_monitor(st, POLICIES[name](), 0.05, stop_at_alarm=False)
+        pol, eng = make_arm(name)
+        r = run_monitor(st, pol, 0.05, stop_at_alarm=False, engine=eng)
         assert r.spent <= r.budget + 1e-9
 
 
@@ -42,3 +47,14 @@ def test_policy_rate_is_past_only():
     st.cost[k] = 5.0 if st.disagree[k] else 0.0
     b = run_monitor(st, POLICIES["paced_gate"](), 0.2, stop_at_alarm=False, record=True)
     assert np.array_equal(a.q[: k + 1], b.q[: k + 1])
+
+
+@pytest.mark.parametrize("eng", ["mix", "grapa", "sr"])
+def test_engines_calibrated_under_stable_null_smoke(eng):
+    # Small smoke only (not a calibration claim): few false alarms on the stable null.
+    fa = 0
+    for sd in range(40):
+        st = make_stream(StreamSpec("stable_null", n=800, n_val=200), 900 + sd)
+        pol, _ = make_arm("paced_gate")
+        fa += run_monitor(st, pol, 0.2, engine=eng).alarm is not None
+    assert fa <= 6
