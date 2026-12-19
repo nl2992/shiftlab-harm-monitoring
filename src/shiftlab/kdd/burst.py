@@ -65,6 +65,7 @@ class Stream:
     excess: np.ndarray  # evaluator truth: expected paired cost per event
     onset: int | None  # first event with excess > EPS (None for null scenarios)
     proxy: np.ndarray | None = None  # optional per-event side signal observed before the label decision (R1 Exp C / V4)
+    max_price: float | None = None  # DECLARED maximum tariff (P0.5); None = legacy inference from the realised stream
 
 
 def schedule(spec: StreamSpec) -> tuple[np.ndarray, np.ndarray]:
@@ -161,4 +162,5 @@ def make_stream(spec: StreamSpec, seed: int, tariffs: str = "unit") -> Stream:
     return Stream(
         spec, a, cost, price, rng.random(spec.n), val_a, val_price, rho, e,
         int(harm_idx[0]) if len(harm_idx) else None,
+        max_price=2.5 if (tariffs == "variable" or spec.family == "B") else 1.0,
     )
