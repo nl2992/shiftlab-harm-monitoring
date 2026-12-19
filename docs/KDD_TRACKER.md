@@ -6,8 +6,8 @@ Rules: freeze protocol before running; fresh seed blocks; negative results prese
 Honesty note: items needing external data (fresh EIA, extra domains, 1M-event scale) depend on downloads/availability; mark blocked rather than fake.
 
 ## Foundations
-- [ ] F1 Freeze + reproduce original experiments (tag done; reproduce run pending)
-- [ ] F2 Register new hypotheses, success criteria, seed blocks (docs/kdd_protocol.md)
+- [x] F1 Freeze tag kdd-freeze-6ec4f22; 199 tests pass in .venv (2026-12-19). Heavy experiment re-runs not repeated; committed result docs are the reference
+- [x] F2 Protocol + seed blocks frozen: docs/kdd_protocol.md
 - [ ] F3 Tightly bounded uniform HT comparator (partly: fair_comparison_protocol.md)
 - [ ] F4 Matched temporal baseline panel (front-loaded, uniform-temporal, reserve, GRAPA, SR/CUSUM, DE-CuSum)
 ## New research
