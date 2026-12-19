@@ -98,3 +98,26 @@ def test_v3_hard_cap_and_past_only():
     st.cost[k] = 5.0 if st.disagree[k] else 0.0
     b = run_monitor(st, V3EvidenceGrowth(), 0.1, stop_at_alarm=False, engine="sr", record=True)
     assert np.array_equal(a.q[: k + 1], b.q[: k + 1])
+
+
+def test_one_step_betting_factor_is_exact_supermartingale_increment():
+    # Exact enumeration of (disagreement A, label y, query Q) for random predictable q and null excess <= eps:
+    # E[1 + lam V/B | past] = 1 + lam (e - eps)/B <= 1 and the factor is >= 1 - lam >= 0.
+    import itertools
+
+    rng = np.random.default_rng(0)
+    c, eps = 5.0, 0.1
+    for _ in range(200):
+        rho, p, q, lam = rng.uniform(0.02, 0.9), rng.uniform(0, 1), rng.uniform(0.02, 1), rng.uniform(0.05, 0.8)
+        e = rho * (p * (c + 1) - 1)
+        B = c / q + eps
+        tot = 0.0
+        for a, y, qq in itertools.product((0, 1), (0, 1), (0, 1)):
+            pr = (rho if a else 1 - rho) * ((p if y else 1 - p) if a else 1.0) * (q if qq else 1 - q)
+            if not a and y:
+                continue
+            cost = (c if y else -1.0) if a else 0.0
+            v = -eps + (cost / q if (a and qq) else 0.0)
+            assert abs(v) <= B + 1e-12 and 1 + lam * v / B >= -1e-12
+            tot += pr * (1 + lam * v / B)
+        assert abs(tot - (1 + lam * (e - eps) / B)) < 1e-9
