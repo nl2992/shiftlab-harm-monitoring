@@ -201,3 +201,18 @@ def test_pending_bookkeeping_and_drain():
         if b.alarm is not None and a.alarm is None:
             assert a.exhausted and b.alarm >= a.stop  # extra alarms only after exhaustion
     assert make_stream(StreamSpec("benign_burst", family="B"), 90_101).max_price == 2.5
+
+
+def test_random_delays_match_constant_and_budget():
+    import numpy as np
+    from shiftlab.kdd.burst import StreamSpec, make_stream
+    from shiftlab.kdd.monitor import DECuSumStyle, run_monitor
+    from shiftlab.kdd.stress import make_delays
+    st = make_stream(StreamSpec("harmful_burst", harm="strong"), 91_000)
+    for dr in (False, True):
+        a = run_monitor(st, DECuSumStyle(h=0.05, b=0.002, on_boost=1.5), 0.1, engine="sr", delay=25, drain=dr)
+        b = run_monitor(st, DECuSumStyle(h=0.05, b=0.002, on_boost=1.5), 0.1, engine="sr", delays=np.full(2400, 25), drain=dr)
+        assert (a.alarm, a.stop, a.n_released, a.spent) == (b.alarm, b.stop, b.n_released, b.spent)
+    for m in ("geometric", "bursty", "tariff", "outcome"):
+        r = run_monitor(st, DECuSumStyle(h=0.05, b=0.002, on_boost=1.5), 0.1, engine="sr", delays=make_delays(m, st, 25, 5), drain=True)
+        assert r.spent <= r.budget + 1e-9 and r.n_requested == r.n_released + r.n_pending

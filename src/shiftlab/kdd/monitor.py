@@ -9,6 +9,7 @@ the monitor stops (coverage ends) as soon as remaining budget cannot cover the l
 from __future__ import annotations
 
 from collections import deque
+from heapq import heappop, heappush
 from dataclasses import dataclass
 
 import numpy as np
@@ -497,13 +498,17 @@ def run_monitor(
     stream: Stream, policy: Policy, budget_rate: float, alpha: float = 0.05,
     stop_at_alarm: bool = True, record: bool = False, engine: str = "mix", delay: int = 0,
     stamps: list | None = None, drain: bool = False, max_price: float | None = None,
+    delays: np.ndarray | None = None,
 ) -> Result:
     """delay: fixed label delay in events; factors are applied in event order when revealed (T1 remark b).
 
     drain (P0.4): when the acquisition budget is exhausted, keep releasing already-purchased
     labels (one factor per further event, no new purchases) until the horizon or an alarm.
     Default False reproduces all earlier results (pending labels dropped at exhaustion).
-    max_price (P0.5): declared max tariff; default stream.max_price, else legacy inference."""
+    max_price (P0.5): declared max tariff; default stream.max_price, else legacy inference.
+    delays (Phase 4): per-event integer reveal delays (label of event t is revealed at clock t + delays[t]); factors are applied in
+    REVEAL order (ties by event order). A constant array equals delay=d exactly. Validity needs delays non-informative (ND) and
+    conditionally independent labels (LCI), see docs/kdd_theory.md T5; outcome-dependent delays are a stress test."""
     spec = stream.spec
     n = spec.n
     mean_price = float(np.mean(stream.val_price))
@@ -525,15 +530,43 @@ def run_monitor(
     spent, alarm, exhausted, log_e = 0.0, None, False, 0.0
     le, qs, qd = [], [], []
     pending = deque()
+    heap: list = []
+    rand = delays is not None
+    delay = delay or (1 if rand else 0)  # truthy => delayed mode
     stop = n
     ctx = Context(0, n, budget, budget, 0.0, target, float(np.mean(stream.val_disagree)), mean_price)
+
+    def _push(t, v, b, f):
+        """Queue the factor of event t and return the factors revealed by clock t (reveal order)."""
+        if rand:
+            heappush(heap, (t + int(delays[t]), t, v, b, f))
+            out = []
+            while heap and heap[0][0] <= t:
+                _, _, v0, b0, f0 = heappop(heap)
+                out.append((v0, b0, f0))
+            return out
+        pending.append((v, b, f))
+        return [pending.popleft()] if len(pending) > delay else []
+
     for t in range(n):
         if stamps is not None:
             stamps.append(_perf())
         remaining = budget - spent
         if not uncapped and remaining + 1e-12 < max_price:  # hard cap: cannot afford the largest tariff
             exhausted, stop, t_exh = True, t, t
-            if drain and delay:  # release already-purchased labels, one per further event, no new purchases
+            if drain and rand:
+                while heap:
+                    rt, _, v0, b0, f0 = heappop(heap)
+                    log_e = proc.update(v0, bound=b0)
+                    n_rel += f0
+                    if f0:
+                        t_final = max(rt, t)
+                    if proc.alarm and alarm is None:
+                        alarm = max(rt, t)
+                        if stop_at_alarm:
+                            stop = alarm + 1
+                            break
+            elif drain and delay:  # release already-purchased labels, one per further event, no new purchases
                 for k in range(len(pending)):
                     v0, b0, f0 = pending.popleft()
                     log_e = proc.update(v0, bound=b0)
@@ -561,9 +594,7 @@ def run_monitor(
             # With q=0 the unbiased HT estimate is unavailable for disagreements; treat as
             # skipped step (factor 1, no evidence). Predictable, so validity is preserved.
             if delay:
-                pending.append((0.0, 1.0, 0))  # factor 1, kept in event order
-                if len(pending) > delay:
-                    v0, b0, f0 = pending.popleft()
+                for v0, b0, f0 in _push(t, 0.0, 1.0, 0):  # factor 1, kept in order
                     n_rel += f0
                     if f0:
                         t_final = t
@@ -587,9 +618,7 @@ def run_monitor(
         if abs(value) > bound:
             value = float(np.copysign(bound, value))
         if delay:
-            pending.append((value, bound, int(query)))
-            if len(pending) > delay:
-                v0, b0, f0 = pending.popleft()
+            for v0, b0, f0 in _push(t, value, bound, int(query)):
                 n_rel += f0
                 if f0:
                     t_final = t
