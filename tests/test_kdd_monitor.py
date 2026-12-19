@@ -152,3 +152,20 @@ def test_no_oracle_fields_read_by_monitor_or_policies():
     src = inspect.getsource(m)
     for banned in ("stream.rho", "stream.excess", "stream.onset", ".spec.rho", "harm_cum"):
         assert banned not in src, banned
+
+
+SEED_BLOCKS = {  # (first, last) seed actually used by each KDD stage; see docs/kdd_leakage_audit.md
+    "dev_benchmark": (70_000_000, 70_047_099), "v1_grid": (71_000_000, 71_017_059), "v2_grid": (71_600_000, 71_617_059),
+    "v2_h2h": (71_800_000, 71_817_199), "v3_grid": (71_900_000, 71_917_059), "coverage": (71_990_000, 71_998_199),
+    "validity": (72_000_000, 72_070_999), "calibration": (72_100_000, 72_424_999), "ration": (72_500_000, 72_531_999),
+    "confirmatory": (73_000_000, 73_029_299),
+}
+PRIOR_SERIES = ((58_400_000, 58_499_999), (63_200_000, 63_299_999), (66_000_000, 66_299_999), (68_000_000, 68_000_199))
+
+
+def test_seed_blocks_are_disjoint_and_not_prior():
+    items = sorted(SEED_BLOCKS.items(), key=lambda kv: kv[1][0])
+    for (n1, (a1, b1)), (n2, (a2, b2)) in zip(items, items[1:]):
+        assert b1 < a2, (n1, n2)
+    for a, b in SEED_BLOCKS.values():
+        assert all(b < c or a > d for c, d in PRIOR_SERIES)
