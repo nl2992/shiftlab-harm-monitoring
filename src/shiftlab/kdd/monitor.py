@@ -131,6 +131,12 @@ class Policy:
         """Budget set aside from ordinary spending (default none)."""
         return 0.0
 
+    def bound_q(self, q: float) -> float:
+        """q used in the normalising bound B_t = c/q + eps. Must be measurable w.r.t. the PAST only; if q_t depends on the
+        current proxy, return a past-measurable lower bound of q_t (otherwise the normalisation is correlated with the
+        label and the e-process is not a supermartingale: V4 v1 failed calibration at 33% ever-alarm)."""
+        return q
+
 
 def _clip_q(q: float, lo: float = 0.02) -> float:
     return float(np.clip(q, lo, 1.0))
@@ -348,12 +354,17 @@ class V4ProxyTwoTimescale(V2TwoTimescale):
         super().__init__(**kw)
         self.beta, self.lo, self.hi = beta, lo, hi
 
+    def bound_q(self, q):
+        return max(self._qfloor, 1e-12)
+
     def reset(self, val_disagree, val_price, target, n, budget):
         super().reset(val_disagree, val_price, target, n, budget)
+        self._qfloor = 0.02
         self.pn, self.pm, self.pm2 = 0, 0.0, 0.0  # count, running mean, running mean of squares (past disagreement events)
 
     def rate(self, ctx):
         q = super().rate(ctx)
+        self._qfloor = float(np.clip(q * self.lo, 0.02, 1.0)) if self.pn >= 20 else q  # past-measurable: q_base is a function of the past
         if q <= 0 or self.pn < 20:
             return q
         sd = max(np.sqrt(max(self.pm2 - self.pm ** 2, 0.0)), 1e-6)
@@ -509,7 +520,7 @@ def run_monitor(
             q = 0.0 if remaining - max_price < ctx.reserve_remaining else q
         cand = bool(stream.disagree[t]) if policy.needs_gate else True
         query = bool(cand and q > 0 and stream.coins[t] < q)
-        bound = cmax / max(q, 1e-12) + EPS if q > 0 else None
+        bound = cmax / max(policy.bound_q(q), 1e-12) + EPS if q > 0 else None  # bound_q: past-measurable lower bound of q (== q unless the rate uses the current proxy)
         if q <= 0:  # no acquisition this step: increment is -eps on known-zero agreements only
             # With q=0 the unbiased HT estimate is unavailable for disagreements; treat as
             # skipped step (factor 1, no evidence). Predictable, so validity is preserved.
