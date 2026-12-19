@@ -12,7 +12,7 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - [x] F4 Panel implemented in src/shiftlab/kdd/monitor.py: uniform HT, fixed, paced, front-loaded, uniform-temporal, fixed-reserve, gated GRAPA (@grapa), SR started-mixture (@sr), DE-CuSum-style ON/OFF acquisition, full feedback (uncapped reference). 29 tests pass (hard cap on all arms, past-only rates, e-process equivalence). Not yet run at scale
 ## New research
 - [~] R1 Benchmark: Exp A + B (limited design) built and run on dev seeds, 2 generator families, 7 scenarios, 12 arms, 100 reps/cell (scripts/run_kdd_benchmark.py, docs/kdd_dev_benchmark_results.md). Exp C still TODO: fixed delays 5/25/100, multiple interventions, noisy rho estimate, small-budget stress, informative/uninformative proxy
-- [ ] R2 V1 reserve-aware gating
+- [x] R2 V1 built and validated (NEGATIVE): docs/kdd_v1_validation_results.md; V1 0.28 vs calendar fixed_reserve@sr 0.52 and DE-CuSum@mix 0.50 on frozen score; V1 kept as ablation only, fixed_reserve@sr is now mandatory strong baseline. V1 reserve-aware gating
 - [ ] R3 V2 two-timescale
 - [ ] R4 V3 evidence-growth-optimal
 - [ ] R5 Freeze validation-selected candidate
@@ -40,3 +40,4 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - 2026-12-19: F3 ticked; F4 core harness built. Smoke (30 paths, harmful burst strong, r=10%, n=2400): detection ~0 for all policies; fixed_gate and uniform_temporal exhaust budget in 100% of paths, front_loaded 0%, paced 27% -> the exhaustion/coverage failure is reproduced; detection is low at this horizon/budget (to be mapped on dev seeds, not a result).
 - 2026-12-19 F4 smoke (EXPLORATORY, 20 dev paths, harmful_burst strong, r=20%, not a result): detection full_feedback 0.55, de_cusum_style 0.60 (spent 31% of budget), paced+SR 0.65, paced+GRAPA 0.10, paced+mix 0.05. Hypothesis to test properly: predictable PAUSING (stake 0, no -eps drag on skipped steps) and late-started components are what win, not the gating alone; SR/DE-CuSum may be the strongest comparators and may beat any reserve scheme. DE-CuSum null validity (false alarms) must be checked in C3. Honest consequence: roadmap gate 'loses to gated GRAPA/SR => main hypothesis fails' is live.
 - 2026-12-19 R1 dev run: see top of docs/kdd_dev_benchmark_results.md (engine dominates; pausing strong; moderate harm undetectable at rho1=.41; failure mode reproduced).
+- 2026-12-19 R2: V1 loses to calendar reserve and to pausing (docs/kdd_v1_validation_results.md). Gap left for V2/V3: low budgets (r<=10%) where calendar reserve exhausts (58-97%) and DE-CuSum detects best at r=5%.
