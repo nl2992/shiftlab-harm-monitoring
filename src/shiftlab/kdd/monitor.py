@@ -90,15 +90,15 @@ class StartedMixtureEngine:
 
     def update(self, value: float, *, bound: float) -> float:
         r = value / bound
-        tot, k = 0.0, 0
+        vals = []
         for st, lws in zip(self.starts, self.lw):
             for j, lam in enumerate(self.stakes):
                 if st <= self.t:
                     lws[j] += math.log(1.0 + lam * r)
-                tot += math.exp(lws[j])
-                k += 1
+                vals.append(lws[j])
         self.t += 1
-        self.log_e_value = math.log(tot / k)
+        m = max(vals)  # log-sum-exp: wealth can exceed exp(709) on long post-alarm streams
+        self.log_e_value = m + math.log(sum(math.exp(v - m) for v in vals) / len(vals))
         return self.log_e_value
 
 
