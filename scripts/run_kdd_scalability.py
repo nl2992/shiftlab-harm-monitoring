@@ -21,7 +21,7 @@ def one(arm, n):
     gaps = np.diff(np.asarray(stamps)) * 1e6
     mem = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     mem_mb = mem / 1e6 if sys.platform == "darwin" else mem / 1e3
-    print(json.dumps(dict(arm=arm, n=n, wall_s=wall, us_per_event=wall / n * 1e6, peak_rss_mb=mem_mb, p50_us=float(np.percentile(gaps, 50)), p99_us=float(np.percentile(gaps, 99)),
+    print(json.dumps(dict(arm=arm, n=n, wall_s=wall, processed=r.stop, us_per_event=wall / max(r.stop, 1) * 1e6, peak_rss_mb=mem_mb, p50_us=float(np.percentile(gaps, 50)), p99_us=float(np.percentile(gaps, 99)),
                           max_us=float(gaps.max()), alarm=r.alarm if r.alarm is not None else -1, onset=st.onset, spent=r.spent, budget=r.budget, exhausted=int(r.exhausted), load1=os.getloadavg()[0])))
 
 
