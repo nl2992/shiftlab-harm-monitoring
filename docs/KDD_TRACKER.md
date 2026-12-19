@@ -11,7 +11,7 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - [x] F3 Tight uniform HT (bound 5/r+eps, no proxy) already confirmatory in docs/fair_comparison_results.md; H1 outcome: gating keeps >=10pp detection only at sparse/low disagreement (rho 0.05-0.09, r>=5%: +0.15..+0.54); at medium/high (0.25-0.40) gain <=+0.09, so broad growth-superiority claims are regime-limited (decision tree: reframe). Re-implemented as UniformHT in src/shiftlab/kdd/monitor.py
 - [x] F4 Panel implemented in src/shiftlab/kdd/monitor.py: uniform HT, fixed, paced, front-loaded, uniform-temporal, fixed-reserve, gated GRAPA (@grapa), SR started-mixture (@sr), DE-CuSum-style ON/OFF acquisition, full feedback (uncapped reference). 29 tests pass (hard cap on all arms, past-only rates, e-process equivalence). Not yet run at scale
 ## New research
-- [~] R1 Benchmark: Exp A + B (limited design) built and run on dev seeds, 2 generator families, 7 scenarios, 12 arms, 100 reps/cell (scripts/run_kdd_benchmark.py, docs/kdd_dev_benchmark_results.md). Exp C still TODO: fixed delays 5/25/100, multiple interventions, noisy rho estimate, small-budget stress, informative/uninformative proxy
+- [~] R1 Benchmark: Exp A + B (limited design) built and run on dev seeds, 2 generator families, 7 scenarios, 12 arms, 100 reps/cell (scripts/run_kdd_benchmark.py, docs/kdd_dev_benchmark_results.md). Exp C: delays 25/100 and variable tariffs only calibrated under the null (C3); power under delays, multiple interventions, noisy rho estimate, small-budget stress, proxies NOT done
 - [x] R2 V1 built and validated (NEGATIVE): docs/kdd_v1_validation_results.md; V1 0.28 vs calendar fixed_reserve@sr 0.52 and DE-CuSum@mix 0.50 on frozen score; V1 kept as ablation only, fixed_reserve@sr is now mandatory strong baseline. V1 reserve-aware gating
 - [x] R3 V2 built and validated (NEGATIVE vs de_cusum@mix: score 0.341 vs 0.425, diff -0.085 CI [-0.118,-0.048]; docs/kdd_v2_validation_results.md). V2 two-timescale
 - [x] R4 V3 built and validated (NEGATIVE: best frozen score 0.129 vs baselines 0.34-0.43; docs/kdd_v3_validation_results.md; linear-growth/bang-bang observation). V3 evidence-growth-optimal
@@ -24,7 +24,7 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 ## Confirmation
 - [x] C1 Primary gate run on confirmatory seeds: FAIL (V2 vs de_cusum@mix -0.091, CI [-0.117,-0.064]; delay ratio 0.87; coverage .998 and 0 budget violations met) docs/kdd_confirmatory_results.md. Primary gate (+10pp or 1.5x delay, coverage>=90%, 0 budget violations)
 - [x] C2 Secondary non-inferiority run: FAIL (transient -0.106; silent +0.140 met). Secondary noninferiority (<=3pp)
-- [ ] C3 Null calibration (>=5000 paths) + leakage audit
+- [x] C3 Calibration PASS: 35/35 arm-configs, 5000 paths each, simultaneous CP upper bounds <= 0.0264, 0 budget violations, delays 25/100 and variable tariffs included (docs/kdd_calibration_results.md); leakage audit docs/kdd_leakage_audit.md (family B excluded). Null calibration (>=5000 paths) + leakage audit
 - [ ] C4 Fresh EIA observations
 - [ ] C5 >=3 application domains
 - [ ] C6 Scalability 1e4/1e5/1e6
@@ -48,3 +48,4 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - 2026-12-19 T3 done: bound necessary and loose; reserve binds at r=5% (front-loaded/paced detect 0 at late onsets); late-onset horizon effect separate.
 - 2026-12-19 T4 done (honest scope: governor guarantee, no superiority). Theory block T1-T4 complete.
 - 2026-12-19 C1/C2: both FAIL on untouched confirmatory seeds (as pre-registered expectation). Paper cannot claim algorithmic superiority; pivot stands.
+- 2026-12-19 C3 done: calibration passes (family A); delay support added to monitor.
