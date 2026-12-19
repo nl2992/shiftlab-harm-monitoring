@@ -8,8 +8,8 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 ## Foundations
 - [x] F1 Freeze tag kdd-freeze-6ec4f22; 199 tests pass in .venv (2026-12-19). Heavy experiment re-runs not repeated; committed result docs are the reference
 - [x] F2 Protocol + seed blocks frozen: docs/kdd_protocol.md
-- [ ] F3 Tightly bounded uniform HT comparator (partly: fair_comparison_protocol.md)
-- [ ] F4 Matched temporal baseline panel (front-loaded, uniform-temporal, reserve, GRAPA, SR/CUSUM, DE-CuSum)
+- [x] F3 Tight uniform HT (bound 5/r+eps, no proxy) already confirmatory in docs/fair_comparison_results.md; H1 outcome: gating keeps >=10pp detection only at sparse/low disagreement (rho 0.05-0.09, r>=5%: +0.15..+0.54); at medium/high (0.25-0.40) gain <=+0.09, so broad growth-superiority claims are regime-limited (decision tree: reframe). Re-implemented as UniformHT in src/shiftlab/kdd/monitor.py
+- [~] F4 Panel: DONE in src/shiftlab/kdd (burst generator A/B, hard-capped monitor, fixed/paced/uniform HT/front-loaded/uniform-temporal/fixed-reserve; tests/test_kdd_monitor.py 16 pass). TODO: gated GRAPA, gated SR/CUSUM, DE-CuSum-style acquisition, full feedback; then dev-seed run
 ## New research
 - [ ] R1 Disagreement/harm benchmark (Exp A,B,C; two generator families)
 - [ ] R2 V1 reserve-aware gating
@@ -37,3 +37,4 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 ## Log
 - 2026-12-19: branch + tag created, tracker written.
 - 2026-12-19: F1, F2 done.
+- 2026-12-19: F3 ticked; F4 core harness built. Smoke (30 paths, harmful burst strong, r=10%, n=2400): detection ~0 for all policies; fixed_gate and uniform_temporal exhaust budget in 100% of paths, front_loaded 0%, paced 27% -> the exhaustion/coverage failure is reproduced; detection is low at this horizon/budget (to be mapped on dev seeds, not a result).
