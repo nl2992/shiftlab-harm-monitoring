@@ -46,6 +46,64 @@ class FastEProcess:
         return self.log_e_value
 
 
+class GrapaEngine:
+    """GRAPA-style betting: predictable stake ~ past mean / past second moment (Kelly), clipped to [0, 0.5]."""
+
+    def __init__(self, alpha: float = 0.05):
+        self.thr = -math.log(alpha)
+        self.s1 = self.s2 = 0.0
+        self.log_e_value = 0.0
+
+    @property
+    def alarm(self) -> bool:
+        return self.log_e_value >= self.thr
+
+    def update(self, value: float, *, bound: float) -> float:
+        r = value / bound
+        lam = min(0.5, max(0.0, self.s1 / (self.s2 + 1e-3)))  # past-only
+        self.log_e_value += math.log(1.0 + lam * r)
+        self.s1 += r
+        self.s2 += r * r
+        return self.log_e_value
+
+
+class StartedMixtureEngine:
+    """SR-style mixture of fixed-stake components started at prespecified times (equal weights).
+
+    Every component is an e-process under the null; an equal-weight mixture is one too. Inactive
+    components (start not yet reached) have wealth 1. Maximising instead of averaging (CUSUM) is
+    not an e-process, so the SR/mixture form is the valid one used here.
+    """
+
+    def __init__(self, alpha: float = 0.05, n: int = 2400, spacing: int = 200, stakes=(0.1, 0.4)):
+        self.thr = -math.log(alpha)
+        self.starts = list(range(0, n, spacing))
+        self.stakes = stakes
+        self.lw = [[0.0] * len(stakes) for _ in self.starts]
+        self.t = 0
+        self.log_e_value = 0.0
+
+    @property
+    def alarm(self) -> bool:
+        return self.log_e_value >= self.thr
+
+    def update(self, value: float, *, bound: float) -> float:
+        r = value / bound
+        tot, k = 0.0, 0
+        for st, lws in zip(self.starts, self.lw):
+            for j, lam in enumerate(self.stakes):
+                if st <= self.t:
+                    lws[j] += math.log(1.0 + lam * r)
+                tot += math.exp(lws[j])
+                k += 1
+        self.t += 1
+        self.log_e_value = math.log(tot / k)
+        return self.log_e_value
+
+
+ENGINES = {"mix": FastEProcess, "grapa": GrapaEngine, "sr": StartedMixtureEngine}
+
+
 @dataclass
 class Context:
     t: int
@@ -57,6 +115,7 @@ class Context:
     val_rate: float  # validation disagreement rate
     mean_price: float
     reserve_remaining: float = 0.0
+    last_r: float = 0.0  # normalised increment of the previous event (past-only for policies)
 
 
 class Policy:
@@ -166,6 +225,49 @@ class FixedReserve(FixedGate):
         return self.f * ctx.budget if ctx.t < self.release_t else 0.0
 
 
+class DECuSumStyle(FixedGate):
+    """Data-efficient CUSUM-style ON/OFF acquisition (Banerjee-Veeravalli idea, adapted).
+
+    A past-only statistic S rises with normalised increments while sampling (ON, S>=0) and drifts
+    up by b per skipped step while OFF (S<0), so sampling resumes after about h/b steps. Only the
+    acquisition mechanism is borrowed: false alarms are controlled by the e-process, not by the
+    DE-CuSum average-run-length criterion, so this is NOT a like-for-like false-alarm comparison.
+    """
+
+    name = "de_cusum_style"
+
+    def __init__(self, h: float = 0.05, b: float = 0.001, on_boost: float = 2.0, scale: float = 20.0):
+        self.h, self.b, self.boost, self.scale = h, b, on_boost, scale
+
+    def reset(self, val_disagree, val_price, target, n, budget):
+        super().reset(val_disagree, val_price, target, n, budget)
+        self.S = 0.0
+
+    def rate(self, ctx):
+        return _clip_q(self.boost * self.q) if self.S >= 0 else 0.0
+
+    def observe(self, disagree, price, queried, ctx):
+        if self.S >= 0:
+            self.S = max(self.S + self.scale * ctx.last_r, -self.h)
+            if self.S == -self.h:
+                pass
+        else:
+            self.S += self.b
+
+
+class FullFeedback(Policy):
+    """Unmatched information reference: every disagreement labelled, budget not enforced."""
+
+    name = "full_feedback"
+    uncapped = True
+
+    def reset(self, *a):
+        pass
+
+    def rate(self, ctx):
+        return 1.0
+
+
 @dataclass
 class Result:
     alarm: int | None
@@ -180,7 +282,7 @@ class Result:
 
 def run_monitor(
     stream: Stream, policy: Policy, budget_rate: float, alpha: float = 0.05,
-    stop_at_alarm: bool = True, record: bool = False,
+    stop_at_alarm: bool = True, record: bool = False, engine: str = "mix",
 ) -> Result:
     spec = stream.spec
     n = spec.n
@@ -190,14 +292,15 @@ def run_monitor(
     max_price = float(MAX_PRICE_VARIABLE if spec.family == "B" or stream.price.std() > 0 else 1.0)
     cmax = spec.cmax
     policy.reset(stream.val_disagree, stream.val_price, target, n, budget)
-    proc = FastEProcess(alpha=alpha)
+    proc = StartedMixtureEngine(alpha, n) if engine == "sr" else ENGINES[engine](alpha)
+    uncapped = getattr(policy, "uncapped", False)
     spent, alarm, exhausted, log_e = 0.0, None, False, 0.0
     le, qs, qd = [], [], []
     stop = n
     ctx = Context(0, n, budget, budget, 0.0, target, float(np.mean(stream.val_disagree)), mean_price)
     for t in range(n):
         remaining = budget - spent
-        if remaining + 1e-12 < max_price:  # hard cap: cannot afford the largest tariff
+        if not uncapped and remaining + 1e-12 < max_price:  # hard cap: cannot afford the largest tariff
             exhausted, stop = True, t
             break
         ctx.t, ctx.remaining, ctx.log_e = t, remaining, log_e
@@ -224,6 +327,7 @@ def run_monitor(
         if abs(value) > bound:
             value = float(np.copysign(bound, value))
         log_e = proc.update(value, bound=bound)
+        ctx.last_r = value / bound
         if query:
             spent += float(stream.price[t])
         policy.observe(bool(stream.disagree[t]), float(stream.price[t]), query, ctx)
@@ -234,11 +338,17 @@ def run_monitor(
             if stop_at_alarm:
                 stop = t + 1
                 break
-    assert spent <= budget + 1e-9, "hard budget violated"
+    assert uncapped or spent <= budget + 1e-9, "hard budget violated"
     return Result(
         alarm, stop, exhausted, spent, budget,
         np.asarray(le), np.asarray(qs), np.asarray(qd, dtype=bool),
     )
+
+
+def make_arm(name: str) -> tuple[Policy, str]:
+    """'policy' or 'policy@engine' (engine in mix, grapa, sr)."""
+    pol, _, eng = name.partition("@")
+    return POLICIES[pol](), (eng or "mix")
 
 
 POLICIES = {
@@ -248,4 +358,6 @@ POLICIES = {
     "front_loaded": FrontLoaded,
     "uniform_temporal": UniformTemporal,
     "fixed_reserve": FixedReserve,
+    "de_cusum_style": DECuSumStyle,
+    "full_feedback": FullFeedback,
 }

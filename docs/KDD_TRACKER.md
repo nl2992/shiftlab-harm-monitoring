@@ -9,7 +9,7 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - [x] F1 Freeze tag kdd-freeze-6ec4f22; 199 tests pass in .venv (2026-12-19). Heavy experiment re-runs not repeated; committed result docs are the reference
 - [x] F2 Protocol + seed blocks frozen: docs/kdd_protocol.md
 - [x] F3 Tight uniform HT (bound 5/r+eps, no proxy) already confirmatory in docs/fair_comparison_results.md; H1 outcome: gating keeps >=10pp detection only at sparse/low disagreement (rho 0.05-0.09, r>=5%: +0.15..+0.54); at medium/high (0.25-0.40) gain <=+0.09, so broad growth-superiority claims are regime-limited (decision tree: reframe). Re-implemented as UniformHT in src/shiftlab/kdd/monitor.py
-- [~] F4 Panel: DONE in src/shiftlab/kdd (burst generator A/B, hard-capped monitor, fixed/paced/uniform HT/front-loaded/uniform-temporal/fixed-reserve; tests/test_kdd_monitor.py 16 pass). TODO: gated GRAPA, gated SR/CUSUM, DE-CuSum-style acquisition, full feedback; then dev-seed run
+- [x] F4 Panel implemented in src/shiftlab/kdd/monitor.py: uniform HT, fixed, paced, front-loaded, uniform-temporal, fixed-reserve, gated GRAPA (@grapa), SR started-mixture (@sr), DE-CuSum-style ON/OFF acquisition, full feedback (uncapped reference). 29 tests pass (hard cap on all arms, past-only rates, e-process equivalence). Not yet run at scale
 ## New research
 - [ ] R1 Disagreement/harm benchmark (Exp A,B,C; two generator families)
 - [ ] R2 V1 reserve-aware gating
@@ -38,3 +38,4 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - 2026-12-19: branch + tag created, tracker written.
 - 2026-12-19: F1, F2 done.
 - 2026-12-19: F3 ticked; F4 core harness built. Smoke (30 paths, harmful burst strong, r=10%, n=2400): detection ~0 for all policies; fixed_gate and uniform_temporal exhaust budget in 100% of paths, front_loaded 0%, paced 27% -> the exhaustion/coverage failure is reproduced; detection is low at this horizon/budget (to be mapped on dev seeds, not a result).
+- 2026-12-19 F4 smoke (EXPLORATORY, 20 dev paths, harmful_burst strong, r=20%, not a result): detection full_feedback 0.55, de_cusum_style 0.60 (spent 31% of budget), paced+SR 0.65, paced+GRAPA 0.10, paced+mix 0.05. Hypothesis to test properly: predictable PAUSING (stake 0, no -eps drag on skipped steps) and late-started components are what win, not the gating alone; SR/DE-CuSum may be the strongest comparators and may beat any reserve scheme. DE-CuSum null validity (false alarms) must be checked in C3. Honest consequence: roadmap gate 'loses to gated GRAPA/SR => main hypothesis fails' is live.
