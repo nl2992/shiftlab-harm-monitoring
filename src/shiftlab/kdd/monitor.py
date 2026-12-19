@@ -255,6 +255,45 @@ class DECuSumStyle(FixedGate):
             self.S += self.b
 
 
+class V1Reserve(Policy):
+    """Reserve-aware gating: protected reserve released by a past-only burst(+evidence) trigger."""
+
+    name = "v1_reserve"
+
+    def __init__(self, f=0.3, kappa=2.0, use_evidence=True, lam=0.7, fallback=0.8):
+        self.f, self.kappa, self.use_ev, self.lam, self.fallback = f, kappa, use_evidence, lam, fallback
+
+    def reset(self, val_disagree, val_price, target, n, budget):
+        dp = np.asarray(val_disagree) * np.asarray(val_price)
+        self.target, self.n = target, n
+        self.pace = deque(dp[-200:], maxlen=200)
+        self.slow = deque(dp[-400:], maxlen=400)
+        self.fast = deque(dp[-50:], maxlen=50)
+        self.released, self.release_t = False, None
+
+    def _release_check(self, ctx):
+        if self.released:
+            return
+        burst = np.mean(self.fast) >= self.kappa * max(np.mean(self.slow), 1e-6)
+        ev = (not self.use_ev) or ctx.log_e >= self.lam
+        if (burst and ev) or ctx.t >= self.fallback * self.n:
+            self.released, self.release_t = True, ctx.t
+
+    def rate(self, ctx):
+        self._release_check(ctx)
+        if not self.released:
+            return float(np.clip((1 - self.f) * self.target / max(np.mean(self.pace), 1e-6), 0.10, 1.0))
+        dem = max(float(np.mean(self.fast)), 1e-6)
+        return float(np.clip(ctx.remaining / (min(400, ctx.n - ctx.t) * dem), 0.10, 1.0))
+
+    def reserve(self, ctx):
+        return 0.0 if self.released else self.f * ctx.budget
+
+    def observe(self, disagree, price, queried, ctx):
+        x = float(disagree) * price
+        self.pace.append(x); self.slow.append(x); self.fast.append(x)
+
+
 class FullFeedback(Policy):
     """Unmatched information reference: every disagreement labelled, budget not enforced."""
 
@@ -360,4 +399,5 @@ POLICIES = {
     "fixed_reserve": FixedReserve,
     "de_cusum_style": DECuSumStyle,
     "full_feedback": FullFeedback,
+    "v1_reserve": V1Reserve,
 }
