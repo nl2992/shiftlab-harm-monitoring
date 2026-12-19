@@ -31,7 +31,7 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 ## Submission
 - [x] S1 Overlap audit done (docs/kdd_overlap_audit.md): shared datasets (Gas Sensor, UNSW, EIA) with harm-budget/label-cost mean C5 real-data evidence is not independent of siblings; shared method primitives; seeds disjoint. Overlap audit with other ShiftLab papers
 - [x] S2 KDD manuscript (papers/kdd2027/main.tex, acmart sigconf anonymous; 4 pages incl. appendix, under the 8-page limit; framed as diagnostic/theory paper with all negative results; every number checked against docs/kdd_*_results.md)
-- [ ] S3 Numerical/artifact reproducibility
+- [x] S3 Reproducibility: 254 tests pass; confirm stage rerun (8 reps x all cells, 2640 rows) matches outputs/kdd_val/confirm.csv with 0 mismatches; analyze_kdd_confirm.py regenerates the committed tables identically; raw CSVs archived gzip in artifacts/kdd_raw/ (outputs/ is gitignored). Caveat: only a subset of runs re-executed, not every stage.
 - [ ] S4 Final submission audit
 
 ## Log
