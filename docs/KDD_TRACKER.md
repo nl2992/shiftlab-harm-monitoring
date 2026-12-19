@@ -19,7 +19,7 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 ## Theory
 - [x] T1 Theorem 1 + proof (docs/kdd_theory.md), exact-enumeration test, empirical check on calibration seeds: consistent on iid family A; family B (clustered) violates the conditional null and breaks calibration (alarm up to 4.35%, CP upper 5.03%) — assumption sensitivity documented (docs/kdd_validity_check_results.md). Validity under adaptive acquisition + hard budget + reserve
 - [x] T2 Theorem 2 + corollaries (finite budget, opportunity bound, burst paradox rho^-2) in docs/kdd_theory.md; numerics + oracle check docs/kdd_information_bounds.md (scripts/kdd_information_bounds.py). Novelty vs DE-CuSum/QCD literature NOT claimed. Finite-budget information lower bound
-- [ ] T3 Detection-coverage trade-off bound
+- [x] T3 Theorem 3 (reserve necessity E0[S(tau)] <= Nmax - n*, coverage ceiling, delay-power ceiling, oblivious pigeonhole, frontier) in docs/kdd_theory.md; check: 0/54 ceiling violations, docs/kdd_coverage_check_results.md. Detection-coverage trade-off bound
 - [ ] T4 Candidate-specific result
 ## Confirmation
 - [ ] C1 Primary gate (+10pp or 1.5x delay, coverage>=90%, 0 budget violations)
@@ -45,3 +45,4 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - 2026-12-19 R4/R5: V3 negative; no algorithm beats DE-CuSum@mix/calendar reserve. Project pivots to diagnostic+theory contribution (Phase 9 'No' branch). Theory items T1-T4 now the main substance.
 - 2026-12-19 T1: proven; family-B nulls are marginal-only stress tests, not valid calibrations.
 - 2026-12-19 T2 done: bound holds on oracle LRT (loose 1.6-2.4x); burst paradox explains undetectable moderate harm; large gap between bound and practical engines.
+- 2026-12-19 T3 done: bound necessary and loose; reserve binds at r=5% (front-loaded/paced detect 0 at late onsets); late-onset horizon effect separate.
