@@ -121,3 +121,34 @@ def test_one_step_betting_factor_is_exact_supermartingale_increment():
             assert abs(v) <= B + 1e-12 and 1 + lam * v / B >= -1e-12
             tot += pr * (1 + lam * v / B)
         assert abs(tot - (1 + lam * (e - eps) / B)) < 1e-9
+
+
+def test_delay_preserves_hard_cap_and_delays_alarm():
+    st = make_stream(StreamSpec("silent_deterioration", n=1200, n_val=200, harm="strong"), 21)
+    a = run_monitor(st, POLICIES["paced_gate"](), 0.2, engine="sr", delay=0)
+    b = run_monitor(st, POLICIES["paced_gate"](), 0.2, engine="sr", delay=25)
+    assert b.spent <= b.budget + 1e-9
+    if a.alarm is not None and b.alarm is not None:
+        assert b.alarm >= a.alarm  # same factors, applied 25 events later
+
+
+@pytest.mark.parametrize("name", CAPPED)
+def test_every_policy_is_past_only(name):
+    st = make_stream(StreamSpec("harmful_burst", n=700, n_val=200, harm="strong"), 31)
+    k = 350
+    a = run_monitor(st, make_arm(name)[0], 0.1, stop_at_alarm=False, record=True)
+    st.disagree[k] = ~st.disagree[k]
+    st.cost[k] = 5.0 if st.disagree[k] else 0.0
+    b = run_monitor(st, make_arm(name)[0], 0.1, stop_at_alarm=False, record=True)
+    assert np.array_equal(a.q[: k + 1], b.q[: k + 1])
+    assert np.array_equal(a.log_e[:k], b.log_e[:k])
+
+
+def test_no_oracle_fields_read_by_monitor_or_policies():
+    import inspect
+
+    import shiftlab.kdd.monitor as m
+
+    src = inspect.getsource(m)
+    for banned in ("stream.rho", "stream.excess", "stream.onset", ".spec.rho", "harm_cum"):
+        assert banned not in src, banned
