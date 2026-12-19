@@ -1,0 +1,42 @@
+# KDD tracker 2: delayed feedback x disagreement bursts x finite budgets (branch `kdd-2027`)
+
+Source: user roadmap "KDD roadmap to 8.5/10" (second round, 2026-12-19). Predecessor: docs/KDD_TRACKER.md (all items done; checkpoint tag `kdd-checkpoint-6fdff18`).
+Direction: reframe the paper from "comparing acquisition policies" to "delayed feedback + disagreement bursts + finite label budgets". No broad algorithm search. V1-V4 compressed to ablations/appendix; negatives preserved in repo.
+Rules: freeze protocol before each run; fresh disjoint seed blocks (start at 81,000,000); negatives preserved; no fabrication; hard-budget violations must be exactly 0 (validity, not negotiable). Commits local, then push to origin/kdd-2027 (PR #3 is open); never merge.
+
+## Modest success gates (restated by user instruction: "modest baselines, not crazy benchmarks")
+Replaces the roadmap's +10pp / 3pp / 5pp targets. A gate is MET if:
+- Engine-matched detection gain over the delay-adapted baseline: point estimate > 0 and paired 95% CI lower bound > 0 in the primary delayed region (delay >= 25). No fixed pp threshold. (Previously observed: +8.2pp.)
+- Delay-free (delay 0) deterioration vs the same baseline: <= 5pp.
+- Benign-burst exhaustion deterioration: <= 10pp.
+- Calibration: simultaneous CP upper bound <= 5%, hard-budget violations exactly 0.
+- Real data: direction predicted by the mechanism in >= 2 informative domains (not 3), no requirement that every dataset be positive.
+- Theory: >= 1 correct, clearly-proved statement beyond restating existing bounds; otherwise labelled explanatory.
+Failed gates are recorded and the decision tree followed (positive but small -> mechanism+theory framing; no advantage -> kill superiority claim, pivot to detectability/benchmark).
+
+## Phase 0 Correctness
+- [ ] P0.1 Checkpoint tag (done: kdd-checkpoint-6fdff18)
+- [ ] P0.2 Literature: restore DISCERN, expand quickest-change-detection review (refs.bib, related work)
+- [ ] P0.3 Correct T2-T4 statements/assumptions/proof boundaries in docs/kdd_theory.md and paper
+- [ ] P0.4 Audit delayed-feedback bookkeeping: requested / pending / released labels; budget-exhaustion no longer drops pending labels (separate t_exhaust, t_final_reveal, t_horizon); sensitivity run with both conventions on existing cells
+- [ ] P0.5 Max tariff a declared config parameter, not inferred from realised stream
+- [ ] P0.6 Freeze new hypotheses/metrics/seed blocks (docs/kdd_delay2_protocol.md)
+## Phase 1 Theory
+- [ ] T5 Delay-adjusted detectability bound kl(1-b,a) <= kappa E1[N_revealed(D)]; constant-delay opportunity bound kappa*rho*(D-d)+
+- [ ] T6 Budget-delay-coverage frontier (unknown onset, delay, pending commitments, benign bursts)
+- [ ] T7 Small exact-oracle model: delay-free vs delayed detectability separation
+## Phase 2 Mechanism ablation (highest value)
+- [ ] A1 Implement ablation arms on SR engine: DE-CuSum-style, V2, V2-no-burst-trigger, V2-no-evidence-gate, delay-adapted DE-CuSum, V2+pending-control
+- [ ] A2 Screen representative cells (dev seeds), freeze balanced confirmatory panel
+- [ ] A3 Confirmatory run (fresh seeds) and analysis; outputs: paired diffs+CI, censored delays, actual spend, pending at alarm, benign exhaustion, Pareto frontier
+## Phase 3 One pending-aware extension (conditional on A3)
+- [ ] M1 Pending-aware V2 (only if pending evidence is the bottleneck); kill if it does not beat delay-adapted DE-CuSum on validation seeds
+## Phase 4 Random delays + validity
+- [ ] D1 Delay mechanisms: geometric, bursty exogenous, tariff-dependent, outcome-dependent (stress); reveal-order procedure justified
+- [ ] D2 Clustered generator satisfying the eventwise conditional null; 5,000 paths/config, simultaneous bounds
+## Phase 5 Real data delay
+- [ ] R1 Delayed replay on Gas, Electricity, Covertype, EIA (all six BAs), engine-matched; Airlines/UNSW as controls; imposed vs historical delays labelled
+## Manuscript
+- [ ] W1 Rewrite: title "Detecting Model Regressions under Delayed Feedback and Finite Label Budgets"; V1-V4/tables to appendix; figures 1-3
+- [ ] W2 Audit numbers vs docs, update final audit, push
+## Log
