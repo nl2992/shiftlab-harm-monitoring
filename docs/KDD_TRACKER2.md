@@ -15,11 +15,11 @@ Replaces the roadmap's +10pp / 3pp / 5pp targets. A gate is MET if:
 Failed gates are recorded and the decision tree followed (positive but small -> mechanism+theory framing; no advantage -> kill superiority claim, pivot to detectability/benchmark).
 
 ## Phase 0 Correctness
-- [ ] P0.1 Checkpoint tag (done: kdd-checkpoint-6fdff18)
-- [ ] P0.2 Literature: restore DISCERN, expand quickest-change-detection review (refs.bib, related work)
-- [ ] P0.3 Correct T2-T4 statements/assumptions/proof boundaries in docs/kdd_theory.md and paper
-- [ ] P0.4 Audit delayed-feedback bookkeeping: requested / pending / released labels; budget-exhaustion no longer drops pending labels (separate t_exhaust, t_final_reveal, t_horizon); sensitivity run with both conventions on existing cells
-- [ ] P0.5 Max tariff a declared config parameter, not inferred from realised stream
+- [x] P0.1 Checkpoint tag kdd-checkpoint-6fdff18
+- [x] P0.2 DONE (DISCERN + Page/Lorden/Moustakides/Lai/Tartakovsky refs added to papers/kdd2027/refs.bib, related work paragraph extended). Literature: restore DISCERN, expand quickest-change-detection review (refs.bib, related work)
+- [x] P0.3 DONE (docs/kdd_theory.md 'Corrections and proof boundaries'). Correct T2-T4 statements/assumptions/proof boundaries in docs/kdd_theory.md and paper
+- [x] P0.4 DONE: run_monitor now tracks requested/released/pending and has drain=; sensitivity docs/kdd_drain_results.md: the +0.082 engine-matched margin does NOT survive (V2-de_sr = -0.035 [-0.085,+0.015] with drain on dev seeds); paper caveat added; drain=True primary from now. Audit delayed-feedback bookkeeping: requested / pending / released labels; budget-exhaustion no longer drops pending labels (separate t_exhaust, t_final_reveal, t_horizon); sensitivity run with both conventions on existing cells
+- [x] P0.5 DONE (Stream.max_price declared by the generator; run_monitor(max_price=) override). Max tariff a declared config parameter, not inferred from realised stream
 - [ ] P0.6 Freeze new hypotheses/metrics/seed blocks (docs/kdd_delay2_protocol.md)
 ## Phase 1 Theory
 - [ ] T5 Delay-adjusted detectability bound kl(1-b,a) <= kappa E1[N_revealed(D)]; constant-delay opportunity bound kappa*rho*(D-d)+
