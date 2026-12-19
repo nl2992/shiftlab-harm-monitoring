@@ -1,0 +1,19 @@
+# R1 Exp C (second part) and V4 (proxy-weighted two-timescale): protocol frozen before the run
+
+Disclosure: V4 was written after the confirmatory failure of V2 and the delay observation, and smoke-tested once on 40 paths per setting (harmful_burst strong, r = 10%, sr engine, seeds 90,000-90,039, proxy corr 0 and 0.7): V4 0.175 / 0.95, V2 0.225 / 0.225. Those seeds are outside every registered block. Parameters (beta 0.5, clip [0.3, 3], V2 parameters as in the confirmatory run) are fixed here; nothing is tuned afterwards.
+V4: V2 rate multiplied by clip(1 + 0.5 z, 0.3, 3), z = current proxy standardised by the running mean/sd over past disagreement events (inactive for the first 20 disagreements). Validity: q_t measurable w.r.t. past and current proxy, coin independent of the label given these, bound uses realised q_t (extension of Theorem 1; tested by cap test and calibration below).
+Proxy generator (src/shiftlab/kdd/stress.py): corr * (+1 if harmful draw else -1) + sqrt(1-corr^2) N(0,1); corr in {0 (uninformative), 0.3, 0.5, 0.7}.
+
+## Part 1: proxies (seeds 77,000,000 + 1000*cell + rep; 200 reps; family A; strong harm; n 2400; budgets 5/10/20%)
+Scenarios harmful_burst, silent_deterioration, benign_burst, stable_null. Arms: v4@sr, v2@sr, de_cusum@mix, fixed_reserve@sr, paced_gate@sr, full_feedback@mix. The non-V4 arms ignore the proxy.
+Hypotheses, in force before running:
+- H-V4a: at corr 0.5 and 0.7, pooled harmful_burst detection V4 - V2 >= +0.10 with paired-bootstrap lower CI bound > 0.
+- H-V4b: at corr 0, V4 - V2 pooled harmful_burst detection has lower CI bound > -0.05 (non-inferior), and benign-burst exhaustion V4 <= V2 + 0.05.
+- H-V4c (no gate, reported): V4 vs de_cusum@mix at each corr; silent deterioration and false alarms.
+Calibration: boundary_burst (excess exactly eps), r in {0.1, 0.2}, V4 at corr 0 and 0.5, 3000 paths each (seeds 77,500,000+), ever-alarm CP upper bound must be <= 0.05.
+
+## Part 2: further stress (seeds 78,000,000 + ..., 200 reps, budgets 10/20%, arms v2@sr, v4@sr corr 0 only, de_cusum@mix, fixed_reserve@sr, paced_gate@sr, full_feedback@mix)
+- Multiple interventions: scenarios benign_then_harm and harm_recover_harm (added to burst.py).
+- Noisy rho: harmful_burst with policy warm-up truncated to the last 30 events, or disagreement warm-up thinned x0.5 or duplicated x2.
+Descriptive only; no gates.
+Honesty rule: V4's advantage under an informative proxy is expected by construction (the proxy leaks label information); the claim is limited to "a cheap informative signal helps and an uninformative one costs little", not a new state of the art without such a signal.

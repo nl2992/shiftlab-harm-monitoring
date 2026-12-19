@@ -64,6 +64,7 @@ class Stream:
     rho: np.ndarray  # evaluator truth
     excess: np.ndarray  # evaluator truth: expected paired cost per event
     onset: int | None  # first event with excess > EPS (None for null scenarios)
+    proxy: np.ndarray | None = None  # optional per-event side signal observed before the label decision (R1 Exp C / V4)
 
 
 def schedule(spec: StreamSpec) -> tuple[np.ndarray, np.ndarray]:
@@ -97,6 +98,17 @@ def schedule(spec: StreamSpec) -> tuple[np.ndarray, np.ndarray]:
         w = after & (((t - t0) % spec.period) < spec.duration)
         rho[w] = spec.rho1
         e[w] = hi
+    elif s == "benign_then_harm":  # R1 Exp C: an earlier benign intervention burst, then a harmful burst
+        w = (t >= int(0.2 * n)) & (t < t0)
+        rho[w] = spec.rho1
+        rho[after] = spec.rho1
+        e[after] = hi
+    elif s == "harm_recover_harm":  # R1 Exp C: harmful burst, recovery, second harmful burst
+        d = spec.duration
+        w1 = after & (t < t0 + d)
+        w2 = t >= t0 + 2 * d
+        rho[w1 | w2] = spec.rho1
+        e[w1 | w2] = hi
     elif s == "gradual_deterioration":
         f = np.clip((t - t0) / spec.ramp, 0, 1) * after
         rho = spec.rho0 + f * (spec.rho1 - spec.rho0)

@@ -169,3 +169,17 @@ def test_seed_blocks_are_disjoint_and_not_prior():
         assert b1 < a2, (n1, n2)
     for a, b in SEED_BLOCKS.values():
         assert all(b < c or a > d for c, d in PRIOR_SERIES)
+
+
+def test_v4_proxy_cap_and_proxy_streams():
+    from shiftlab.kdd.burst import StreamSpec, make_stream
+    from shiftlab.kdd.monitor import V4ProxyTwoTimescale, run_monitor
+    from shiftlab.kdd.stress import with_proxy, with_noisy_rho
+    for corr in (0.0, 0.7):
+        for tariffs in ("unit", "variable"):
+            st = with_proxy(make_stream(StreamSpec("harmful_burst", harm="strong"), 123, tariffs), corr, 5)
+            for rate in (0.05, 0.2):
+                r = run_monitor(st, V4ProxyTwoTimescale(), rate, engine="sr")
+                assert r.spent <= r.budget + 1e-9
+    st = with_noisy_rho(make_stream(StreamSpec("benign_then_harm", harm="strong"), 3), k=30, scale=0.5)
+    assert len(st.val_disagree) == 30 and make_stream(StreamSpec("harm_recover_harm", harm="strong"), 3).onset == 1200
