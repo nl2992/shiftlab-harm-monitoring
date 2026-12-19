@@ -22,8 +22,8 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - [x] T3 Theorem 3 (reserve necessity E0[S(tau)] <= Nmax - n*, coverage ceiling, delay-power ceiling, oblivious pigeonhole, frontier) in docs/kdd_theory.md; check: 0/54 ceiling violations, docs/kdd_coverage_check_results.md. Detection-coverage trade-off bound
 - [ ] T4 Candidate-specific result
 ## Confirmation
-- [ ] C1 Primary gate (+10pp or 1.5x delay, coverage>=90%, 0 budget violations)
-- [ ] C2 Secondary noninferiority (<=3pp)
+- [x] C1 Primary gate run on confirmatory seeds: FAIL (V2 vs de_cusum@mix -0.091, CI [-0.117,-0.064]; delay ratio 0.87; coverage .998 and 0 budget violations met) docs/kdd_confirmatory_results.md. Primary gate (+10pp or 1.5x delay, coverage>=90%, 0 budget violations)
+- [x] C2 Secondary non-inferiority run: FAIL (transient -0.106; silent +0.140 met). Secondary noninferiority (<=3pp)
 - [ ] C3 Null calibration (>=5000 paths) + leakage audit
 - [ ] C4 Fresh EIA observations
 - [ ] C5 >=3 application domains
@@ -47,3 +47,4 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - 2026-12-19 T2 done: bound holds on oracle LRT (loose 1.6-2.4x); burst paradox explains undetectable moderate harm; large gap between bound and practical engines.
 - 2026-12-19 T3 done: bound necessary and loose; reserve binds at r=5% (front-loaded/paced detect 0 at late onsets); late-onset horizon effect separate.
 - 2026-12-19 T4 done (honest scope: governor guarantee, no superiority). Theory block T1-T4 complete.
+- 2026-12-19 C1/C2: both FAIL on untouched confirmatory seeds (as pre-registered expectation). Paper cannot claim algorithmic superiority; pivot stands.
