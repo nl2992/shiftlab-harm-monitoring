@@ -85,3 +85,16 @@ def test_v2_hard_cap_and_past_only():
     st.cost[k] = 5.0 if st.disagree[k] else 0.0
     b = run_monitor(st, V2TwoTimescale(), 0.1, stop_at_alarm=False, engine="sr", record=True)
     assert np.array_equal(a.q[: k + 1], b.q[: k + 1])
+
+
+def test_v3_hard_cap_and_past_only():
+    from shiftlab.kdd.monitor import V3EvidenceGrowth
+
+    st = make_stream(StreamSpec("harmful_burst", n=900, n_val=200, harm="strong"), 17)
+    a = run_monitor(st, V3EvidenceGrowth(), 0.1, stop_at_alarm=False, engine="sr", record=True)
+    assert a.spent <= a.budget + 1e-9
+    k = 450
+    st.disagree[k] = ~st.disagree[k]
+    st.cost[k] = 5.0 if st.disagree[k] else 0.0
+    b = run_monitor(st, V3EvidenceGrowth(), 0.1, stop_at_alarm=False, engine="sr", record=True)
+    assert np.array_equal(a.q[: k + 1], b.q[: k + 1])
