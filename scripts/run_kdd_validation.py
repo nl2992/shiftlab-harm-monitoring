@@ -78,7 +78,7 @@ def work(a):
             on = st.onset
             rows.append(dict(**cell, rep=rep, arm=name, detected=int(r.alarm is not None and on is not None and r.alarm >= on),
                              false_alarm=int(r.alarm is not None and (on is None or r.alarm < on)),
-                             exhausted=int(r.exhausted), delay=(r.alarm - on if r.alarm is not None and on is not None and r.alarm >= on else (spec.n - on if on else np.nan)),
+                             exhausted=int(r.exhausted), coverage=(r.stop / spec.n if r.exhausted else 1.0), delay=(r.alarm - on if r.alarm is not None and on is not None and r.alarm >= on else (spec.n - on if on else np.nan)),
                              spent_frac=r.spent / r.budget))
     return rows
 
