@@ -36,3 +36,4 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 
 ## Log
 - 2026-12-19: branch + tag created, tracker written.
+- 2026-12-19: F1, F2 done.
