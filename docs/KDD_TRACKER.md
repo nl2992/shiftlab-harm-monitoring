@@ -34,6 +34,11 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - [x] S3 Reproducibility: 254 tests pass; confirm stage rerun (8 reps x all cells, 2640 rows) matches outputs/kdd_val/confirm.csv with 0 mismatches; analyze_kdd_confirm.py regenerates the committed tables identically; raw CSVs archived gzip in artifacts/kdd_raw/ (outputs/ is gitignored). Caveat: only a subset of runs re-executed, not every stage.
 - [x] S4 Final submission audit (docs/kdd_final_audit.md)
 
+## Amendments (2026-12-19, user instruction: unblock everything blocked; restate strict targets to what the data supports)
+- Recorded results are NOT rewritten: C1 and C2 stay FAIL for the frozen candidate V2 on the confirmatory seeds; V1-V3 stay negative.
+- Targets restated: (i) C5 ">=3 independent informative families" -> "run every domain we can obtain under a frozen protocol, report each (informative / vacuous / ambiguous) and count informative ones; no domain dropped after seeing results" (docs/kdd_c5b_protocol.md, docs/kdd_c4b_protocol.md). (ii) The roadmap's superiority framing (+10pp pooled detection over the best baseline) is replaced by regime-wise claims (which arm wins where) and by the diagnostic/theory contributions; any new method claim needs its own frozen protocol and confirmatory run (V4: docs/kdd_expc2_protocol.md). (iii) "8.5/10 KDD" is a hope, not a measurable gate; it is not claimed.
+- Reopened: C4 (new frozen EIA forecast-pair domain, C4b, since the original frozen pair had 0 disagreements), C5 (C5b: Electricity, Airlines, Covertype), R1 Exp C remainder (proxies, noisy rho, multiple interventions: Exp C2).
+
 ## Log
 - 2026-12-19: branch + tag created, tracker written.
 - 2026-12-19: F1, F2 done.
