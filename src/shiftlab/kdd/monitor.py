@@ -453,7 +453,7 @@ def run_monitor(
     cmax = spec.cmax
     policy.cmax = cmax
     policy.reset(stream.val_disagree, stream.val_price, target, n, budget)
-    proc = StartedMixtureEngine(alpha, n) if engine == "sr" else ENGINES[engine](alpha)
+    proc = StartedMixtureEngine(alpha, n, spacing=max(200, n // 12)) if engine == "sr" else ENGINES[engine](alpha)
     uncapped = getattr(policy, "uncapped", False)
     spent, alarm, exhausted, log_e = 0.0, None, False, 0.0
     le, qs, qd = [], [], []
