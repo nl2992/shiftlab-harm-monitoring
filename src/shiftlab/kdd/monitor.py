@@ -14,6 +14,7 @@ from dataclasses import dataclass
 import numpy as np
 
 import math
+from time import perf_counter as _perf
 
 from .burst import EPS, Stream
 
@@ -442,6 +443,7 @@ class Result:
 def run_monitor(
     stream: Stream, policy: Policy, budget_rate: float, alpha: float = 0.05,
     stop_at_alarm: bool = True, record: bool = False, engine: str = "mix", delay: int = 0,
+    stamps: list | None = None,
 ) -> Result:
     """delay: fixed label delay in events; factors are applied in event order when revealed (T1 remark b)."""
     spec = stream.spec
@@ -461,6 +463,8 @@ def run_monitor(
     stop = n
     ctx = Context(0, n, budget, budget, 0.0, target, float(np.mean(stream.val_disagree)), mean_price)
     for t in range(n):
+        if stamps is not None:
+            stamps.append(_perf())
         remaining = budget - spent
         if not uncapped and remaining + 1e-12 < max_price:  # hard cap: cannot afford the largest tariff
             exhausted, stop = True, t
