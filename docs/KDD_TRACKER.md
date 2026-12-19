@@ -18,7 +18,7 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - [x] R5 Decision: NO superiority candidate frozen (docs/kdd_candidate_decision.md); C1 declared unsuccessful in advance; confirmatory seeds reserved for a descriptive regime map. Freeze validation-selected candidate
 ## Theory
 - [x] T1 Theorem 1 + proof (docs/kdd_theory.md), exact-enumeration test, empirical check on calibration seeds: consistent on iid family A; family B (clustered) violates the conditional null and breaks calibration (alarm up to 4.35%, CP upper 5.03%) — assumption sensitivity documented (docs/kdd_validity_check_results.md). Validity under adaptive acquisition + hard budget + reserve
-- [ ] T2 Finite-budget information lower bound
+- [x] T2 Theorem 2 + corollaries (finite budget, opportunity bound, burst paradox rho^-2) in docs/kdd_theory.md; numerics + oracle check docs/kdd_information_bounds.md (scripts/kdd_information_bounds.py). Novelty vs DE-CuSum/QCD literature NOT claimed. Finite-budget information lower bound
 - [ ] T3 Detection-coverage trade-off bound
 - [ ] T4 Candidate-specific result
 ## Confirmation
@@ -44,3 +44,4 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - 2026-12-19 R3: V2 fails proceed-criterion; strongest comparator on validation is de_cusum@mix (pausing). Pausing mechanism is DE-CuSum's, so novelty must come from V3 evidence-growth allocation or theory (lower bounds), else the superiority claim is dropped per decision tree.
 - 2026-12-19 R4/R5: V3 negative; no algorithm beats DE-CuSum@mix/calendar reserve. Project pivots to diagnostic+theory contribution (Phase 9 'No' branch). Theory items T1-T4 now the main substance.
 - 2026-12-19 T1: proven; family-B nulls are marginal-only stress tests, not valid calibrations.
+- 2026-12-19 T2 done: bound holds on oracle LRT (loose 1.6-2.4x); burst paradox explains undetectable moderate harm; large gap between bound and practical engines.
