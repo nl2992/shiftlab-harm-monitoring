@@ -29,3 +29,16 @@ H-D (validity): hard-budget violations exactly 0 over all capped arms; false ala
 Mechanism reading (descriptive, not gated): the drop v2 - v2_noburst attributes advantage to the trigger; v2 - v2_nopause to pausing; v2_pa - v2 and de_pa - de to pending-awareness.
 Decision tree (tracker): H-A met -> mechanism+method contribution; H-A not met but V2 > de (delay-unaware) -> mechanism/theory framing; otherwise kill superiority claim.
 Metrics: detection, censored lag (n - onset when undetected), actual spend fraction, pending at stop, benign exhaustion, detection-vs-coverage Pareto.
+
+## ADDENDUM 1 (2026-12-19, after the screen, before the confirmatory run): comparators, panel, seeds
+Screen finding: de_pa is a degenerate (never-pause) comparator (docs/kdd_delay2_screen_results.md). To avoid a strawman win, H-A is evaluated against EACH of de and de_pa and a claim is made only where V2 is better than both; the delay-adapted comparator slot is honestly reported as "de_pa (degenerate) + de (delay-unaware)" and no better delay-adapted design is claimed.
+H-A (restated): per cell group, V2 - de and V2 - de_pa paired detection differences with 95% bootstrap CIs; the pass condition is lower bound > 0 against both, harmful_burst, strong harm, delay in {25,100,200}, budgets {10,20%}, pooled over onsets.
+H-C (restated, the likely real effect): benign-burst exhaustion difference V2 - de, pooled over delays 25/100/200 at 10% (hypothesis: negative, CI upper bound < 0).
+H-E (mechanism): v2_noburst - v2 detection and exhaustion differences, equivalence margin +-0.05 (hypothesis: the burst trigger is inert, expected from the screen).
+H-B, H-D unchanged. If H-A fails and H-C holds: report V2 as a budget-preservation mechanism, not a detection method.
+Confirmatory panel (family A, SR engine, drain=True, 400 reps/cell, seeds 83,000,000 + 1000*cell + rep):
+ - harmful_burst x harm {moderate,strong} x onset {0.25,0.5,0.75} x delay {0,25,100,200} x budget {10%,20%}  (48 cells; 5% omitted: no capped arm exceeds .11 in the screen, reported there)
+ - transient_harmful_burst x strong x onset 0.5 x delay x budget {10%,20%} (8 cells)
+ - benign_burst x onset {0.25,0.5,0.75} x delay x budget {5%,10%,20%} (36 cells)
+ - stable_null x delay x budget {5%,10%,20%} (12 cells) for false alarms (CP upper bound).
+Arms: de, de_pa, v2, v2_noburst, v2_nopause, v2_pa, fixed_reserve, paced_gate, full_feedback.

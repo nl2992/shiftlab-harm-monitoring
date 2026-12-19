@@ -12,12 +12,15 @@ DE = dict(h=0.05, b=0.002, on_boost=1.5)
 ARMS = {  # all primary arms on the SR engine
     "de": ("de", DE), "de_pa": ("de", dict(DE, pending_aware=True)),
     "v2": ("v2", V2), "v2_noburst": ("v2", dict(V2, kappa=1e9)), "v2_nopause": ("v2", dict(V2, pause=False)), "v2_pa": ("v2", dict(V2, pending_aware=True)),
-    "fixed_reserve": ("fres", dict(reserve_frac=0.5, release_frac=0.6)), "paced_gate": ("paced", {}), "uniform_ht": ("uh", {}), "full_feedback": ("ff", {}),
+    "fixed_reserve": ("fres", dict(reserve_frac=0.5, release_frac=0.6)), "paced_gate": ("paced", {}), "full_feedback": ("ff", {}),
 }
 SCREEN = [dict(scenario=s, harm=h, delay=d, budget=r) for s in ("harmful_burst", "benign_burst", "transient_harmful_burst", "recurring_bursts", "gradual_deterioration")
           for h in ("moderate", "strong") for d in (0, 25, 100, 200) for r in (0.05, 0.10, 0.20)]
-CONF = []  # frozen later
-MODES = {"screen": (SCREEN, 82_000_000, 100)}
+CONF = ([dict(scenario="harmful_burst", harm=h, onset=o, delay=d, budget=r) for h in ("moderate", "strong") for o in (0.25, 0.5, 0.75) for d in (0, 25, 100, 200) for r in (0.10, 0.20)]
+        + [dict(scenario="transient_harmful_burst", harm="strong", onset=0.5, delay=d, budget=r) for d in (0, 25, 100, 200) for r in (0.10, 0.20)]
+        + [dict(scenario="benign_burst", harm="strong", onset=o, delay=d, budget=r) for o in (0.25, 0.5, 0.75) for d in (0, 25, 100, 200) for r in (0.05, 0.10, 0.20)]
+        + [dict(scenario="stable_null", harm="strong", onset=0.5, delay=d, budget=r) for d in (0, 25, 100, 200) for r in (0.05, 0.10, 0.20)])
+MODES = {"screen": (SCREEN, 82_000_000, 100), "confirm": (CONF, 83_000_000, 400)}
 def work(a):
     i, c, base, reps = a; rows = []
     drain = os.environ.get("DRAIN", "1") == "1"
