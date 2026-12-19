@@ -20,7 +20,7 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - [x] T1 Theorem 1 + proof (docs/kdd_theory.md), exact-enumeration test, empirical check on calibration seeds: consistent on iid family A; family B (clustered) violates the conditional null and breaks calibration (alarm up to 4.35%, CP upper 5.03%) — assumption sensitivity documented (docs/kdd_validity_check_results.md). Validity under adaptive acquisition + hard budget + reserve
 - [x] T2 Theorem 2 + corollaries (finite budget, opportunity bound, burst paradox rho^-2) in docs/kdd_theory.md; numerics + oracle check docs/kdd_information_bounds.md (scripts/kdd_information_bounds.py). Novelty vs DE-CuSum/QCD literature NOT claimed. Finite-budget information lower bound
 - [x] T3 Theorem 3 (reserve necessity E0[S(tau)] <= Nmax - n*, coverage ceiling, delay-power ceiling, oblivious pigeonhole, frontier) in docs/kdd_theory.md; check: 0/54 ceiling violations, docs/kdd_coverage_check_results.md. Detection-coverage trade-off bound
-- [ ] T4 Candidate-specific result
+- [x] T4 Theorem 4 for the rationed-pacing rule (governor inside V2/V3), NOT a superiority claim: (i) resource guarantee verified empirically (docs/kdd_ration_check_results.md); (ii) delay bound analytic only. Candidate-specific result
 ## Confirmation
 - [x] C1 Primary gate run on confirmatory seeds: FAIL (V2 vs de_cusum@mix -0.091, CI [-0.117,-0.064]; delay ratio 0.87; coverage .998 and 0 budget violations met) docs/kdd_confirmatory_results.md. Primary gate (+10pp or 1.5x delay, coverage>=90%, 0 budget violations)
 - [x] C2 Secondary non-inferiority run: FAIL (transient -0.106; silent +0.140 met). Secondary noninferiority (<=3pp)
