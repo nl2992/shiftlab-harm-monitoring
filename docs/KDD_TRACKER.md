@@ -39,6 +39,8 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - Targets restated: (i) C5 ">=3 independent informative families" -> "run every domain we can obtain under a frozen protocol, report each (informative / vacuous / ambiguous) and count informative ones; no domain dropped after seeing results" (docs/kdd_c5b_protocol.md, docs/kdd_c4b_protocol.md). (ii) The roadmap's superiority framing (+10pp pooled detection over the best baseline) is replaced by regime-wise claims (which arm wins where) and by the diagnostic/theory contributions; any new method claim needs its own frozen protocol and confirmatory run (V4: docs/kdd_expc2_protocol.md). (iii) "8.5/10 KDD" is a hope, not a measurable gate; it is not claimed.
 - Reopened: C4 (new frozen EIA forecast-pair domain, C4b, since the original frozen pair had 0 disagreements), C5 (C5b: Electricity, Airlines, Covertype), R1 Exp C remainder (proxies, noisy rho, multiple interventions: Exp C2).
 
+- [x] X1 Confirmatory test of the delay lead (docs/kdd_delay_protocol.md, docs/kdd_delay_results.md): G1-G5 all MET on seeds 80M+ (V2 - DE-CuSum@mix +0.263 [0.220,0.305] at 10%, delays 25+100; engine-matched +0.082 [0.040,0.123]; DE-CuSum@mix loses 0.33 from delay 0 to 100). Lead CONFIRMED, narrow scope; V2 still not the best arm overall.
+
 ## Log
 - 2026-12-19: branch + tag created, tracker written.
 - 2026-12-19: F1, F2 done.
