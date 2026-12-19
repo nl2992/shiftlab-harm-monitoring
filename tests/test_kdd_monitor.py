@@ -70,3 +70,18 @@ def test_v1_reserve_not_spent_before_release_and_cap_holds():
         assert r.spent <= r.budget + 1e-9
         if pol.release_t is None:  # never released: only the regular half may be spent
             assert r.spent <= 0.5 * r.budget + 1.0 + 1e-9
+
+
+def test_v2_hard_cap_and_past_only():
+    from shiftlab.kdd.monitor import V2TwoTimescale
+
+    for tar in ("unit", "variable"):
+        st = make_stream(StreamSpec("harmful_burst", n=900, n_val=200, harm="strong"), 13, tar)
+        r = run_monitor(st, V2TwoTimescale(), 0.1, stop_at_alarm=False, engine="sr", record=True)
+        assert r.spent <= r.budget + 1e-9
+    k = 400
+    a = run_monitor(st, V2TwoTimescale(), 0.1, stop_at_alarm=False, engine="sr", record=True)
+    st.disagree[k] = ~st.disagree[k]
+    st.cost[k] = 5.0 if st.disagree[k] else 0.0
+    b = run_monitor(st, V2TwoTimescale(), 0.1, stop_at_alarm=False, engine="sr", record=True)
+    assert np.array_equal(a.q[: k + 1], b.q[: k + 1])
