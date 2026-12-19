@@ -11,13 +11,14 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from shiftlab.kdd.burst import EPS, StreamSpec, make_stream  # noqa: E402
-from shiftlab.kdd.monitor import (DECuSumStyle, FixedReserve, PacedGate, V1Reserve, V2TwoTimescale, V3EvidenceGrowth, run_monitor)  # noqa: E402
+from shiftlab.kdd.monitor import (DECuSumStyle, FixedGate, FixedReserve, FullFeedback, PacedGate, UniformHT, V1Reserve, V2TwoTimescale, V3EvidenceGrowth, run_monitor)  # noqa: E402
 
 SCEN = ("harmful_burst", "benign_burst", "stable_null")
+CONF_SCEN = ("harmful_burst", "silent_deterioration", "transient_harmful_burst", "benign_burst", "stable_null")
 
 
-def cells():
-    return [dict(family=f, scenario=s, budget=r) for f in "AB" for s in SCEN for r in (0.05, 0.10, 0.20)]
+def cells(conf=False):
+    return [dict(family=f, scenario=s, budget=r) for f in "AB" for s in (CONF_SCEN if conf else SCEN) for r in (0.05, 0.10, 0.20)]
 
 
 def v1_arms():
@@ -63,7 +64,7 @@ def base_arms():
 
 def build(spec):
     kind, kw = spec
-    return {"v1": V1Reserve, "v2": V2TwoTimescale, "v3": V3EvidenceGrowth, "paced": PacedGate, "fres": FixedReserve, "de": DECuSumStyle}[kind](**kw)
+    return {"fg": FixedGate, "uh": UniformHT, "ff": FullFeedback, "v1": V1Reserve, "v2": V2TwoTimescale, "v3": V3EvidenceGrowth, "paced": PacedGate, "fres": FixedReserve, "de": DECuSumStyle}[kind](**kw)
 
 
 def work(a):
@@ -95,6 +96,16 @@ if __name__ == "__main__":
         arms.update(h2h_baselines())
         arms["v2|k=3.0|up=1.5|dn=0.5|lam=0.0|h=0.05|b=0.002"] = v2_arms()["v2|k=3.0|up=1.5|dn=0.5|lam=0.0|h=0.05|b=0.002"]
         base, reps = 71_950_000, 200
+    elif stage == "confirm":
+        arms = {"v2|k=3.0|up=1.5|dn=0.5|lam=0.0|h=0.05|b=0.002@sr": (("v2", dict(kappa=3.0, up=1.5, down=0.5, lam=0.0, h=0.05, b=0.002)), "sr"),
+                "v1|f=0.2|k=2.0|ev=1|fb=1.0@sr": (("v1", dict(f=0.2, kappa=2.0, use_evidence=True, fallback=1.0)), "sr"),
+                "v3|d=0.2|fc=slow|k=2.0@sr": (("v3", dict(delta=0.2, forecast="slow", kappa=2.0)), "sr"),
+                "de_cusum@mix": (("de", dict(h=0.05, b=0.001, on_boost=1.5)), "mix"),
+                "de_cusum@sr": (("de", dict(h=0.05, b=0.002, on_boost=1.5)), "sr"),
+                "fixed_reserve@sr": (("fres", dict(reserve_frac=0.5, release_frac=0.6)), "sr"),
+                "paced_gate@sr": (("paced", {}), "sr"), "paced_gate@mix": (("paced", {}), "mix"),
+                "fixed_gate@mix": (("fg", {}), "mix"), "uniform_ht@mix": (("uh", {}), "mix"), "full_feedback@mix": (("ff", {}), "mix")}
+        base, reps = 73_000_000, 300
     elif stage == "grid_base": arms, base, reps = base_arms(), 71_000_000, 60
     else:
         allarms = {**v1_arms(), **base_arms()}
@@ -102,7 +113,7 @@ if __name__ == "__main__":
         arms["fixed_gate@sr"] = (("fres", dict(reserve_frac=0.0, release_frac=0.0)), "sr")
         base, reps = 71_500_000, 200
     if len(sys.argv) > 3: reps = int(sys.argv[3])
-    jobs = [(i, c, reps, arms, base) for i, c in enumerate(cells())]
+    jobs = [(i, c, reps, arms, base) for i, c in enumerate(cells(stage == "confirm"))]
     with Pool(9) as p:
         res = [r for ch in p.imap_unordered(work, jobs) for r in ch]
     out.parent.mkdir(parents=True, exist_ok=True)
