@@ -335,6 +335,68 @@ class V2TwoTimescale(Policy):
             self.S += self.b
 
 
+class V3EvidenceGrowth(Policy):
+    """Allocate acquisition by expected log-evidence growth per unit of priced spend (see docs/kdd_v3_protocol.md)."""
+
+    name = "v3_evidence_growth"
+    GRID = np.array([0.0, 0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0])
+
+    def __init__(self, delta=0.2, forecast="slow", replan=25, lam_max=0.4, kappa=2.0):
+        self.delta, self.forecast, self.replan, self.lam_max, self.kappa = delta, forecast, replan, lam_max, kappa
+        self.cmax = 5.0
+
+    def reset(self, val_disagree, val_price, target, n, budget):
+        dp = np.asarray(val_disagree) * np.asarray(val_price)
+        self.slow = deque(dp[-400:], maxlen=400)
+        self.fast = deque(dp[-50:], maxlen=50)
+        self.mu = 1e-3
+        self.target = target
+
+    def growth(self, q, rho):
+        """Expected log-growth per event at rate q (vector) and disagreement demand rho."""
+        c, eps, d = self.cmax, EPS, self.delta
+        m1 = eps + d
+        m2 = rho * (c * c + 1) / 2
+        q = np.maximum(q, 1e-9)
+        ev2 = eps * eps - 2 * eps * m1 + m2 / q
+        B = c / q + eps
+        lam = np.minimum(d * B / np.maximum(ev2, 1e-12), self.lam_max)
+        g = lam * d / B - 0.5 * lam * lam * ev2 / (B * B)
+        return np.where(self.GRID_ZERO(q), 0.0, g)
+
+    @staticmethod
+    def GRID_ZERO(q):
+        return q <= 1e-9
+
+    def _best_q(self, rho, mu):
+        gain = self.growth(self.GRID, rho) - mu * rho * self.GRID
+        return self.GRID[int(np.argmax(gain))]
+
+    def _solve_mu(self, remaining, rem_h, rho_f):
+        lo, hi = -12.0, 4.0
+        for _ in range(30):
+            mid = 0.5 * (lo + hi)
+            spend = rem_h * rho_f * self._best_q(rho_f, 10 ** mid)
+            if spend > remaining:
+                lo = mid
+            else:
+                hi = mid
+        return 10 ** hi
+
+    def rate(self, ctx):
+        ds, df = float(np.mean(self.slow)), float(np.mean(self.fast))
+        if ctx.t % self.replan == 0:
+            rho_f = ds if self.forecast == "slow" else 0.5 * (ds + df)
+            self.mu = self._solve_mu(ctx.remaining, max(ctx.n - ctx.t, 1), max(rho_f, 1e-6))
+        q = float(self._best_q(max(df, 1e-6), self.mu))
+        q0 = ctx.remaining / (max(ctx.n - ctx.t, 1) * max(df, ds, 1e-6))
+        return min(q, float(self.kappa * q0)) if q > 0 else 0.0
+
+    def observe(self, disagree, price, queried, ctx):
+        x = float(disagree) * price
+        self.slow.append(x); self.fast.append(x)
+
+
 class FullFeedback(Policy):
     """Unmatched information reference: every disagreement labelled, budget not enforced."""
 
@@ -371,6 +433,7 @@ def run_monitor(
     budget = target * n
     max_price = float(MAX_PRICE_VARIABLE if spec.family == "B" or stream.price.std() > 0 else 1.0)
     cmax = spec.cmax
+    policy.cmax = cmax
     policy.reset(stream.val_disagree, stream.val_price, target, n, budget)
     proc = StartedMixtureEngine(alpha, n) if engine == "sr" else ENGINES[engine](alpha)
     uncapped = getattr(policy, "uncapped", False)
@@ -442,4 +505,5 @@ POLICIES = {
     "full_feedback": FullFeedback,
     "v1_reserve": V1Reserve,
     "v2_two_timescale": V2TwoTimescale,
+    "v3_evidence_growth": V3EvidenceGrowth,
 }

@@ -11,7 +11,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from shiftlab.kdd.burst import EPS, StreamSpec, make_stream  # noqa: E402
-from shiftlab.kdd.monitor import (DECuSumStyle, FixedReserve, PacedGate, V1Reserve, V2TwoTimescale, run_monitor)  # noqa: E402
+from shiftlab.kdd.monitor import (DECuSumStyle, FixedReserve, PacedGate, V1Reserve, V2TwoTimescale, V3EvidenceGrowth, run_monitor)  # noqa: E402
 
 SCEN = ("harmful_burst", "benign_burst", "stable_null")
 
@@ -31,6 +31,13 @@ def v2_arms():
     out = {}
     for k, up, dn, lam, (h, b) in itertools.product((2.0, 3.0), (1.5, 2.5), (0.5, 1.0), (0.0, 0.7), ((0.05, 0.001), (0.05, 0.002))):
         out[f"v2|k={k}|up={up}|dn={dn}|lam={lam}|h={h}|b={b}"] = (("v2", dict(kappa=k, up=up, down=dn, lam=lam, h=h, b=b)), "sr")
+    return out
+
+
+def v3_arms():
+    out = {}
+    for d, fc, kp, eng in itertools.product((0.1, 0.2, 0.3), ("slow", "avg"), (2.0, 4.0), ("mix", "sr")):
+        out[f"v3|d={d}|fc={fc}|k={kp}|{eng}"] = (("v3", dict(delta=d, forecast=fc, kappa=kp)), eng)
     return out
 
 
@@ -56,7 +63,7 @@ def base_arms():
 
 def build(spec):
     kind, kw = spec
-    return {"v1": V1Reserve, "v2": V2TwoTimescale, "paced": PacedGate, "fres": FixedReserve, "de": DECuSumStyle}[kind](**kw)
+    return {"v1": V1Reserve, "v2": V2TwoTimescale, "v3": V3EvidenceGrowth, "paced": PacedGate, "fres": FixedReserve, "de": DECuSumStyle}[kind](**kw)
 
 
 def work(a):
@@ -82,6 +89,12 @@ if __name__ == "__main__":
     elif stage.startswith("h2h_v2:"):
         allv2 = v2_arms(); arms = {n: allv2[n] for n in json.loads(stage.split(":", 1)[1])}
         arms.update(h2h_baselines()); base, reps = 71_800_000, 200
+    elif stage == "grid_v3": arms, base, reps = v3_arms(), 71_900_000, 60
+    elif stage.startswith("h2h_v3:"):
+        a3 = v3_arms(); arms = {n: a3[n] for n in json.loads(stage.split(":", 1)[1])}
+        arms.update(h2h_baselines())
+        arms["v2|k=3.0|up=1.5|dn=0.5|lam=0.0|h=0.05|b=0.002"] = v2_arms()["v2|k=3.0|up=1.5|dn=0.5|lam=0.0|h=0.05|b=0.002"]
+        base, reps = 71_950_000, 200
     elif stage == "grid_base": arms, base, reps = base_arms(), 71_000_000, 60
     else:
         allarms = {**v1_arms(), **base_arms()}
