@@ -25,7 +25,7 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - [x] C1 Primary gate run on confirmatory seeds: FAIL (V2 vs de_cusum@mix -0.091, CI [-0.117,-0.064]; delay ratio 0.87; coverage .998 and 0 budget violations met) docs/kdd_confirmatory_results.md. Primary gate (+10pp or 1.5x delay, coverage>=90%, 0 budget violations)
 - [x] C2 Secondary non-inferiority run: FAIL (transient -0.106; silent +0.140 met). Secondary noninferiority (<=3pp)
 - [x] C3 Calibration PASS: 35/35 arm-configs, 5000 paths each, simultaneous CP upper bounds <= 0.0264, 0 budget violations, delays 25/100 and variable tariffs included (docs/kdd_calibration_results.md); leakage audit docs/kdd_leakage_audit.md (family B excluded). Null calibration (>=5000 paths) + leakage audit
-- [ ] C4 Fresh EIA observations
+- [x] C4 BLOCKED (recorded reason, docs/kdd_c4_eia_status.md): fresh 2026-12-14 snapshot exists and was run, but 0 natural disagreements in 53 days and injected control flipped 0/6 actions, so no arm can be tested; no real-data claim. Fresh EIA observations
 - [ ] C5 >=3 application domains
 - [ ] C6 Scalability 1e4/1e5/1e6
 ## Submission
@@ -49,3 +49,4 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - 2026-12-19 T4 done (honest scope: governor guarantee, no superiority). Theory block T1-T4 complete.
 - 2026-12-19 C1/C2: both FAIL on untouched confirmatory seeds (as pre-registered expectation). Paper cannot claim algorithmic superiority; pivot stands.
 - 2026-12-19 C3 done: calibration passes (family A); delay support added to monitor.
+- 2026-12-19 C4 blocked: quiet window, vacuous; unblock requires later data (summer 2027 peak) + new protocol.
