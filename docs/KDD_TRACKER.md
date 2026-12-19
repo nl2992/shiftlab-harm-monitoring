@@ -17,7 +17,7 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - [x] R4 V3 built and validated (NEGATIVE: best frozen score 0.129 vs baselines 0.34-0.43; docs/kdd_v3_validation_results.md; linear-growth/bang-bang observation). V3 evidence-growth-optimal
 - [x] R5 Decision: NO superiority candidate frozen (docs/kdd_candidate_decision.md); C1 declared unsuccessful in advance; confirmatory seeds reserved for a descriptive regime map. Freeze validation-selected candidate
 ## Theory
-- [ ] T1 Validity under adaptive acquisition + hard budget + reserve
+- [x] T1 Theorem 1 + proof (docs/kdd_theory.md), exact-enumeration test, empirical check on calibration seeds: consistent on iid family A; family B (clustered) violates the conditional null and breaks calibration (alarm up to 4.35%, CP upper 5.03%) — assumption sensitivity documented (docs/kdd_validity_check_results.md). Validity under adaptive acquisition + hard budget + reserve
 - [ ] T2 Finite-budget information lower bound
 - [ ] T3 Detection-coverage trade-off bound
 - [ ] T4 Candidate-specific result
@@ -43,3 +43,4 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - 2026-12-19 R2: V1 loses to calendar reserve and to pausing (docs/kdd_v1_validation_results.md). Gap left for V2/V3: low budgets (r<=10%) where calendar reserve exhausts (58-97%) and DE-CuSum detects best at r=5%.
 - 2026-12-19 R3: V2 fails proceed-criterion; strongest comparator on validation is de_cusum@mix (pausing). Pausing mechanism is DE-CuSum's, so novelty must come from V3 evidence-growth allocation or theory (lower bounds), else the superiority claim is dropped per decision tree.
 - 2026-12-19 R4/R5: V3 negative; no algorithm beats DE-CuSum@mix/calendar reserve. Project pivots to diagnostic+theory contribution (Phase 9 'No' branch). Theory items T1-T4 now the main substance.
+- 2026-12-19 T1: proven; family-B nulls are marginal-only stress tests, not valid calibrations.
