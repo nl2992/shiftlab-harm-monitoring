@@ -30,7 +30,7 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - [x] C6 Scalability run (docs/kdd_scalability_results.md): linear time, flat per-event cost (3-77 us/event, V2 54 us, 15.8x fixed gating), O(1) monitor state, 1e6 events in 3-73 s; SR engine overflow bug fixed. Scalability 1e4/1e5/1e6
 ## Submission
 - [x] S1 Overlap audit done (docs/kdd_overlap_audit.md): shared datasets (Gas Sensor, UNSW, EIA) with harm-budget/label-cost mean C5 real-data evidence is not independent of siblings; shared method primitives; seeds disjoint. Overlap audit with other ShiftLab papers
-- [ ] S2 8-page KDD manuscript
+- [x] S2 KDD manuscript (papers/kdd2027/main.tex, acmart sigconf anonymous; 4 pages incl. appendix, under the 8-page limit; framed as diagnostic/theory paper with all negative results; every number checked against docs/kdd_*_results.md)
 - [ ] S3 Numerical/artifact reproducibility
 - [ ] S4 Final submission audit
 
