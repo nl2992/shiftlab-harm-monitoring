@@ -46,3 +46,4 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - 2026-12-19 T1: proven; family-B nulls are marginal-only stress tests, not valid calibrations.
 - 2026-12-19 T2 done: bound holds on oracle LRT (loose 1.6-2.4x); burst paradox explains undetectable moderate harm; large gap between bound and practical engines.
 - 2026-12-19 T3 done: bound necessary and loose; reserve binds at r=5% (front-loaded/paced detect 0 at late onsets); late-onset horizon effect separate.
+- 2026-12-19 T4 done (honest scope: governor guarantee, no superiority). Theory block T1-T4 complete.
