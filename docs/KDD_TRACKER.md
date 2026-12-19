@@ -14,8 +14,8 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - [~] R1 Benchmark: Exp A + B (limited design) built and run on dev seeds, 2 generator families, 7 scenarios, 12 arms, 100 reps/cell (scripts/run_kdd_benchmark.py, docs/kdd_dev_benchmark_results.md). Exp C still TODO: fixed delays 5/25/100, multiple interventions, noisy rho estimate, small-budget stress, informative/uninformative proxy
 - [x] R2 V1 built and validated (NEGATIVE): docs/kdd_v1_validation_results.md; V1 0.28 vs calendar fixed_reserve@sr 0.52 and DE-CuSum@mix 0.50 on frozen score; V1 kept as ablation only, fixed_reserve@sr is now mandatory strong baseline. V1 reserve-aware gating
 - [x] R3 V2 built and validated (NEGATIVE vs de_cusum@mix: score 0.341 vs 0.425, diff -0.085 CI [-0.118,-0.048]; docs/kdd_v2_validation_results.md). V2 two-timescale
-- [ ] R4 V3 evidence-growth-optimal
-- [ ] R5 Freeze validation-selected candidate
+- [x] R4 V3 built and validated (NEGATIVE: best frozen score 0.129 vs baselines 0.34-0.43; docs/kdd_v3_validation_results.md; linear-growth/bang-bang observation). V3 evidence-growth-optimal
+- [x] R5 Decision: NO superiority candidate frozen (docs/kdd_candidate_decision.md); C1 declared unsuccessful in advance; confirmatory seeds reserved for a descriptive regime map. Freeze validation-selected candidate
 ## Theory
 - [ ] T1 Validity under adaptive acquisition + hard budget + reserve
 - [ ] T2 Finite-budget information lower bound
@@ -42,3 +42,4 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - 2026-12-19 R1 dev run: see top of docs/kdd_dev_benchmark_results.md (engine dominates; pausing strong; moderate harm undetectable at rho1=.41; failure mode reproduced).
 - 2026-12-19 R2: V1 loses to calendar reserve and to pausing (docs/kdd_v1_validation_results.md). Gap left for V2/V3: low budgets (r<=10%) where calendar reserve exhausts (58-97%) and DE-CuSum detects best at r=5%.
 - 2026-12-19 R3: V2 fails proceed-criterion; strongest comparator on validation is de_cusum@mix (pausing). Pausing mechanism is DE-CuSum's, so novelty must come from V3 evidence-growth allocation or theory (lower bounds), else the superiority claim is dropped per decision tree.
+- 2026-12-19 R4/R5: V3 negative; no algorithm beats DE-CuSum@mix/calendar reserve. Project pivots to diagnostic+theory contribution (Phase 9 'No' branch). Theory items T1-T4 now the main substance.
