@@ -29,7 +29,7 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - [x] C5 PARTIAL/BLOCKED beyond what exists (docs/kdd_realdata_results.md): frozen panel run on Gas Sensor (informative, 3 of 6 tasks, repairs earlier mix-engine misses; X3 ambiguity on tasks 2/4) and UNSW (vacuous); EIA blocked (C4). Roadmap target of >=3 independent informative families NOT met; further domains (NLP, fraud, finance) need new dataset acquisition, frozen model/policy pairs and protocols not feasible within this loop, and other papers' results may not be reused. >=3 application domains
 - [x] C6 Scalability run (docs/kdd_scalability_results.md): linear time, flat per-event cost (3-77 us/event, V2 54 us, 15.8x fixed gating), O(1) monitor state, 1e6 events in 3-73 s; SR engine overflow bug fixed. Scalability 1e4/1e5/1e6
 ## Submission
-- [ ] S1 Overlap audit with other ShiftLab papers
+- [x] S1 Overlap audit done (docs/kdd_overlap_audit.md): shared datasets (Gas Sensor, UNSW, EIA) with harm-budget/label-cost mean C5 real-data evidence is not independent of siblings; shared method primitives; seeds disjoint. Overlap audit with other ShiftLab papers
 - [ ] S2 8-page KDD manuscript
 - [ ] S3 Numerical/artifact reproducibility
 - [ ] S4 Final submission audit
@@ -52,3 +52,4 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - 2026-12-19 C4 blocked: quiet window, vacuous; unblock requires later data (summer 2027 peak) + new protocol.
 - 2026-12-19 C5: real-data run done; Gas informative; honest shortfall vs roadmap recorded.
 - 2026-12-19 C6 done.
+- 2026-12-19 S1 done.
