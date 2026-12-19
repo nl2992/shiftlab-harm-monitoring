@@ -27,7 +27,7 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - [x] C3 Calibration PASS: 35/35 arm-configs, 5000 paths each, simultaneous CP upper bounds <= 0.0264, 0 budget violations, delays 25/100 and variable tariffs included (docs/kdd_calibration_results.md); leakage audit docs/kdd_leakage_audit.md (family B excluded). Null calibration (>=5000 paths) + leakage audit
 - [x] C4 BLOCKED (recorded reason, docs/kdd_c4_eia_status.md): fresh 2026-12-14 snapshot exists and was run, but 0 natural disagreements in 53 days and injected control flipped 0/6 actions, so no arm can be tested; no real-data claim. Fresh EIA observations
 - [x] C5 PARTIAL/BLOCKED beyond what exists (docs/kdd_realdata_results.md): frozen panel run on Gas Sensor (informative, 3 of 6 tasks, repairs earlier mix-engine misses; X3 ambiguity on tasks 2/4) and UNSW (vacuous); EIA blocked (C4). Roadmap target of >=3 independent informative families NOT met; further domains (NLP, fraud, finance) need new dataset acquisition, frozen model/policy pairs and protocols not feasible within this loop, and other papers' results may not be reused. >=3 application domains
-- [ ] C6 Scalability 1e4/1e5/1e6
+- [x] C6 Scalability run (docs/kdd_scalability_results.md): linear time, flat per-event cost (3-77 us/event, V2 54 us, 15.8x fixed gating), O(1) monitor state, 1e6 events in 3-73 s; SR engine overflow bug fixed. Scalability 1e4/1e5/1e6
 ## Submission
 - [ ] S1 Overlap audit with other ShiftLab papers
 - [ ] S2 8-page KDD manuscript
@@ -51,3 +51,4 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - 2026-12-19 C3 done: calibration passes (family A); delay support added to monitor.
 - 2026-12-19 C4 blocked: quiet window, vacuous; unblock requires later data (summer 2027 peak) + new protocol.
 - 2026-12-19 C5: real-data run done; Gas informative; honest shortfall vs roadmap recorded.
+- 2026-12-19 C6 done.
