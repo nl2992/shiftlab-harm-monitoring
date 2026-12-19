@@ -45,7 +45,7 @@ class StreamSpec:
 
     @property
     def cmax(self) -> float:
-        return 5.0 if self.family == "A" else 4.0
+        return 5.0 if self.family == "A" else 4.0  # families B and C: c = 4
 
     @property
     def onset(self) -> int:
@@ -126,19 +126,21 @@ def _p_from_excess(rho: np.ndarray, e: np.ndarray, c: float) -> np.ndarray:
     return p
 
 
-def _arrivals(rng, rho: np.ndarray, family: str, phi: float) -> np.ndarray:
+def _arrivals(rng, rho: np.ndarray, family: str, phi: float, return_pr: bool = False):
     n = len(rho)
     if family == "A":
         return rng.random(n) < rho
     # Markov-clustered with time-varying marginal rho_t: P(A_t=1|A_{t-1}) = (1-phi)rho_t + phi*A_{t-1}
     a = np.zeros(n, dtype=bool)
+    prs = np.zeros(n)
     u = rng.random(n)
     prev = False
     for i in range(n):
         pr = (1 - phi) * rho[i] + phi * float(prev)
+        prs[i] = pr
         prev = bool(u[i] < pr)
         a[i] = prev
-    return a
+    return (a, prs) if return_pr else a
 
 
 def make_stream(spec: StreamSpec, seed: int, tariffs: str = "unit") -> Stream:
@@ -146,14 +148,20 @@ def make_stream(spec: StreamSpec, seed: int, tariffs: str = "unit") -> Stream:
     rng = np.random.default_rng(seed)
     rho, e = schedule(spec)
     c = spec.cmax
-    p = _p_from_excess(rho, e, c)
-    a = _arrivals(rng, rho, spec.family, spec.phi)
+    if spec.family == "C":
+        # Clustered arrivals whose label law is set from the CONDITIONAL arrival probability given the past, so that
+        # E[C_t | H_{t-1}] = min(e_t, c * pr_t) <= e_t: the eventwise conditional null holds by design (Phase 4 / D2).
+        a, pr = _arrivals(rng, rho, spec.family, spec.phi, return_pr=True)
+        p = np.clip((1 + e / np.maximum(pr, 1e-9)) / (c + 1), 0.0, 1.0)
+    else:
+        p = _p_from_excess(rho, e, c)
+        a = _arrivals(rng, rho, spec.family, spec.phi)
     y = rng.random(spec.n) < p
     cost = np.where(a, np.where(y, c, -1.0), 0.0)
     nv = spec.n_val
     rho_v = np.full(nv, spec.rho0)
     val_a = _arrivals(rng, rho_v, spec.family, spec.phi)
-    if tariffs == "variable" or spec.family == "B":
+    if tariffs == "variable" or spec.family in ("B", "C"):
         price = rng.uniform(0.5, 2.5, spec.n)
         val_price = rng.uniform(0.5, 2.5, nv)
     else:
@@ -162,5 +170,5 @@ def make_stream(spec: StreamSpec, seed: int, tariffs: str = "unit") -> Stream:
     return Stream(
         spec, a, cost, price, rng.random(spec.n), val_a, val_price, rho, e,
         int(harm_idx[0]) if len(harm_idx) else None,
-        max_price=2.5 if (tariffs == "variable" or spec.family == "B") else 1.0,
+        max_price=2.5 if (tariffs == "variable" or spec.family in ("B", "C")) else 1.0,
     )
