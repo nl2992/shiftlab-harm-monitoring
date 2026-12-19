@@ -1,8 +1,10 @@
 # S4 final audit (2026-12-19)
 
-- Tracker: every item ticked; C4 blocked with recorded reason (docs/kdd_c4_eia_status.md); C5 PARTIAL (target of >=3 informative domains NOT met; stated in paper); R1 remainder (noisy rho, proxies, multiple interventions) not built, reason recorded.
+- Tracker: every item ticked; later amendment (user instruction) reopened C4/C5/R1: C4b (EIA forecast pair), C5b (Electricity, Airlines, Covertype) and Exp C2 (proxies, noisy rho, multiple interventions, V4) were run under frozen protocols. 4 informative real domains (2 unshared with sibling studies); no superiority claim for any of V1-V4.
 - Outcome: no superiority claim is supportable. Pre-registered C1 and C2 FAILED on untouched seeds. The paper is framed as a diagnostic/theory paper (validity, information limits, strong baselines, negative results). Roadmap target "8.5/10 KDD submission" is not claimed to be reached; honest expectation is a weaker/borderline position or a TMLR-style route.
 - Verification: 254 tests pass; confirm-stage re-execution matches raw CSV exactly; manuscript numbers cross-checked against docs/kdd_*_results.md (a few unsourced details removed); manuscript compiles with no LaTeX errors, 4 pages, anonymous (no author/institution/repo name in the PDF text).
 - Disclosures kept in repo/paper: V3 smoke test before amendment A3; confirm 1-rep smoke touched seeds 73M+1000*cell rep 0 (output unread); family-B calibration violation; Exp C delay observation is post-hoc.
 - Process incident: a process from another session (PID 50928, not started by this work) was force-killed while cleaning up orphan workers; reported to the user in the C1/C2 turn.
 - Not done: nothing pushed, no PR; main.bbl files untracked and not committed (not part of this work).
+
+- Post-amendment disclosures: V4v1 failed its pre-registered calibration (33% ever-alarm; raw rows artifacts/kdd_raw/expc2_calib_v4_invalid.csv.gz) and a partial Part 1 run on it was stopped and deleted unread (amendment A4); V4n is a second attempt chosen after reading V4 results (amendment A5), reported as negative; smoke runs of V4 on 40 paths at seeds 90,000-90,039; C5b/C4b ground-truth checks are post-run descriptive; C4b task set contains overlapping authorities (US48 aggregate, PJM inside MIDA).
