@@ -397,6 +397,23 @@ class V3EvidenceGrowth(Policy):
         self.slow.append(x); self.fast.append(x)
 
 
+class Ration(Policy):
+    """Rationed pacing (Theorem 4): q_t = min(1, a_t / dmax), a_t = remaining/(n-t) per-event allowance.
+
+    dmax is a predictable upper bound on the conditional demand E[A_t P_t | past] (tariff units)."""
+
+    name = "ration"
+
+    def __init__(self, dmax=0.2):
+        self.dmax = dmax
+
+    def reset(self, *a):
+        pass
+
+    def rate(self, ctx):
+        return float(min(1.0, ctx.remaining / (max(ctx.n - ctx.t, 1) * self.dmax)))
+
+
 class FullFeedback(Policy):
     """Unmatched information reference: every disagreement labelled, budget not enforced."""
 
@@ -506,4 +523,5 @@ POLICIES = {
     "v1_reserve": V1Reserve,
     "v2_two_timescale": V2TwoTimescale,
     "v3_evidence_growth": V3EvidenceGrowth,
+    "ration": Ration,
 }
