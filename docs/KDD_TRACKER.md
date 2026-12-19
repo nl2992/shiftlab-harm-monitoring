@@ -13,7 +13,7 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 ## New research
 - [~] R1 Benchmark: Exp A + B (limited design) built and run on dev seeds, 2 generator families, 7 scenarios, 12 arms, 100 reps/cell (scripts/run_kdd_benchmark.py, docs/kdd_dev_benchmark_results.md). Exp C still TODO: fixed delays 5/25/100, multiple interventions, noisy rho estimate, small-budget stress, informative/uninformative proxy
 - [x] R2 V1 built and validated (NEGATIVE): docs/kdd_v1_validation_results.md; V1 0.28 vs calendar fixed_reserve@sr 0.52 and DE-CuSum@mix 0.50 on frozen score; V1 kept as ablation only, fixed_reserve@sr is now mandatory strong baseline. V1 reserve-aware gating
-- [ ] R3 V2 two-timescale
+- [x] R3 V2 built and validated (NEGATIVE vs de_cusum@mix: score 0.341 vs 0.425, diff -0.085 CI [-0.118,-0.048]; docs/kdd_v2_validation_results.md). V2 two-timescale
 - [ ] R4 V3 evidence-growth-optimal
 - [ ] R5 Freeze validation-selected candidate
 ## Theory
@@ -41,3 +41,4 @@ Honesty note: items needing external data (fresh EIA, extra domains, 1M-event sc
 - 2026-12-19 F4 smoke (EXPLORATORY, 20 dev paths, harmful_burst strong, r=20%, not a result): detection full_feedback 0.55, de_cusum_style 0.60 (spent 31% of budget), paced+SR 0.65, paced+GRAPA 0.10, paced+mix 0.05. Hypothesis to test properly: predictable PAUSING (stake 0, no -eps drag on skipped steps) and late-started components are what win, not the gating alone; SR/DE-CuSum may be the strongest comparators and may beat any reserve scheme. DE-CuSum null validity (false alarms) must be checked in C3. Honest consequence: roadmap gate 'loses to gated GRAPA/SR => main hypothesis fails' is live.
 - 2026-12-19 R1 dev run: see top of docs/kdd_dev_benchmark_results.md (engine dominates; pausing strong; moderate harm undetectable at rho1=.41; failure mode reproduced).
 - 2026-12-19 R2: V1 loses to calendar reserve and to pausing (docs/kdd_v1_validation_results.md). Gap left for V2/V3: low budgets (r<=10%) where calendar reserve exhausts (58-97%) and DE-CuSum detects best at r=5%.
+- 2026-12-19 R3: V2 fails proceed-criterion; strongest comparator on validation is de_cusum@mix (pausing). Pausing mechanism is DE-CuSum's, so novelty must come from V3 evidence-growth allocation or theory (lower bounds), else the superiority claim is dropped per decision tree.
