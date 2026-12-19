@@ -294,6 +294,47 @@ class V1Reserve(Policy):
         self.pace.append(x); self.slow.append(x); self.fast.append(x)
 
 
+class V2TwoTimescale(Policy):
+    """Two-timescale adaptive acquisition with horizon-preserving pacing and predictable pausing."""
+
+    name = "v2_two_timescale"
+
+    def __init__(self, kappa=2.0, up=2.0, down=0.5, lam=0.0, h=0.05, b=0.001, scale=20.0):
+        self.kappa, self.up, self.down, self.lam = kappa, up, down, lam
+        self.h, self.b, self.scale = h, b, scale
+
+    def reset(self, val_disagree, val_price, target, n, budget):
+        dp = np.asarray(val_disagree) * np.asarray(val_price)
+        self.slow = deque(dp[-400:], maxlen=400)
+        self.fast = deque(dp[-50:], maxlen=50)
+        self.on_hist = deque([1.0] * 400, maxlen=400)
+        self.S = 0.0
+
+    def rate(self, ctx):
+        ds, df = float(np.mean(self.slow)), float(np.mean(self.fast))
+        burst = df >= self.kappa * max(ds, 1e-6)
+        evid = ctx.log_e >= self.lam
+        if burst and evid:
+            self.S = max(self.S, 0.0)  # force ON
+        on = self.S >= 0
+        self._on = on
+        if not on:
+            return 0.0
+        q0 = ctx.remaining / (max(ctx.n - ctx.t, 1) * max(df, ds, 1e-6))
+        m = self.up if (burst and evid) else (self.down if burst else 1.0)
+        duty = max(float(np.mean(self.on_hist)), 0.25)
+        return float(np.clip(m * q0 / duty, 0.02, 1.0))
+
+    def observe(self, disagree, price, queried, ctx):
+        x = float(disagree) * price
+        self.slow.append(x); self.fast.append(x)
+        self.on_hist.append(1.0 if self._on else 0.0)
+        if self._on:
+            self.S = max(self.S + self.scale * ctx.last_r, -self.h)
+        else:
+            self.S += self.b
+
+
 class FullFeedback(Policy):
     """Unmatched information reference: every disagreement labelled, budget not enforced."""
 
@@ -400,4 +441,5 @@ POLICIES = {
     "de_cusum_style": DECuSumStyle,
     "full_feedback": FullFeedback,
     "v1_reserve": V1Reserve,
+    "v2_two_timescale": V2TwoTimescale,
 }

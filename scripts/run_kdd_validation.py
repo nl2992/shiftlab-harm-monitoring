@@ -11,7 +11,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from shiftlab.kdd.burst import EPS, StreamSpec, make_stream  # noqa: E402
-from shiftlab.kdd.monitor import (DECuSumStyle, FixedReserve, PacedGate, V1Reserve, run_monitor)  # noqa: E402
+from shiftlab.kdd.monitor import (DECuSumStyle, FixedReserve, PacedGate, V1Reserve, V2TwoTimescale, run_monitor)  # noqa: E402
 
 SCEN = ("harmful_burst", "benign_burst", "stable_null")
 
@@ -27,6 +27,23 @@ def v1_arms():
     return out
 
 
+def v2_arms():
+    out = {}
+    for k, up, dn, lam, (h, b) in itertools.product((2.0, 3.0), (1.5, 2.5), (0.5, 1.0), (0.0, 0.7), ((0.05, 0.001), (0.05, 0.002))):
+        out[f"v2|k={k}|up={up}|dn={dn}|lam={lam}|h={h}|b={b}"] = (("v2", dict(kappa=k, up=up, down=dn, lam=lam, h=h, b=b)), "sr")
+    return out
+
+
+def h2h_baselines():
+    return {
+        "fixed_reserve@sr|f=0.5|rel=0.6": (("fres", dict(reserve_frac=0.5, release_frac=0.6)), "sr"),
+        "de_cusum@mix|h=0.05|b=0.001|boost=1.5": (("de", dict(h=0.05, b=0.001, on_boost=1.5)), "mix"),
+        "de_cusum@sr|h=0.05|b=0.002|boost=1.5": (("de", dict(h=0.05, b=0.002, on_boost=1.5)), "sr"),
+        "paced_gate@sr": (("paced", {}), "sr"),
+        "v1|f=0.2|k=2.0|ev=1|fb=1.0": (("v1", dict(f=0.2, kappa=2.0, use_evidence=True, fallback=1.0)), "sr"),
+    }
+
+
 def base_arms():
     out = {"paced_gate@sr": (("paced", {}), "sr")}
     for f, rel in itertools.product((0.2, 0.3, 0.5), (0.4, 0.5, 0.6, 0.75)):
@@ -39,7 +56,7 @@ def base_arms():
 
 def build(spec):
     kind, kw = spec
-    return {"v1": V1Reserve, "paced": PacedGate, "fres": FixedReserve, "de": DECuSumStyle}[kind](**kw)
+    return {"v1": V1Reserve, "v2": V2TwoTimescale, "paced": PacedGate, "fres": FixedReserve, "de": DECuSumStyle}[kind](**kw)
 
 
 def work(a):
@@ -61,6 +78,10 @@ def work(a):
 if __name__ == "__main__":
     stage, out = sys.argv[1], Path(sys.argv[2])
     if stage == "grid_v1": arms, base, reps = v1_arms(), 71_000_000, 60
+    elif stage == "grid_v2": arms, base, reps = v2_arms(), 71_600_000, 60
+    elif stage.startswith("h2h_v2:"):
+        allv2 = v2_arms(); arms = {n: allv2[n] for n in json.loads(stage.split(":", 1)[1])}
+        arms.update(h2h_baselines()); base, reps = 71_800_000, 200
     elif stage == "grid_base": arms, base, reps = base_arms(), 71_000_000, 60
     else:
         allarms = {**v1_arms(), **base_arms()}
