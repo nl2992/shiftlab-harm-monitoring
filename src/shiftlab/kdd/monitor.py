@@ -441,8 +441,9 @@ class Result:
 
 def run_monitor(
     stream: Stream, policy: Policy, budget_rate: float, alpha: float = 0.05,
-    stop_at_alarm: bool = True, record: bool = False, engine: str = "mix",
+    stop_at_alarm: bool = True, record: bool = False, engine: str = "mix", delay: int = 0,
 ) -> Result:
+    """delay: fixed label delay in events; factors are applied in event order when revealed (T1 remark b)."""
     spec = stream.spec
     n = spec.n
     mean_price = float(np.mean(stream.val_price))
@@ -456,6 +457,7 @@ def run_monitor(
     uncapped = getattr(policy, "uncapped", False)
     spent, alarm, exhausted, log_e = 0.0, None, False, 0.0
     le, qs, qd = [], [], []
+    pending = deque()
     stop = n
     ctx = Context(0, n, budget, budget, 0.0, target, float(np.mean(stream.val_disagree)), mean_price)
     for t in range(n):
@@ -475,10 +477,22 @@ def run_monitor(
         if q <= 0:  # no acquisition this step: increment is -eps on known-zero agreements only
             # With q=0 the unbiased HT estimate is unavailable for disagreements; treat as
             # skipped step (factor 1, no evidence). Predictable, so validity is preserved.
-            log_e = proc.log_e_value
+            if delay:
+                pending.append((0.0, 1.0))  # factor 1, kept in event order
+                if len(pending) > delay:
+                    v0, b0 = pending.popleft()
+                    log_e = proc.update(v0, bound=b0)
+                    ctx.last_r = v0 / b0
+            else:
+                log_e = proc.log_e_value
             if record:
                 le.append(log_e); qs.append(0.0); qd.append(False)
             policy.observe(bool(stream.disagree[t]), float(stream.price[t]), False, ctx)
+            if delay and proc.alarm and alarm is None:
+                alarm = t
+                if stop_at_alarm:
+                    stop = t + 1
+                    break
             continue
         if cand:
             value = -EPS + ((float(stream.cost[t]) / q) if query else 0.0)
@@ -486,8 +500,15 @@ def run_monitor(
             value = -EPS
         if abs(value) > bound:
             value = float(np.copysign(bound, value))
-        log_e = proc.update(value, bound=bound)
-        ctx.last_r = value / bound
+        if delay:
+            pending.append((value, bound))
+            if len(pending) > delay:
+                v0, b0 = pending.popleft()
+                log_e = proc.update(v0, bound=b0)
+                ctx.last_r = v0 / b0
+        else:
+            log_e = proc.update(value, bound=bound)
+            ctx.last_r = value / bound
         if query:
             spent += float(stream.price[t])
         policy.observe(bool(stream.disagree[t]), float(stream.price[t]), query, ctx)
