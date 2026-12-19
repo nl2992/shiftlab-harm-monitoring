@@ -117,6 +117,7 @@ class Context:
     mean_price: float
     reserve_remaining: float = 0.0
     last_r: float = 0.0  # normalised increment of the previous event (past-only for policies)
+    proxy: float = 0.0  # current-event side signal (0 if the stream has none); known before the coin, independent of the label
 
 
 class Policy:
@@ -336,6 +337,36 @@ class V2TwoTimescale(Policy):
             self.S += self.b
 
 
+class V4ProxyTwoTimescale(V2TwoTimescale):
+    """V2 plus proxy-weighted acquisition: q_t = V2 rate * clip(1 + beta*z_t, lo, hi), z_t = standardised current proxy
+    (running mean/sd over PAST disagreement proxies). Valid: q_t is measurable w.r.t. the past and the current proxy, the coin is
+    independent of the label given those, and the bound uses the realised q_t. Uninformative proxies only add variance."""
+
+    name = "v4_proxy"
+
+    def __init__(self, beta=0.5, lo=0.3, hi=3.0, **kw):
+        super().__init__(**kw)
+        self.beta, self.lo, self.hi = beta, lo, hi
+
+    def reset(self, val_disagree, val_price, target, n, budget):
+        super().reset(val_disagree, val_price, target, n, budget)
+        self.pn, self.pm, self.pm2 = 0, 0.0, 0.0  # count, running mean, running mean of squares (past disagreement events)
+
+    def rate(self, ctx):
+        q = super().rate(ctx)
+        if q <= 0 or self.pn < 20:
+            return q
+        sd = max(np.sqrt(max(self.pm2 - self.pm ** 2, 0.0)), 1e-6)
+        z = (ctx.proxy - self.pm) / sd
+        return float(np.clip(q * np.clip(1 + self.beta * z, self.lo, self.hi), 0.02, 1.0))
+
+    def observe(self, disagree, price, queried, ctx):
+        super().observe(disagree, price, queried, ctx)
+        if disagree:  # past statistics only include this event after it has happened
+            self.pn += 1; self.pm += (ctx.proxy - self.pm) / self.pn
+            self.pm2 += (ctx.proxy ** 2 - self.pm2) / self.pn
+
+
 class V3EvidenceGrowth(Policy):
     """Allocate acquisition by expected log-evidence growth per unit of priced spend (see docs/kdd_v3_protocol.md)."""
 
@@ -470,6 +501,7 @@ def run_monitor(
             exhausted, stop = True, t
             break
         ctx.t, ctx.remaining, ctx.log_e = t, remaining, log_e
+        ctx.proxy = float(stream.proxy[t]) if stream.proxy is not None else 0.0
         ctx.reserve_remaining = policy.reserve(ctx)
         q = policy.rate(ctx)
         # protected reserve: ordinary spending may not eat into it
