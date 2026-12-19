@@ -1,0 +1,251 @@
+"""Hard-capped gated HT monitor with pluggable past-only acquisition policies.
+
+A policy sees only past events (disagreement indicator, whether queried, observed cost, tariff,
+e-process state, remaining budget). rate(t) is called BEFORE event t is revealed, so the
+propensity and the support bound 5/q+eps are predictable. The spend cap is enforced pathwise:
+the monitor stops (coverage ends) as soon as remaining budget cannot cover the largest tariff.
+"""
+
+from __future__ import annotations
+
+from collections import deque
+from dataclasses import dataclass
+
+import numpy as np
+
+import math
+
+from .burst import EPS, Stream
+
+MAX_PRICE_VARIABLE = 2.5
+STAKES = (0.05, 0.1, 0.2, 0.4, 0.8)
+
+
+class FastEProcess:
+    """Pure-python equal-weight stake mixture; numerically identical to PredictableBoundMeanEProcess."""
+
+    def __init__(self, alpha: float = 0.05):
+        self.thr = -math.log(alpha)
+        self.lw = [0.0] * len(STAKES)
+        self.log_e_value = 0.0
+
+    @property
+    def alarm(self) -> bool:
+        return self.log_e_value >= self.thr
+
+    def update(self, value: float, *, bound: float) -> float:
+        r = value / bound
+        lw = self.lw
+        for i, k in enumerate(STAKES):
+            f = 1.0 + k * r
+            lw[i] += math.log(f) if f > 0 else -math.inf
+        m = max(lw)
+        self.log_e_value = (
+            m + math.log(sum(math.exp(x - m) for x in lw) / len(lw)) if m > -math.inf else -math.inf
+        )
+        return self.log_e_value
+
+
+@dataclass
+class Context:
+    t: int
+    n: int
+    remaining: float  # remaining budget
+    budget: float
+    log_e: float
+    target: float  # per-event spend target r * mean tariff
+    val_rate: float  # validation disagreement rate
+    mean_price: float
+    reserve_remaining: float = 0.0
+
+
+class Policy:
+    name = "policy"
+    needs_gate = True  # False: every event is a query candidate (uniform HT)
+
+    def reset(self, val_disagree, val_price, target: float, n: int, budget: float) -> None: ...
+    def rate(self, ctx: Context) -> float: ...
+    def observe(self, disagree: bool, price: float, queried: bool, ctx: Context) -> None: ...
+    def reserve(self, ctx: Context) -> float:
+        """Budget set aside from ordinary spending (default none)."""
+        return 0.0
+
+
+def _clip_q(q: float, lo: float = 0.02) -> float:
+    return float(np.clip(q, lo, 1.0))
+
+
+class FixedGate(Policy):
+    name = "fixed_gate"
+
+    def reset(self, val_disagree, val_price, target, n, budget):
+        self.q = _clip_q(target / max(float(np.mean(val_disagree * val_price)), 1e-6))
+
+    def rate(self, ctx):
+        return self.q
+
+
+class PacedGate(Policy):
+    """Past-only 200-event window pacing, rate floor 0.10 (registered paced gating)."""
+
+    name = "paced_gate"
+
+    def reset(self, val_disagree, val_price, target, n, budget):
+        self.target = target
+        self.win = deque((np.asarray(val_disagree) * np.asarray(val_price))[-200:], maxlen=200)
+
+    def rate(self, ctx):
+        return float(np.clip(self.target / max(float(np.mean(self.win)), 1e-6), 0.10, 1.0))
+
+    def observe(self, disagree, price, queried, ctx):
+        self.win.append(float(disagree) * price)
+
+
+class UniformHT(Policy):
+    """Tightly bounded uniform HT: every event is a candidate at fixed rate r (bound 5/r+eps)."""
+
+    name = "uniform_ht"
+    needs_gate = False
+
+    def reset(self, val_disagree, val_price, target, n, budget):
+        self.q = _clip_q(target / float(np.mean(val_price)))
+
+    def rate(self, ctx):
+        return self.q
+
+
+class FrontLoaded(FixedGate):
+    """Fixed gate spending the whole budget at twice the nominal rate over the first half."""
+
+    name = "front_loaded"
+
+    def rate(self, ctx):
+        return _clip_q(2 * self.q) if ctx.t < ctx.n // 2 else _clip_q(0.02)
+
+
+class UniformTemporal(Policy):
+    """Horizon-preserving: q = remaining budget / (remaining horizon * running disagreement cost)."""
+
+    name = "uniform_temporal"
+
+    def reset(self, val_disagree, val_price, target, n, budget):
+        self.sum = float(np.sum(np.asarray(val_disagree) * np.asarray(val_price)))
+        self.cnt = len(val_disagree)
+
+    def rate(self, ctx):
+        dem = max(self.sum / self.cnt, 1e-6)
+        return _clip_q(ctx.remaining / (max(ctx.n - ctx.t, 1) * dem))
+
+    def observe(self, disagree, price, queried, ctx):
+        self.sum += float(disagree) * price
+        self.cnt += 1
+
+
+class FixedReserve(FixedGate):
+    """Fixed gate on (1-f) of the budget; the protected reserve f is released at a calendar time."""
+
+    name = "fixed_reserve"
+
+    def __init__(self, reserve_frac: float = 0.3, release_frac: float = 0.5):
+        self.f, self.rel = reserve_frac, release_frac
+
+    def reset(self, val_disagree, val_price, target, n, budget):
+        super().reset(val_disagree, val_price, target, n, budget)
+        self.base = self.q
+        self.q_routine = _clip_q((1 - self.f) * self.q)
+        self.release_t = int(self.rel * n)
+
+    def rate(self, ctx):
+        if ctx.t < self.release_t:
+            return self.q_routine
+        # Reserve released: spend the remainder evenly over what is left of the horizon.
+        dem = max(self.base * 1.0, 1e-6)
+        return _clip_q(self.base * ctx.remaining / max(ctx.target * (ctx.n - ctx.t), 1e-9))
+
+    def reserve(self, ctx):
+        return self.f * ctx.budget if ctx.t < self.release_t else 0.0
+
+
+@dataclass
+class Result:
+    alarm: int | None
+    stop: int  # events processed (stopped at alarm, exhaustion, or horizon end)
+    exhausted: bool
+    spent: float
+    budget: float
+    log_e: np.ndarray
+    q: np.ndarray
+    queried: np.ndarray
+
+
+def run_monitor(
+    stream: Stream, policy: Policy, budget_rate: float, alpha: float = 0.05,
+    stop_at_alarm: bool = True, record: bool = False,
+) -> Result:
+    spec = stream.spec
+    n = spec.n
+    mean_price = float(np.mean(stream.val_price))
+    target = budget_rate * mean_price
+    budget = target * n
+    max_price = float(MAX_PRICE_VARIABLE if spec.family == "B" or stream.price.std() > 0 else 1.0)
+    cmax = spec.cmax
+    policy.reset(stream.val_disagree, stream.val_price, target, n, budget)
+    proc = FastEProcess(alpha=alpha)
+    spent, alarm, exhausted, log_e = 0.0, None, False, 0.0
+    le, qs, qd = [], [], []
+    stop = n
+    ctx = Context(0, n, budget, budget, 0.0, target, float(np.mean(stream.val_disagree)), mean_price)
+    for t in range(n):
+        remaining = budget - spent
+        if remaining + 1e-12 < max_price:  # hard cap: cannot afford the largest tariff
+            exhausted, stop = True, t
+            break
+        ctx.t, ctx.remaining, ctx.log_e = t, remaining, log_e
+        ctx.reserve_remaining = policy.reserve(ctx)
+        q = policy.rate(ctx)
+        # protected reserve: ordinary spending may not eat into it
+        if ctx.reserve_remaining > 0 and remaining - max_price < ctx.reserve_remaining:
+            q = 0.0 if remaining - max_price < ctx.reserve_remaining else q
+        cand = bool(stream.disagree[t]) if policy.needs_gate else True
+        query = bool(cand and q > 0 and stream.coins[t] < q)
+        bound = cmax / max(q, 1e-12) + EPS if q > 0 else None
+        if q <= 0:  # no acquisition this step: increment is -eps on known-zero agreements only
+            # With q=0 the unbiased HT estimate is unavailable for disagreements; treat as
+            # skipped step (factor 1, no evidence). Predictable, so validity is preserved.
+            log_e = proc.log_e_value
+            if record:
+                le.append(log_e); qs.append(0.0); qd.append(False)
+            policy.observe(bool(stream.disagree[t]), float(stream.price[t]), False, ctx)
+            continue
+        if cand:
+            value = -EPS + ((float(stream.cost[t]) / q) if query else 0.0)
+        else:
+            value = -EPS
+        if abs(value) > bound:
+            value = float(np.copysign(bound, value))
+        log_e = proc.update(value, bound=bound)
+        if query:
+            spent += float(stream.price[t])
+        policy.observe(bool(stream.disagree[t]), float(stream.price[t]), query, ctx)
+        if record:
+            le.append(log_e); qs.append(q); qd.append(query)
+        if proc.alarm and alarm is None:
+            alarm = t
+            if stop_at_alarm:
+                stop = t + 1
+                break
+    assert spent <= budget + 1e-9, "hard budget violated"
+    return Result(
+        alarm, stop, exhausted, spent, budget,
+        np.asarray(le), np.asarray(qs), np.asarray(qd, dtype=bool),
+    )
+
+
+POLICIES = {
+    "uniform_ht": UniformHT,
+    "fixed_gate": FixedGate,
+    "paced_gate": PacedGate,
+    "front_loaded": FrontLoaded,
+    "uniform_temporal": UniformTemporal,
+    "fixed_reserve": FixedReserve,
+}

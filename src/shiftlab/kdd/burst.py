@@ -1,0 +1,146 @@
+"""Disagreement-burst benchmark: disagreement frequency and harm are controlled separately.
+
+Per event: A_t ~ disagreement indicator with rate rho_t. On a disagreement the paired cost is
++c (false negative of the deployed policy, prob p_t) or -1 (false positive). On agreement the
+paired cost is exactly 0. Mean paired cost per event is e_t = rho_t * (p_t*(c+1) - 1); p_t is
+solved from the target excess e_t so harm is set directly, independent of rho_t.
+Null of the monitor: E[cost_t | past] <= eps. Evaluator truth (rho, e) is never given to a policy.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+
+EPS = 0.1
+HARM_LEVELS = {"weak": 1.4 * EPS, "moderate": 2.0 * EPS, "strong": 3.0 * EPS}
+NULL_EXCESS = 0.05
+SCENARIOS = (
+    "stable_null",
+    "benign_burst",
+    "silent_deterioration",
+    "harmful_burst",
+    "transient_harmful_burst",
+    "recurring_bursts",
+    "gradual_deterioration",
+)
+
+
+@dataclass(frozen=True)
+class StreamSpec:
+    scenario: str
+    family: str = "A"  # A: iid arrivals, c=5. B: Markov-clustered arrivals, c=4, random tariffs.
+    n: int = 2400
+    n_val: int = 400
+    rho0: float = 0.08
+    rho1: float = 0.41
+    onset_frac: float = 0.5
+    harm: str = "moderate"
+    duration: int = 400  # transient burst length / recurring burst length
+    period: int = 600  # recurring period
+    ramp: int = 600  # gradual ramp length
+    phi: float = 0.8  # family B persistence of the arrival process
+
+    @property
+    def cmax(self) -> float:
+        return 5.0 if self.family == "A" else 4.0
+
+    @property
+    def onset(self) -> int:
+        return int(round(self.onset_frac * self.n))
+
+
+@dataclass
+class Stream:
+    spec: StreamSpec
+    disagree: np.ndarray  # monitored horizon
+    cost: np.ndarray  # paired cost, 0 on agreement
+    price: np.ndarray  # label tariff
+    coins: np.ndarray  # query uniforms
+    val_disagree: np.ndarray
+    val_price: np.ndarray
+    rho: np.ndarray  # evaluator truth
+    excess: np.ndarray  # evaluator truth: expected paired cost per event
+    onset: int | None  # first event with excess > EPS (None for null scenarios)
+
+
+def schedule(spec: StreamSpec) -> tuple[np.ndarray, np.ndarray]:
+    """(rho_t, e_t) over the monitored horizon."""
+    n, t0 = spec.n, spec.onset
+    t = np.arange(n)
+    rho = np.full(n, spec.rho0)
+    e = np.full(n, NULL_EXCESS)
+    hi = HARM_LEVELS[spec.harm]
+    after = t >= t0
+    s = spec.scenario
+    if s == "stable_null":
+        pass
+    elif s == "benign_burst":
+        rho[after] = spec.rho1
+    elif s == "silent_deterioration":
+        e[after] = hi
+    elif s == "harmful_burst":
+        rho[after] = spec.rho1
+        e[after] = hi
+    elif s == "transient_harmful_burst":
+        w = after & (t < t0 + spec.duration)
+        rho[w] = spec.rho1
+        e[w] = hi
+    elif s == "recurring_bursts":
+        w = after & (((t - t0) % spec.period) < spec.duration)
+        rho[w] = spec.rho1
+        e[w] = hi
+    elif s == "gradual_deterioration":
+        f = np.clip((t - t0) / spec.ramp, 0, 1) * after
+        rho = spec.rho0 + f * (spec.rho1 - spec.rho0)
+        e = NULL_EXCESS + f * (hi - NULL_EXCESS)
+    else:
+        raise ValueError(f"unknown scenario {s}")
+    return rho, e
+
+
+def _p_from_excess(rho: np.ndarray, e: np.ndarray, c: float) -> np.ndarray:
+    p = (1 + e / rho) / (c + 1)
+    if np.any(p < 0) or np.any(p > 1):
+        raise ValueError("target excess infeasible for this disagreement rate")
+    return p
+
+
+def _arrivals(rng, rho: np.ndarray, family: str, phi: float) -> np.ndarray:
+    n = len(rho)
+    if family == "A":
+        return rng.random(n) < rho
+    # Markov-clustered with time-varying marginal rho_t: P(A_t=1|A_{t-1}) = (1-phi)rho_t + phi*A_{t-1}
+    a = np.zeros(n, dtype=bool)
+    u = rng.random(n)
+    prev = False
+    for i in range(n):
+        pr = (1 - phi) * rho[i] + phi * float(prev)
+        prev = bool(u[i] < pr)
+        a[i] = prev
+    return a
+
+
+def make_stream(spec: StreamSpec, seed: int, tariffs: str = "unit") -> Stream:
+    """Generate one stream. ``tariffs``: 'unit' (price 1) or 'variable' (U[0.5,2.5])."""
+    rng = np.random.default_rng(seed)
+    rho, e = schedule(spec)
+    c = spec.cmax
+    p = _p_from_excess(rho, e, c)
+    a = _arrivals(rng, rho, spec.family, spec.phi)
+    y = rng.random(spec.n) < p
+    cost = np.where(a, np.where(y, c, -1.0), 0.0)
+    nv = spec.n_val
+    rho_v = np.full(nv, spec.rho0)
+    val_a = _arrivals(rng, rho_v, spec.family, spec.phi)
+    if tariffs == "variable" or spec.family == "B":
+        price = rng.uniform(0.5, 2.5, spec.n)
+        val_price = rng.uniform(0.5, 2.5, nv)
+    else:
+        price, val_price = np.ones(spec.n), np.ones(nv)
+    harm_idx = np.flatnonzero(e > EPS + 1e-12)
+    return Stream(
+        spec, a, cost, price, rng.random(spec.n), val_a, val_price, rho, e,
+        int(harm_idx[0]) if len(harm_idx) else None,
+    )
