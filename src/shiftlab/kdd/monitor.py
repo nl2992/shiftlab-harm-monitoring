@@ -117,6 +117,7 @@ class Context:
     mean_price: float
     reserve_remaining: float = 0.0
     last_r: float = 0.0  # normalised increment of the previous event (past-only for policies)
+    pending: int = 0  # purchased labels not yet revealed (past-only; known to the monitor)
     proxy: float = 0.0  # current-event side signal (0 if the stream has none); known before the coin, independent of the label
 
 
@@ -244,8 +245,9 @@ class DECuSumStyle(FixedGate):
 
     name = "de_cusum_style"
 
-    def __init__(self, h: float = 0.05, b: float = 0.001, on_boost: float = 2.0, scale: float = 20.0):
+    def __init__(self, h: float = 0.05, b: float = 0.001, on_boost: float = 2.0, scale: float = 20.0, pending_aware: bool = False):
         self.h, self.b, self.boost, self.scale = h, b, on_boost, scale
+        self.pa = pending_aware  # tracker 2 delay-adapted variant: never switch OFF while purchased labels are still unrevealed
 
     def reset(self, val_disagree, val_price, target, n, budget):
         super().reset(val_disagree, val_price, target, n, budget)
@@ -257,8 +259,8 @@ class DECuSumStyle(FixedGate):
     def observe(self, disagree, price, queried, ctx):
         if self.S >= 0:
             self.S = max(self.S + self.scale * ctx.last_r, -self.h)
-            if self.S == -self.h:
-                pass
+            if self.pa and ctx.pending > 0 and self.S < 0:
+                self.S = 0.0
         else:
             self.S += self.b
 
@@ -307,9 +309,10 @@ class V2TwoTimescale(Policy):
 
     name = "v2_two_timescale"
 
-    def __init__(self, kappa=2.0, up=2.0, down=0.5, lam=0.0, h=0.05, b=0.001, scale=20.0):
+    def __init__(self, kappa=2.0, up=2.0, down=0.5, lam=0.0, h=0.05, b=0.001, scale=20.0, pause=True, pending_aware=False):
         self.kappa, self.up, self.down, self.lam = kappa, up, down, lam
         self.h, self.b, self.scale = h, b, scale
+        self.pause, self.pa = pause, pending_aware  # tracker 2 ablations: pause=False removes evidence-driven pausing; pending_aware as in DECuSumStyle
 
     def reset(self, val_disagree, val_price, target, n, budget):
         dp = np.asarray(val_disagree) * np.asarray(val_price)
@@ -324,7 +327,7 @@ class V2TwoTimescale(Policy):
         evid = ctx.log_e >= self.lam
         if burst and evid:
             self.S = max(self.S, 0.0)  # force ON
-        on = self.S >= 0
+        on = self.S >= 0 or not self.pause
         self._on = on
         if not on:
             return 0.0
@@ -339,6 +342,8 @@ class V2TwoTimescale(Policy):
         self.on_hist.append(1.0 if self._on else 0.0)
         if self._on:
             self.S = max(self.S + self.scale * ctx.last_r, -self.h)
+            if self.pa and ctx.pending > 0 and self.S < 0:
+                self.S = 0.0
         else:
             self.S += self.b
 
@@ -480,20 +485,38 @@ class Result:
     log_e: np.ndarray
     q: np.ndarray
     queried: np.ndarray
+    # P0.4 bookkeeping: acquisition requests vs released factors (all default 0 for legacy callers)
+    n_requested: int = 0  # labels purchased
+    n_released: int = 0  # purchased labels whose factor has been released to the e-process
+    n_pending: int = 0  # purchased labels still unreleased at stop
+    t_exhaust: int | None = None  # first event at which the budget could not afford the max tariff
+    t_final_reveal: int | None = None  # event at which the last purchased label was released (None if none)
 
 
 def run_monitor(
     stream: Stream, policy: Policy, budget_rate: float, alpha: float = 0.05,
     stop_at_alarm: bool = True, record: bool = False, engine: str = "mix", delay: int = 0,
-    stamps: list | None = None,
+    stamps: list | None = None, drain: bool = False, max_price: float | None = None,
 ) -> Result:
-    """delay: fixed label delay in events; factors are applied in event order when revealed (T1 remark b)."""
+    """delay: fixed label delay in events; factors are applied in event order when revealed (T1 remark b).
+
+    drain (P0.4): when the acquisition budget is exhausted, keep releasing already-purchased
+    labels (one factor per further event, no new purchases) until the horizon or an alarm.
+    Default False reproduces all earlier results (pending labels dropped at exhaustion).
+    max_price (P0.5): declared max tariff; default stream.max_price, else legacy inference."""
     spec = stream.spec
     n = spec.n
     mean_price = float(np.mean(stream.val_price))
     target = budget_rate * mean_price
     budget = target * n
-    max_price = float(MAX_PRICE_VARIABLE if spec.family == "B" or stream.price.std() > 0 else 1.0)
+    if max_price is None:
+        max_price = stream.max_price
+    if max_price is None:
+        max_price = float(MAX_PRICE_VARIABLE if spec.family == "B" or stream.price.std() > 0 else 1.0)
+    max_price = float(max_price)
+    n_req = n_rel = 0
+    t_final = None
+    t_exh = None
     cmax = spec.cmax
     policy.cmax = cmax
     policy.reset(stream.val_disagree, stream.val_price, target, n, budget)
@@ -509,9 +532,22 @@ def run_monitor(
             stamps.append(_perf())
         remaining = budget - spent
         if not uncapped and remaining + 1e-12 < max_price:  # hard cap: cannot afford the largest tariff
-            exhausted, stop = True, t
+            exhausted, stop, t_exh = True, t, t
+            if drain and delay:  # release already-purchased labels, one per further event, no new purchases
+                for k in range(len(pending)):
+                    v0, b0, f0 = pending.popleft()
+                    log_e = proc.update(v0, bound=b0)
+                    n_rel += f0
+                    if f0:
+                        t_final = t + k
+                    if proc.alarm and alarm is None:
+                        alarm = t + k
+                        if stop_at_alarm:
+                            stop = t + k + 1
+                            break
             break
         ctx.t, ctx.remaining, ctx.log_e = t, remaining, log_e
+        ctx.pending = n_req - n_rel
         ctx.proxy = float(stream.proxy[t]) if stream.proxy is not None else 0.0
         ctx.reserve_remaining = policy.reserve(ctx)
         q = policy.rate(ctx)
@@ -525,9 +561,12 @@ def run_monitor(
             # With q=0 the unbiased HT estimate is unavailable for disagreements; treat as
             # skipped step (factor 1, no evidence). Predictable, so validity is preserved.
             if delay:
-                pending.append((0.0, 1.0))  # factor 1, kept in event order
+                pending.append((0.0, 1.0, 0))  # factor 1, kept in event order
                 if len(pending) > delay:
-                    v0, b0 = pending.popleft()
+                    v0, b0, f0 = pending.popleft()
+                    n_rel += f0
+                    if f0:
+                        t_final = t
                     log_e = proc.update(v0, bound=b0)
                     ctx.last_r = v0 / b0
             else:
@@ -548,9 +587,12 @@ def run_monitor(
         if abs(value) > bound:
             value = float(np.copysign(bound, value))
         if delay:
-            pending.append((value, bound))
+            pending.append((value, bound, int(query)))
             if len(pending) > delay:
-                v0, b0 = pending.popleft()
+                v0, b0, f0 = pending.popleft()
+                n_rel += f0
+                if f0:
+                    t_final = t
                 log_e = proc.update(v0, bound=b0)
                 ctx.last_r = v0 / b0
         else:
@@ -558,6 +600,10 @@ def run_monitor(
             ctx.last_r = value / bound
         if query:
             spent += float(stream.price[t])
+            n_req += 1
+            if not delay:
+                n_rel += 1
+                t_final = t
         policy.observe(bool(stream.disagree[t]), float(stream.price[t]), query, ctx)
         if record:
             le.append(log_e); qs.append(q); qd.append(query)
@@ -570,6 +616,7 @@ def run_monitor(
     return Result(
         alarm, stop, exhausted, spent, budget,
         np.asarray(le), np.asarray(qs), np.asarray(qd, dtype=bool),
+        n_requested=n_req, n_released=n_rel, n_pending=n_req - n_rel, t_exhaust=t_exh, t_final_reveal=t_final,
     )
 
 

@@ -183,3 +183,21 @@ def test_v4_proxy_cap_and_proxy_streams():
                 assert r.spent <= r.budget + 1e-9
     st = with_noisy_rho(make_stream(StreamSpec("benign_then_harm", harm="strong"), 3), k=30, scale=0.5)
     assert len(st.val_disagree) == 30 and make_stream(StreamSpec("harm_recover_harm", harm="strong"), 3).onset == 1200
+
+
+def test_pending_bookkeeping_and_drain():
+    from shiftlab.kdd.burst import StreamSpec, make_stream
+    from shiftlab.kdd.monitor import UniformHT, run_monitor
+    st = make_stream(StreamSpec("benign_burst"), 90_100)
+    assert st.max_price == 1.0
+    for d in (0, 25):
+        a = run_monitor(st, UniformHT(), 0.1, delay=d)
+        b = run_monitor(st, UniformHT(), 0.1, delay=d, drain=True)
+        for r in (a, b):
+            assert r.n_requested == r.n_released + r.n_pending and r.spent <= r.budget + 1e-9
+        assert a.n_requested == b.n_requested  # drain buys nothing
+        if a.alarm is not None:
+            assert b.alarm == a.alarm  # drain never changes an alarm that already happened
+        if b.alarm is not None and a.alarm is None:
+            assert a.exhausted and b.alarm >= a.stop  # extra alarms only after exhaustion
+    assert make_stream(StreamSpec("benign_burst", family="B"), 90_101).max_price == 2.5
