@@ -58,3 +58,15 @@ def test_engines_calibrated_under_stable_null_smoke(eng):
         pol, _ = make_arm("paced_gate")
         fa += run_monitor(st, pol, 0.2, engine=eng).alarm is not None
     assert fa <= 6
+
+
+def test_v1_reserve_not_spent_before_release_and_cap_holds():
+    from shiftlab.kdd.monitor import V1Reserve
+
+    for sc in ("benign_burst", "harmful_burst", "stable_null"):
+        st = make_stream(StreamSpec(sc, n=1200, n_val=200, harm="strong"), 11)
+        pol = V1Reserve(f=0.5, kappa=3.0, use_evidence=True, fallback=1.0)
+        r = run_monitor(st, pol, 0.1, stop_at_alarm=False, engine="sr")
+        assert r.spent <= r.budget + 1e-9
+        if pol.release_t is None:  # never released: only the regular half may be spent
+            assert r.spent <= 0.5 * r.budget + 1.0 + 1e-9

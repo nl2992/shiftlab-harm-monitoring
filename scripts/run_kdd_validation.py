@@ -1,0 +1,75 @@
+"""KDD validation-stage runner (V1 etc.). Usage: run_kdd_validation.py STAGE OUT.csv [reps]
+STAGE grid_v1 | grid_base | h2h:<json of selected arms>. Seeds per docs/kdd_v1_protocol.md."""
+from __future__ import annotations
+
+import itertools, json, sys
+from multiprocessing import Pool
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from shiftlab.kdd.burst import EPS, StreamSpec, make_stream  # noqa: E402
+from shiftlab.kdd.monitor import (DECuSumStyle, FixedReserve, PacedGate, V1Reserve, run_monitor)  # noqa: E402
+
+SCEN = ("harmful_burst", "benign_burst", "stable_null")
+
+
+def cells():
+    return [dict(family=f, scenario=s, budget=r) for f in "AB" for s in SCEN for r in (0.05, 0.10, 0.20)]
+
+
+def v1_arms():
+    out = {}
+    for f, k, ev, fb in itertools.product((0.2, 0.3, 0.5), (2.0, 3.0), (False, True), (0.8, 1.0)):
+        out[f"v1|f={f}|k={k}|ev={int(ev)}|fb={fb}"] = (("v1", dict(f=f, kappa=k, use_evidence=ev, fallback=fb)), "sr")
+    return out
+
+
+def base_arms():
+    out = {"paced_gate@sr": (("paced", {}), "sr")}
+    for f, rel in itertools.product((0.2, 0.3, 0.5), (0.4, 0.5, 0.6, 0.75)):
+        out[f"fixed_reserve@sr|f={f}|rel={rel}"] = (("fres", dict(reserve_frac=f, release_frac=rel)), "sr")
+    for h, b, bo in itertools.product((0.03, 0.05, 0.1), (0.0005, 0.001, 0.002), (1.5, 2.0, 3.0)):
+        for eng in ("sr", "mix"):
+            out[f"de_cusum@{eng}|h={h}|b={b}|boost={bo}"] = (("de", dict(h=h, b=b, on_boost=bo)), eng)
+    return out
+
+
+def build(spec):
+    kind, kw = spec
+    return {"v1": V1Reserve, "paced": PacedGate, "fres": FixedReserve, "de": DECuSumStyle}[kind](**kw)
+
+
+def work(a):
+    idx, cell, reps, arms, base = a
+    rows = []
+    for rep in range(reps):
+        spec = StreamSpec(cell["scenario"], family=cell["family"], harm="strong")
+        st = make_stream(spec, base + 1000 * idx + rep)
+        for name, (ps, eng) in arms.items():
+            r = run_monitor(st, build(ps), cell["budget"], engine=eng)
+            on = st.onset
+            rows.append(dict(**cell, rep=rep, arm=name, detected=int(r.alarm is not None and on is not None and r.alarm >= on),
+                             false_alarm=int(r.alarm is not None and (on is None or r.alarm < on)),
+                             exhausted=int(r.exhausted), delay=(r.alarm - on if r.alarm is not None and on is not None and r.alarm >= on else (spec.n - on if on else np.nan)),
+                             spent_frac=r.spent / r.budget))
+    return rows
+
+
+if __name__ == "__main__":
+    stage, out = sys.argv[1], Path(sys.argv[2])
+    if stage == "grid_v1": arms, base, reps = v1_arms(), 71_000_000, 60
+    elif stage == "grid_base": arms, base, reps = base_arms(), 71_000_000, 60
+    else:
+        allarms = {**v1_arms(), **base_arms()}
+        arms = {n: allarms[n] for n in json.loads(stage.split(":", 1)[1])}
+        arms["fixed_gate@sr"] = (("fres", dict(reserve_frac=0.0, release_frac=0.0)), "sr")
+        base, reps = 71_500_000, 200
+    if len(sys.argv) > 3: reps = int(sys.argv[3])
+    jobs = [(i, c, reps, arms, base) for i, c in enumerate(cells())]
+    with Pool(9) as p:
+        res = [r for ch in p.imap_unordered(work, jobs) for r in ch]
+    out.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(res).to_csv(out, index=False); print("rows", len(res))
