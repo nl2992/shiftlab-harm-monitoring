@@ -16,6 +16,7 @@ import numpy as np
 EPS = 0.1
 HARM_LEVELS = {"weak": 1.4 * EPS, "moderate": 2.0 * EPS, "strong": 3.0 * EPS}
 NULL_EXCESS = 0.05
+BOUNDARY_NULLS = ("boundary_null", "boundary_burst")  # excess exactly eps: E[V|past]=0 (validity checks only)
 SCENARIOS = (
     "stable_null",
     "benign_burst",
@@ -76,6 +77,11 @@ def schedule(spec: StreamSpec) -> tuple[np.ndarray, np.ndarray]:
     s = spec.scenario
     if s == "stable_null":
         pass
+    elif s == "boundary_null":
+        e[:] = EPS
+    elif s == "boundary_burst":
+        e[:] = EPS
+        rho[after] = spec.rho1
     elif s == "benign_burst":
         rho[after] = spec.rho1
     elif s == "silent_deterioration":
