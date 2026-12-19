@@ -20,11 +20,11 @@ Failed gates are recorded and the decision tree followed (positive but small -> 
 - [x] P0.3 DONE (docs/kdd_theory.md 'Corrections and proof boundaries'). Correct T2-T4 statements/assumptions/proof boundaries in docs/kdd_theory.md and paper
 - [x] P0.4 DONE: run_monitor now tracks requested/released/pending and has drain=; sensitivity docs/kdd_drain_results.md: the +0.082 engine-matched margin does NOT survive (V2-de_sr = -0.035 [-0.085,+0.015] with drain on dev seeds); paper caveat added; drain=True primary from now. Audit delayed-feedback bookkeeping: requested / pending / released labels; budget-exhaustion no longer drops pending labels (separate t_exhaust, t_final_reveal, t_horizon); sensitivity run with both conventions on existing cells
 - [x] P0.5 DONE (Stream.max_price declared by the generator; run_monitor(max_price=) override). Max tariff a declared config parameter, not inferred from realised stream
-- [ ] P0.6 Freeze new hypotheses/metrics/seed blocks (docs/kdd_delay2_protocol.md)
+- [x] P0.6 DONE (docs/kdd_delay2_protocol.md, committed before the screen; seed blocks 82M screen, 83M confirm). Freeze new hypotheses/metrics/seed blocks (docs/kdd_delay2_protocol.md)
 ## Phase 1 Theory
-- [ ] T5 Delay-adjusted detectability bound kl(1-b,a) <= kappa E1[N_revealed(D)]; constant-delay opportunity bound kappa*rho*(D-d)+
-- [ ] T6 Budget-delay-coverage frontier (unknown onset, delay, pending commitments, benign bursts)
-- [ ] T7 Small exact-oracle model: delay-free vs delayed detectability separation
+- [x] T5 DONE (explanatory; docs/kdd_theory.md, docs/kdd_delay_bounds.md). Delay-adjusted detectability bound kl(1-b,a) <= kappa E1[N_revealed(D)]; constant-delay opportunity bound kappa*rho*(D-d)+
+- [x] T6 DONE (oblivious-schedule proposition only). Budget-delay-coverage frontier (unknown onset, delay, pending commitments, benign bursts)
+- [x] T7 DONE (known-onset exact oracle; no unknown-onset oracle). Small exact-oracle model: delay-free vs delayed detectability separation
 ## Phase 2 Mechanism ablation (highest value)
 - [ ] A1 Implement ablation arms on SR engine: DE-CuSum-style, V2, V2-no-burst-trigger, V2-no-evidence-gate, delay-adapted DE-CuSum, V2+pending-control
 - [ ] A2 Screen representative cells (dev seeds), freeze balanced confirmatory panel
