@@ -26,8 +26,8 @@ Failed gates are recorded and the decision tree followed (positive but small -> 
 - [x] T6 DONE (oblivious-schedule proposition only). Budget-delay-coverage frontier (unknown onset, delay, pending commitments, benign bursts)
 - [x] T7 DONE (known-onset exact oracle; no unknown-onset oracle). Small exact-oracle model: delay-free vs delayed detectability separation
 ## Phase 2 Mechanism ablation (highest value)
-- [ ] A1 Implement ablation arms on SR engine: DE-CuSum-style, V2, V2-no-burst-trigger, V2-no-evidence-gate, delay-adapted DE-CuSum, V2+pending-control
-- [ ] A2 Screen representative cells (dev seeds), freeze balanced confirmatory panel
+- [x] A1 DONE (arms in scripts/run_kdd_ablate.py). Implement ablation arms on SR engine: DE-CuSum-style, V2, V2-no-burst-trigger, V2-no-evidence-gate, delay-adapted DE-CuSum, V2+pending-control
+- [x] A2 DONE (docs/kdd_delay2_screen_results.md; panel frozen in protocol addendum 1). Screen representative cells (dev seeds), freeze balanced confirmatory panel
 - [ ] A3 Confirmatory run (fresh seeds) and analysis; outputs: paired diffs+CI, censored delays, actual spend, pending at alarm, benign exhaustion, Pareto frontier
 ## Phase 3 One pending-aware extension (conditional on A3)
 - [ ] M1 Pending-aware V2 (only if pending evidence is the bottleneck); kill if it does not beat delay-adapted DE-CuSum on validation seeds
