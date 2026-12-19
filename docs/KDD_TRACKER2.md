@@ -28,9 +28,9 @@ Failed gates are recorded and the decision tree followed (positive but small -> 
 ## Phase 2 Mechanism ablation (highest value)
 - [x] A1 DONE (arms in scripts/run_kdd_ablate.py). Implement ablation arms on SR engine: DE-CuSum-style, V2, V2-no-burst-trigger, V2-no-evidence-gate, delay-adapted DE-CuSum, V2+pending-control
 - [x] A2 DONE (docs/kdd_delay2_screen_results.md; panel frozen in protocol addendum 1). Screen representative cells (dev seeds), freeze balanced confirmatory panel
-- [ ] A3 Confirmatory run (fresh seeds) and analysis; outputs: paired diffs+CI, censored delays, actual spend, pending at alarm, benign exhaustion, Pareto frontier
+- [x] A3 DONE (docs/kdd_delay2_results.md: H-A NOT MET, H-B/C/D/E MET; Gate 2 = no detection advantage, Pareto exhaustion advantage only). Confirmatory run (fresh seeds) and analysis; outputs: paired diffs+CI, censored delays, actual spend, pending at alarm, benign exhaustion, Pareto frontier
 ## Phase 3 One pending-aware extension (conditional on A3)
-- [ ] M1 Pending-aware V2 (only if pending evidence is the bottleneck); kill if it does not beat delay-adapted DE-CuSum on validation seeds
+- [x] M1 BLOCKED-BY-GATE (not pursued: pending evidence not shown to be the bottleneck; the pending-defer rule degenerates to never-pause and does not beat V2; kill criterion). Pending-aware V2 (only if pending evidence is the bottleneck); kill if it does not beat delay-adapted DE-CuSum on validation seeds
 ## Phase 4 Random delays + validity
 - [ ] D1 Delay mechanisms: geometric, bursty exogenous, tariff-dependent, outcome-dependent (stress); reveal-order procedure justified
 - [ ] D2 Clustered generator satisfying the eventwise conditional null; 5,000 paths/config, simultaneous bounds
