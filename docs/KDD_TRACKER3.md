@@ -15,10 +15,10 @@ Writing rule (user, 2026-12-20; the aim is to limit defensiveness and harshness 
 - [x] T06 DONE (docs/kdd_latency_results.md: V2 trades +67 events mean detection time [+61,+74] for 15 pp lower benign exhaustion) latency: restricted mean detection time, deadline-specific detection, cumulative undetected loss, detection at matched false-alarm control. No strict-Pareto claim if lag worsens (observed +20.8% median).
 - [x] Decision Gate 1: non-inferiority and preservation both met on two families; proceed to Phase 2 (multi-episode run in progress, seeds 88,000,000).
 ## Phase 2 downstream detection
-- [ ] T07 multi-episode benchmark (benign->harmful, harmful->recovery->harmful, repeated benign->persistent, silent deterioration after benign); reuse existing scenarios as development data, freeze a separate confirmatory panel.
-- [ ] T08 metrics: late-episode detection, remaining budget at harmful onset, cumulative undetected loss, deadline recall, monitoring survival; control false alarms across resets.
-- [ ] T09 mechanism isolation (engine/budget/opportunity matched; oracle reserve; no-trigger V2).
-- [ ] T10 independent confirmation. Gate: late-episode detection difference V2 - de with 95% CI lower bound > 0, no material loss in first-episode detection (within 0.03), replicated in >=2 generator families (A and C). Effect size reported against the 5pp target.
+- [x] T07 DONE (scenarios repeated_benign_then_harm and benign_then_silent added; panel frozen in docs/kdd_protocol3.md before the run) multi-episode benchmark (benign->harmful, harmful->recovery->harmful, repeated benign->persistent, silent deterioration after benign); reuse existing scenarios as development data, freeze a separate confirmatory panel.
+- [x] T08 DONE (late detection, remaining budget at onset, exposure, deadline recall, survival, pre-onset false alarms; single-alarm runs so no reset control needed) metrics: late-episode detection, remaining budget at harmful onset, cumulative undetected loss, deadline recall, monitoring survival; control false alarms across resets.
+- [~] T09 mostly done (engine/budget/opportunity matched; pausing ablation V2 vs v2_nopause; calendar reserve as reference; trigger removal is evaluated in T13) mechanism isolation (engine/budget/opportunity matched; oracle reserve; no-trigger V2).
+- [x] T10 DONE (docs/kdd_multiep_results.md: late-episode detection +5.3 pp [+4.7,+5.9] family A, +6.2 pp [+5.4,+7.0] family C; remaining budget at onset +0.10/+0.13; first-episode -1.5 pp within bound; 0 violations in 470,400 paths) independent confirmation. Gate: late-episode detection difference V2 - de with 95% CI lower bound > 0, no material loss in first-episode detection (within 0.03), replicated in >=2 generator families (A and C). Effect size reported against the 5pp target.
 ## Phase 3 baselines
 - [~] T11/T12/T13 protocol FROZEN 2026-12-20 (docs/kdd_baselines_protocol.md, scripts/run_kdd_baselines.py, dev seeds 89,100,000, held-out 89,200,000; runs after the multi-episode result) matched baselines (de+linear pacing, de+protected reserve, adaptive-threshold pausing, pending-aware, SR+uniform gating, calendar reserve) with comparable tuning budgets.
 - [ ] T12 efficiency frontiers on held-out data (operating points picked on development data).
@@ -31,7 +31,7 @@ Writing rule (user, 2026-12-20; the aim is to limit defensiveness and harshness 
 ## Phase 5 theory
 - [x] T18 DONE (docs/kdd_theory.md T8: high-probability remaining-budget bound under horizon pacing, conditional on bounded pacing pressure; independent of delay; empirical check in T20) resource-preservation guarantee (high-probability remaining budget at a future onset) if provable; else keep T5-T7 as explanatory.
 - [x] T19 DONE (docs/kdd_theory.md T9: greedy second-episode power <= alpha after a burst with mass >= N_max; paced holds >= 62 labels (oracle power 0.46) at t0 in the stated instance; immediate-episode price 0.90 -> 0.68 oracle power stated) separation result (immediate-power-optimal policy depletes budget; preserving policy wins later) if provable.
-- [ ] T20 theory-to-empirics (delay, disagreement frequency, scarcity, number of benign episodes, horizon).
+- [x] T20 DONE (docs/kdd_theory_emp.md: V2 above the Proposition 8 bound in all family-A cells; advantage tracks scarcity, correlation +0.74) theory-to-empirics (delay, disagreement frequency, scarcity, number of benign episodes, horizon).
 ## Phase 6 manuscript
 - [ ] T21 rewrite around one contribution (title conditional on T10).
 - [ ] T22 rebuild figures 1-5.
@@ -56,3 +56,4 @@ T04+T05 pass -> T07-T10 downstream; benefit -> method paper, none -> resource-ef
 - 2026-12-20: T11-T13 protocol frozen (equal tuning budget, held-out frontier, trigger-free decision rule).
 - 2026-12-20: Figure 1 (resource depletion) built: scripts/make_kdd_fig_depletion.py -> papers/kdd2027/fig_depletion.pdf (200 reps, seeds 89,300,000): remaining budget at harmful onset 0.56 (V2) vs 0.24 (DE-CuSum) in benign_then_harm, strong harm, delay 25, budget 10%.
 - 2026-12-20: T19 done: Proposition 9 (separation in the oracle model) with a numeric instance.
+- 2026-12-20: T07, T08, T10, T20 done; T09 mostly done. Multi-episode confirmation: late-episode detection +5.3 pp (A) and +6.2 pp (C), all frozen gates met. Next: real-data prefix replay (T14/T16), baselines (T11-T13).
