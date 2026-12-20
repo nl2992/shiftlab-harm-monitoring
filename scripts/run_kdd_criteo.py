@@ -7,7 +7,7 @@ import criteo_streams as C
 from shiftlab.kdd.monitor import DECuSumStyle, DELinearPace, DELinearPaceAccel, FixedReserve, run_monitor
 ARMS = {"hpp": (DELinearPace, dict(h=0.03, b=0.002, on_boost=1.0)), "de_cusum": (DECuSumStyle, dict(h=0.05, b=0.002, on_boost=1.5)), "fixed_reserve": (FixedReserve, dict(reserve_frac=0.5, release_frac=0.6)),
         "hpp_accel": (DELinearPaceAccel, dict(h=0.03, b=0.002, on_boost=1.0, win=300, thr=0.003, mult=4.0))}
-NREP, NNULL = 4, 8
+NREP, NNULL = 2, 4
 def work(a):
     task, ti, rep, null = a; seed = 92_000_000 + 1000 * ti + rep + (500 if null else 0); rows = []
     for timing in ("fixed", "actual"):
