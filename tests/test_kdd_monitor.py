@@ -267,3 +267,14 @@ def test_reserve_accel_never_spends_below_reserve():
         for t, rem, floor in pol.acc_log: assert rem - pol.max_price_hint >= floor - 1e-9
         n_acc += len(pol.acc_log)
     assert n_acc > 0
+
+
+def test_regime_harm_schedule():
+    """Protocol 10: benign burst ends 200 events before onset with benign_len events; harm lasts `duration` events."""
+    import numpy as np
+    from shiftlab.kdd.burst import StreamSpec, schedule
+    sp = StreamSpec("regime_harm", family="A", harm="strong", onset_frac=0.5, benign_len=300, duration=120)
+    rho, e = schedule(sp); t0 = sp.onset
+    assert (rho[t0 - 500:t0 - 200] == sp.rho1).all() and (rho[t0 - 200:t0] == sp.rho0).all() and (rho[:t0 - 500] == sp.rho0).all()
+    assert (rho[t0:t0 + 120] == sp.rho1).all() and (rho[t0 + 120:] == sp.rho0).all()
+    assert (e[t0:t0 + 120] > 0.1).all() and (e[t0 + 120:] <= 0.1).all() and (e[:t0] <= 0.1).all()

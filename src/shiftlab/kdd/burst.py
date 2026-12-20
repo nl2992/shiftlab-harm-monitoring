@@ -42,6 +42,7 @@ class StreamSpec:
     period: int = 600  # recurring period
     ramp: int = 600  # gradual ramp length
     phi: float = 0.8  # family B persistence of the arrival process
+    benign_len: int = 0  # regime scenario: length of the benign disagreement burst that precedes the harm
 
     @property
     def cmax(self) -> float:
@@ -113,6 +114,12 @@ def schedule(spec: StreamSpec) -> tuple[np.ndarray, np.ndarray]:
     elif s == "benign_then_silent":  # tracker 3 T07: a benign disagreement burst, then excess harm with NO disagreement change
         rho[(t >= int(0.2 * n)) & (t < t0)] = spec.rho1
         e[after] = hi
+    elif s == "regime_harm":  # protocol 10: a benign burst of benign_len events ending 200 events before onset, then a transient harmful burst of `duration` events
+        b1 = max(0, t0 - 200); b0 = max(0, b1 - spec.benign_len)
+        rho[(t >= b0) & (t < b1)] = spec.rho1
+        w = after & (t < t0 + spec.duration)
+        rho[w] = spec.rho1
+        e[w] = hi
     elif s == "harm_recover_harm":  # R1 Exp C: harmful burst, recovery, second harmful burst
         d = spec.duration
         w1 = after & (t < t0 + d)
