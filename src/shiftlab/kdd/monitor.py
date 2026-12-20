@@ -642,6 +642,8 @@ def run_monitor(
             exhausted, stop, t_exh = True, t, t
             if drain and rand:
                 while heap:
+                    if heap[0][0] >= n:  # U02: labels revealed at or after the horizon are not released
+                        break
                     rt, _, v0, b0, f0 = heappop(heap)
                     log_e = proc.update(v0, bound=b0)
                     n_rel += f0
@@ -654,6 +656,8 @@ def run_monitor(
                             break
             elif drain and delay:  # release already-purchased labels, one per further event, no new purchases
                 for k in range(len(pending)):
+                    if t + k >= n:  # U02: labels revealed at or after the horizon are not released
+                        break
                     v0, b0, f0 = pending.popleft()
                     log_e = proc.update(v0, bound=b0)
                     n_rel += f0

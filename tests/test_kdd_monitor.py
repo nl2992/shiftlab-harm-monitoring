@@ -241,3 +241,14 @@ def test_t11_baselines_respect_hard_budget_and_run():
     for pol in (DELinearPace(h=0.05, b=0.002, on_boost=1.5), DEReserve(h=0.05, b=0.002, on_boost=1.5), DEPendCap(max_pending=25, h=0.05, b=0.002, on_boost=1.5)):
         r = run_monitor(st, pol, 0.1, engine="sr", delay=100, drain=True)
         assert r.spent <= r.budget + 1e-9 and r.n_pending >= 0
+
+
+def test_no_alarm_at_or_after_horizon_with_drain():
+    """U02: with drain, labels revealed at or after the horizon must not produce an alarm or a detection."""
+    from shiftlab.kdd.burst import StreamSpec, make_stream
+    from shiftlab.kdd.monitor import DECuSumStyle, run_monitor
+    for sc, seed in (("benign_then_harm", 17), ("benign_then_harm", 33), ("benign_then_harm", 37), ("harmful_burst", 67)):  # each alarmed at index >= n before the fix
+        st = make_stream(StreamSpec(sc, family="A", harm="strong", onset_frac=0.75), 91_900_000 + seed)
+        r = run_monitor(st, DECuSumStyle(h=0.05, b=0.002, on_boost=1.5), 0.10, engine="sr", delay=200, drain=True)
+        assert r.alarm is None or r.alarm < st.spec.n
+        assert r.stop <= st.spec.n
