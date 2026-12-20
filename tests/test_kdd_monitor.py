@@ -216,3 +216,18 @@ def test_random_delays_match_constant_and_budget():
     for m in ("geometric", "bursty", "tariff", "outcome"):
         r = run_monitor(st, DECuSumStyle(h=0.05, b=0.002, on_boost=1.5), 0.1, engine="sr", delays=make_delays(m, st, 25, 5), drain=True)
         assert r.spent <= r.budget + 1e-9 and r.n_requested == r.n_released + r.n_pending
+
+
+def test_prefix_order_equals_reveal_order_for_constant_and_is_monotone():
+    import numpy as np
+    from shiftlab.kdd.burst import StreamSpec, make_stream
+    from shiftlab.kdd.monitor import run_monitor, V2TwoTimescale
+    st = make_stream(StreamSpec("stable_null", family="A", harm="strong"), 5)
+    n = st.spec.n; mk = lambda: V2TwoTimescale(kappa=3.0, up=1.5, down=0.5, lam=0.0, h=0.05, b=0.002)
+    d = np.full(n, 25)
+    a = run_monitor(st, mk(), 0.1, engine="sr", delays=d, drain=True)
+    b = run_monitor(st, mk(), 0.1, engine="sr", delays=d, drain=True, order="prefix")
+    assert a.alarm == b.alarm and a.spent == b.spent  # constant delay: orders coincide
+    rng = np.random.default_rng(0); d2 = rng.geometric(1 / 40, n)
+    r = run_monitor(st, mk(), 0.1, engine="sr", delays=d2, drain=True, order="prefix")
+    assert r.spent <= r.budget + 1e-9

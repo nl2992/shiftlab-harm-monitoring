@@ -498,7 +498,7 @@ def run_monitor(
     stream: Stream, policy: Policy, budget_rate: float, alpha: float = 0.05,
     stop_at_alarm: bool = True, record: bool = False, engine: str = "mix", delay: int = 0,
     stamps: list | None = None, drain: bool = False, max_price: float | None = None,
-    delays: np.ndarray | None = None,
+    delays: np.ndarray | None = None, order: str = "reveal",
 ) -> Result:
     """delay: fixed label delay in events; factors are applied in event order when revealed (T1 remark b).
 
@@ -508,7 +508,13 @@ def run_monitor(
     max_price (P0.5): declared max tariff; default stream.max_price, else legacy inference.
     delays (Phase 4): per-event integer reveal delays (label of event t is revealed at clock t + delays[t]); factors are applied in
     REVEAL order (ties by event order). A constant array equals delay=d exactly. Validity needs delays non-informative (ND) and
-    conditionally independent labels (LCI), see docs/kdd_theory.md T5; outcome-dependent delays are a stress test."""
+    conditionally independent labels (LCI), see docs/kdd_theory.md T5; outcome-dependent delays are a stress test.
+    order (T01): 'reveal' (default) or 'prefix' (event order; factor of t released once every event <= t is revealed, i.e. reveal
+    time max_{s<=t}(s+delays[s])). Prefix order is the chronological-prefix fallback whose validity needs only the acquisition-time null."""
+    if delays is not None and order == "prefix":  # T01 fallback: apply factors in EVENT order, each only once its whole prefix is revealed
+        _t = np.arange(len(delays)); delays = np.maximum.accumulate(_t + np.asarray(delays)) - _t
+    elif order not in ("reveal", "prefix"):
+        raise ValueError(order)
     spec = stream.spec
     n = spec.n
     mean_price = float(np.mean(stream.val_price))
