@@ -10,7 +10,7 @@ Direction (third external review, 7.2/10): stop the open-ended algorithm search.
 - [ ] U05 Finish protocol 6 dev selection (informative-task filter), commit the choice, then confirm on fresh seeds 91M (synthetic protocol-4 panel and real protocol-5 panel), reported as a second round.
 - [ ] U06 If simple acceleration is inadequate on a pre-stated criterion, test protected-reserve acceleration (pathwise reserve L_t), then demand-forecast pacing; stop after these two. Freeze each before running.
 ## Operational metrics and regime map
-- [ ] U07 Deadline metrics: detection within 50/100/200/400 events, before episode end, restricted mean detection time, cumulative pre-alarm excess cost, remaining budget at onset, for hpp, de, v2 and the chosen accelerated arm.
+- [x] U07 DONE (docs/kdd_deadline_results.md: hpp earlier after benign bursts, +6.7 pp by 800 events, -17 events RMST; slower on a single early burst) Deadline metrics: detection within 50/100/200/400 events, before episode end, restricted mean detection time, cumulative pre-alarm excess cost, remaining budget at onset, for hpp, de, v2 and the chosen accelerated arm.
 - [ ] U08 Regime map: staged factorial over budget, benign demand/budget, harm duration, harm strength, delay/harm-duration, horizon; label regimes (greedy depletes, hpp preserves, hpp under-acquires, acceleration fixes).
 ## Real evidence
 - [ ] U09 Timestamped delayed-feedback data: re-check Criteo attribution (conversion timestamps) availability; if retrievable, build fixed-maturity and actual-timing streams; otherwise record the blocker and use other timestamped sources.

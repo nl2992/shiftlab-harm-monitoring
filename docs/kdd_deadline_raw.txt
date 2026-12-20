@@ -1,0 +1,20 @@
+
+## Family A, harmful burst (single episode): n pairs per contrast 3600
+arm means: hpp: detected 0.498, det200 0.003, det400 0.041, det800 0.213, rmst 953.965, excess 553.662; de: detected 0.456, det200 0.001, det400 0.034, det800 0.246, rmst 919.734, excess 533.513; v2: detected 0.452, det200 0.001, det400 0.026, det800 0.179, rmst 976.725, excess 566.350; de_tuned: detected 0.406, det200 0.002, det400 0.028, det800 0.197, rmst 956.803, excess 554.901
+hpp - de: detected +0.042 [+0.025,+0.059]; det200 +0.002 [+0.000,+0.003]; det400 +0.006 [-0.001,+0.014]; det800 -0.033 [-0.049,-0.018]; rmst +34.231 [+23.076,+45.785]; excess +20.149 [+13.645,+26.725]; rem_at_onset +0.015 [+0.013,+0.017]; exhausted -0.121 [-0.135,-0.106]
+hpp - v2: detected +0.046 [+0.031,+0.062]; det200 +0.002 [+0.001,+0.004]; det400 +0.014 [+0.007,+0.021]; det800 +0.034 [+0.019,+0.048]; rmst -22.760 [-32.272,-12.927]; excess -12.688 [-18.153,-7.253]; rem_at_onset +0.014 [+0.012,+0.016]; exhausted -0.007 [-0.019,+0.005]
+
+## Family A, later episode after benign bursts: n pairs per contrast 7200
+arm means: hpp: detected 0.437, det200 0.001, det400 0.042, det800 0.286, rmst 752.409, excess 376.914; de: detected 0.321, det200 0.001, det400 0.034, det800 0.218, rmst 769.513, excess 383.032; v2: detected 0.356, det200 0.001, det400 0.033, det800 0.227, rmst 771.802, excess 385.611; de_tuned: detected 0.263, det200 0.001, det400 0.027, det800 0.158, rmst 799.117, excess 395.412
+hpp - de: detected +0.116 [+0.104,+0.127]; det200 +0.000 [-0.001,+0.001]; det400 +0.008 [+0.003,+0.013]; det800 +0.067 [+0.056,+0.079]; rmst -17.105 [-22.129,-12.122]; excess -6.118 [-8.534,-3.653]; rem_at_onset +0.192 [+0.187,+0.198]; exhausted -0.274 [-0.286,-0.263]
+hpp - v2: detected +0.081 [+0.070,+0.092]; det200 +0.000 [-0.001,+0.002]; det400 +0.010 [+0.005,+0.015]; det800 +0.058 [+0.048,+0.069]; rmst -19.393 [-23.843,-14.811]; excess -8.697 [-10.866,-6.534]; rem_at_onset +0.093 [+0.089,+0.096]; exhausted -0.068 [-0.077,-0.059]
+
+## Family C, harmful burst (single episode): n pairs per contrast 1800
+arm means: hpp: detected 0.609, det200 0.002, det400 0.068, det800 0.315, rmst 861.399, excess 476.149; de: detected 0.590, det200 0.003, det400 0.066, det800 0.383, rmst 796.381, excess 439.814; v2: detected 0.593, det200 0.003, det400 0.046, det800 0.292, rmst 864.827, excess 477.622; de_tuned: detected 0.519, det200 0.002, det400 0.048, det800 0.279, rmst 870.339, excess 481.132
+hpp - de: detected +0.019 [-0.003,+0.042]; det200 -0.001 [-0.004,+0.003]; det400 +0.003 [-0.011,+0.017]; det800 -0.068 [-0.093,-0.043]; rmst +65.018 [+47.993,+81.752]; excess +36.335 [+27.116,+45.364]; rem_at_onset +0.018 [+0.015,+0.022]; exhausted -0.103 [-0.123,-0.084]
+hpp - v2: detected +0.016 [-0.004,+0.037]; det200 -0.001 [-0.004,+0.002]; det400 +0.023 [+0.011,+0.034]; det800 +0.023 [-0.001,+0.046]; rmst -3.428 [-16.649,+9.877]; excess -1.473 [-8.600,+5.933]; rem_at_onset +0.007 [+0.003,+0.010]; exhausted +0.027 [+0.013,+0.042]
+
+## Family C, later episode after benign bursts: n pairs per contrast 3600
+arm means: hpp: detected 0.310, det200 0.002, det400 0.037, det800 0.196, rmst 798.071, excess 313.973; de: detected 0.206, det200 0.001, det400 0.027, det800 0.152, rmst 814.617, excess 322.589; v2: detected 0.265, det200 0.001, det400 0.023, det800 0.168, rmst 810.161, excess 320.433; de_tuned: detected 0.187, det200 0.002, det400 0.021, det800 0.124, rmst 828.183, excess 330.383
+hpp - de: detected +0.104 [+0.090,+0.118]; det200 +0.001 [-0.001,+0.003]; det400 +0.010 [+0.003,+0.017]; det800 +0.044 [+0.031,+0.057]; rmst -16.546 [-22.539,-10.524]; excess -8.616 [-11.922,-5.348]; rem_at_onset +0.198 [+0.190,+0.206]; exhausted -0.304 [-0.320,-0.287]
+hpp - v2: detected +0.046 [+0.032,+0.059]; det200 +0.001 [+0.000,+0.003]; det400 +0.014 [+0.007,+0.020]; det800 +0.029 [+0.016,+0.042]; rmst -12.089 [-17.200,-7.099]; excess -6.460 [-9.329,-3.690]; rem_at_onset +0.065 [+0.060,+0.070]; exhausted -0.025 [-0.037,-0.014]
