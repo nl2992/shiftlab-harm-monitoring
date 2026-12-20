@@ -271,6 +271,10 @@ class DELinearPace(DECuSumStyle):
 
     name = "de_linpace"
 
+    def __init__(self, n_hat_ratio: float = 1.0, **kw):
+        super().__init__(**kw)
+        self.nhr = n_hat_ratio  # U12: assumed horizon = n_hat_ratio * true horizon (1.0 = known)
+
     def reset(self, val_disagree, val_price, target, n, budget):
         super().reset(val_disagree, val_price, target, n, budget)
         self.win = deque((np.asarray(val_disagree) * np.asarray(val_price))[-400:], maxlen=400)
@@ -279,7 +283,7 @@ class DELinearPace(DECuSumStyle):
         if self.S < 0:
             return 0.0
         d = max(float(np.mean(self.win)), 1e-6)
-        return float(np.clip(self.boost * ctx.remaining / (max(ctx.n - ctx.t, 1) * d), 0.02, 1.0))
+        return float(np.clip(self.boost * ctx.remaining / (max(self.nhr * ctx.n - ctx.t, 1) * d), 0.02, 1.0))
 
     def observe(self, disagree, price, queried, ctx):
         self.win.append(float(disagree) * price)
