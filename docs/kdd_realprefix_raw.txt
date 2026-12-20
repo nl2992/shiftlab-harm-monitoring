@@ -1,0 +1,22 @@
+informative tasks (full feedback alarms at delay 0 in the earlier replay): 15; rows 78338; budget violations 0
+H-P1 natural-stream detection v2@sr - de_cusum@sr (informative tasks, delays 25/100, budgets 5/10, both variants): -0.0868 [-0.2188,+0.0002]  lower>0: False
+H-P2 per-domain mean difference: c5b -0.2213, eia -0.0250, gas -0.0535  | domains with positive point estimate: 0 of 3
+H-P3 remaining budget at the prefix end v2@sr - de_cusum@sr: +0.0443 [+0.0320,+0.0566]  lower>0: True
+desc natural-stream detection v2@sr - de_cusum@mix: +0.3297 [+0.1577,+0.5155]
+desc natural-stream detection v2@sr - fixed_reserve@sr: -0.0548 [-0.1155,-0.0128]
+desc natural-stream detection v2@sr - paced_gate@sr: +0.0365 [+0.0012,+0.0925]
+desc delay 0 natural-stream detection v2@sr - de_cusum@sr: -0.0990 [-0.2147,-0.0100]
+
+H-P4 validity
+  prefix false alarms de_cusum@mix: 0/13800 CP upper 0.0003
+  prefix false alarms de_cusum@sr: 0/13800 CP upper 0.0003
+  prefix false alarms fixed_reserve@sr: 0/13800 CP upper 0.0003
+  prefix false alarms paced_gate@sr: 0/13800 CP upper 0.0003
+  prefix false alarms v2@sr: 0/13800 CP upper 0.0003
+  sign-flipped null alarms de_cusum@mix: 0/1840 CP upper 0.0020
+  sign-flipped null alarms de_cusum@sr: 0/1840 CP upper 0.0020
+  sign-flipped null alarms fixed_reserve@sr: 0/1840 CP upper 0.0020
+  sign-flipped null alarms paced_gate@sr: 2/1840 CP upper 0.0039
+  sign-flipped null alarms v2@sr: 0/1840 CP upper 0.0020
+
+desc prefix exhaustion rate by arm (informative, delay 25): de_cusum@mix 0.000, de_cusum@sr 0.000, fixed_reserve@sr 0.000, paced_gate@sr 0.000, v2@sr 0.000

@@ -1,0 +1,17 @@
+informative tasks 15; rows 19320; budget violations 0
+H-Q1 natural-stream detection hpp - de_cusum: +0.0238 [-0.1325,+0.1346]  lower>-0.03: False  lower>0: False
+H-Q3 per-domain: c5b -0.1641, eia +0.1219, gas +0.0563 | positive domains 2 of 3
+H-Q2 remaining budget at prefix end hpp - de_cusum: +0.3891 [+0.3877,+0.3904]  lower>0: True
+desc budget 0.05: detection +0.1067 [-0.0875,+0.2683]; remaining +0.5336 [+0.5322,+0.5349]
+desc budget 0.1: detection -0.0592 [-0.1775,+0.0000]; remaining +0.2445 [+0.2432,+0.2459]
+desc delay 0 detection -0.0550 [-0.1467,-0.0017]
+desc detection hpp - fixed_reserve +0.0029 [-0.0017,+0.0113]
+desc prefix exhaustion rate (informative, delay 25): de_cusum@sr 0.000, fixed_reserve@sr 0.000, hpp@sr 0.000
+desc mean detection rate by arm: de_cusum@sr 0.779, fixed_reserve@sr 0.800, hpp@sr 0.803
+H-Q4 validity
+  prefix false alarms de_cusum@sr: 0/5520 CP upper 0.0007
+  prefix false alarms fixed_reserve@sr: 0/5520 CP upper 0.0007
+  prefix false alarms hpp@sr: 0/5520 CP upper 0.0007
+  sign-flipped null alarms de_cusum@sr: 0/920 CP upper 0.0040
+  sign-flipped null alarms fixed_reserve@sr: 0/920 CP upper 0.0040
+  sign-flipped null alarms hpp@sr: 0/920 CP upper 0.0040

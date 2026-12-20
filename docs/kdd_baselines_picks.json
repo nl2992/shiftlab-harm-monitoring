@@ -1,0 +1,32 @@
+{
+ "de": [
+  4,
+  8
+ ],
+ "de_linpace": [
+  3,
+  6
+ ],
+ "de_pendcap": [
+  0
+ ],
+ "de_reserve": [
+  10,
+  11
+ ],
+ "fixed_reserve": [
+  10,
+  11
+ ],
+ "paced_gate": [
+  0
+ ],
+ "v2": [
+  1,
+  8
+ ],
+ "v2_noburst": [
+  0,
+  1
+ ]
+}

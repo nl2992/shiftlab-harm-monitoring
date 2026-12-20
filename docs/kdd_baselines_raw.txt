@@ -1,0 +1,40 @@
+## Held-out frontier points (late detection pooled over 3 late scenarios x delays 25/100/200; benign exhaustion pooled over delays)
+       family  cfg   late    exh  viol  pre                                                                              params
+           de    4 0.3330 0.2278     0  0.0                                            {"h": 0.05, "b": 0.001, "on_boost": 1.5}
+           de    8 0.2793 0.4189     0  0.0                                             {"h": 0.1, "b": 0.001, "on_boost": 1.5}
+   de_linpace    6 0.3848 0.0400     0  0.0                                            {"h": 0.05, "b": 0.001, "on_boost": 1.0}
+   de_linpace    3 0.5426 0.1044     0  0.0                                            {"h": 0.03, "b": 0.002, "on_boost": 1.0}
+   de_pendcap    0 0.3467 0.1378     0  0.0                         {"max_pending": 10, "h": 0.03, "b": 0.002, "on_boost": 1.5}
+   de_reserve   10 0.3285 0.2078     0  0.0  {"reserve_frac": 0.5, "release_frac": 0.7, "h": 0.05, "b": 0.001, "on_boost": 1.5}
+   de_reserve   11 0.4081 0.5222     0  0.0  {"reserve_frac": 0.5, "release_frac": 0.7, "h": 0.05, "b": 0.002, "on_boost": 1.5}
+fixed_reserve   10 0.5904 1.0000     0  0.0                                          {"reserve_frac": 0.7, "release_frac": 0.7}
+fixed_reserve   11 0.5015 1.0000     0  0.0                                          {"reserve_frac": 0.7, "release_frac": 0.8}
+   paced_gate    0 0.4007 0.3767     0  0.0                                                                                  {}
+           v2    8 0.3989 0.0722     0  0.0          {"kappa": 3.0, "up": 2.0, "down": 0.25, "lam": 0.0, "h": 0.05, "b": 0.001}
+           v2    1 0.4696 0.2411     0  0.0          {"kappa": 3.0, "up": 1.0, "down": 0.25, "lam": 0.0, "h": 0.05, "b": 0.002}
+   v2_noburst    0 0.4019 0.0822     0  0.0 {"kappa": 1000000000.0, "up": 1.0, "down": 0.25, "lam": 0.0, "h": 0.05, "b": 0.001}
+   v2_noburst    1 0.4670 0.2389     0  0.0 {"kappa": 1000000000.0, "up": 1.0, "down": 0.25, "lam": 0.0, "h": 0.05, "b": 0.002}
+
+budget violations over all points: 0
+
+## H-B1: is V2 0.03-dominated by any other family's selected point?
+  de: points 0.03-better than every V2 point on both axes: none
+  de_linpace: points 0.03-better than every V2 point on both axes: none
+  de_pendcap: points 0.03-better than every V2 point on both axes: none
+  de_reserve: points 0.03-better than every V2 point on both axes: none
+  fixed_reserve: points 0.03-better than every V2 point on both axes: none
+  paced_gate: points 0.03-better than every V2 point on both axes: none
+  v2_noburst: points 0.03-better than every V2 point on both axes: none
+
+## H-B2: families all of whose selected points are weakly dominated by a V2 point (margin 0.03)
+  de: True
+  de_linpace: False
+  de_pendcap: True
+  de_reserve: True
+  fixed_reserve: False
+  paced_gate: True
+  v2_noburst: False
+  count: 4 of 7 other families
+
+## H-B3: V2 vs v2_noburst, best-J point of each
+  v2 best-J (0.399, 0.072); v2_noburst best-J (0.402, 0.082); equivalent within 0.03: True

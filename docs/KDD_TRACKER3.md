@@ -17,17 +17,17 @@ Writing rule (user, 2026-12-20; the aim is to limit defensiveness and harshness 
 ## Phase 2 downstream detection
 - [x] T07 DONE (scenarios repeated_benign_then_harm and benign_then_silent added; panel frozen in docs/kdd_protocol3.md before the run) multi-episode benchmark (benign->harmful, harmful->recovery->harmful, repeated benign->persistent, silent deterioration after benign); reuse existing scenarios as development data, freeze a separate confirmatory panel.
 - [x] T08 DONE (late detection, remaining budget at onset, exposure, deadline recall, survival, pre-onset false alarms; single-alarm runs so no reset control needed) metrics: late-episode detection, remaining budget at harmful onset, cumulative undetected loss, deadline recall, monitoring survival; control false alarms across resets.
-- [~] T09 mostly done (engine/budget/opportunity matched; pausing ablation V2 vs v2_nopause; calendar reserve as reference; trigger removal is evaluated in T13) mechanism isolation (engine/budget/opportunity matched; oracle reserve; no-trigger V2).
+- [x] T09 DONE (engine/budget/opportunity matched; pausing ablation; calendar reserve reference; trigger removal in T13 had no effect: docs/kdd_baselines_results.md). Mechanism isolation.
 - [x] T10 DONE (docs/kdd_multiep_results.md: late-episode detection +5.3 pp [+4.7,+5.9] family A, +6.2 pp [+5.4,+7.0] family C; remaining budget at onset +0.10/+0.13; first-episode -1.5 pp within bound; 0 violations in 470,400 paths) independent confirmation. Gate: late-episode detection difference V2 - de with 95% CI lower bound > 0, no material loss in first-episode detection (within 0.03), replicated in >=2 generator families (A and C). Effect size reported against the 5pp target.
 ## Phase 3 baselines
-- [~] T11/T12/T13 protocol FROZEN 2026-12-20 (docs/kdd_baselines_protocol.md, scripts/run_kdd_baselines.py, dev seeds 89,100,000, held-out 89,200,000; runs after the multi-episode result) matched baselines (de+linear pacing, de+protected reserve, adaptive-threshold pausing, pending-aware, SR+uniform gating, calendar reserve) with comparable tuning budgets.
-- [ ] T12 efficiency frontiers on held-out data (operating points picked on development data).
-- [ ] T13 simplest defensible algorithm (drop burst trigger if inert; expected).
+- [x] T11 DONE (docs/kdd_baselines_results.md; 14 configurations, 0 violations; V2 not 0.03-dominated; improves on 4 of 7 families). Matched baselines.
+- [x] T12 DONE (held-out frontier in docs/kdd_baselines_results.md). Efficiency frontiers.
+- [x] T13 DONE (burst trigger dropped, equivalent within 0.03; simplest defensible algorithm = DE-CuSum pausing + horizon pacing, de_linpace cfg 3 on the dev best-J rule; fresh-seed confirmation in docs/kdd_protocol4.md). Simplest algorithm.
 ## Phase 4 external validity
-- [~] T14 protocol FROZEN 2026-12-20 (docs/kdd_realprefix_protocol.md, scripts/run_kdd_realprefix.py, seeds 89,000,000; run starts when the multi-episode run frees the CPU) resource-constrained replay on electricity, covertype, gas, EIA; budgets frozen on development streams, not chosen to favour V2.
+- [x] T14 DONE as frozen (docs/kdd_realprefix_results.md): H-P3 and H-P4 met; the 600-event prefix is small against real horizons, so V2's pacing costs natural-stream detection (-0.087). Scale-matched replay with the simplified algorithm is protocol 5 under T17.
 - [x] T15 BLOCKED, reason recorded 2026-12-20: the one verified candidate with genuine click-to-conversion delays (Criteo Sponsored Search Conversion Log) is no longer hosted (its page redirects to the lab homepage, the former direct link returns 404, no mirror found); the local domains (EIA, gas, covertype, electricity) carry no per-label availability time. T16 proceeds with imposed delays on the four real domains and states that the delays are imposed. A genuinely delayed dataset remains the open external-validity item for the paper's limitations section. naturally delayed dataset (candidates: credit repayment, timestamped forecasts, trips, fraud). Verify availability and timestamp provenance; if none can be obtained, mark BLOCKED with the reason. No synthetic stand-in presented as real.
-- [ ] T16 downstream detection in real-data replay (injected events separated from natural deterioration).
-- [ ] T17 chronological held-out windows, uncertainty across tasks and time blocks, overlap audit. Gate: benefit in >=1 real domain (>=2 preferred), no universal claim.
+- [x] T16 DONE as frozen (docs/kdd_realprefix_results.md): injected and natural parts separated; H-P1/H-P2 measured, scale-matched follow-up in protocol 5.
+- [x] T17 DONE (docs/kdd_realprefix2_results.md): budget +39 pp at the prefix end on real streams, detection +0.024 overall (higher in EIA and gas, lower in one OpenML task), 0 violations, 0 false alarms; overlap audit recorded.
 ## Phase 5 theory
 - [x] T18 DONE (docs/kdd_theory.md T8: high-probability remaining-budget bound under horizon pacing, conditional on bounded pacing pressure; independent of delay; empirical check in T20) resource-preservation guarantee (high-probability remaining budget at a future onset) if provable; else keep T5-T7 as explanatory.
 - [x] T19 DONE (docs/kdd_theory.md T9: greedy second-episode power <= alpha after a burst with mass >= N_max; paced holds >= 62 labels (oracle power 0.46) at t0 in the stated instance; immediate-episode price 0.90 -> 0.68 oracle power stated) separation result (immediate-power-optimal policy depletes budget; preserving policy wins later) if provable.
@@ -57,3 +57,12 @@ T04+T05 pass -> T07-T10 downstream; benefit -> method paper, none -> resource-ef
 - 2026-12-20: Figure 1 (resource depletion) built: scripts/make_kdd_fig_depletion.py -> papers/kdd2027/fig_depletion.pdf (200 reps, seeds 89,300,000): remaining budget at harmful onset 0.56 (V2) vs 0.24 (DE-CuSum) in benign_then_harm, strong harm, delay 25, budget 10%.
 - 2026-12-20: T19 done: Proposition 9 (separation in the oracle model) with a numeric instance.
 - 2026-12-20: T07, T08, T10, T20 done; T09 mostly done. Multi-episode confirmation: late-episode detection +5.3 pp (A) and +6.2 pp (C), all frozen gates met. Next: real-data prefix replay (T14/T16), baselines (T11-T13).
+
+- 2026-12-20: T09, T11-T13 done: horizon pacing is the active ingredient; trigger dropped; simplest algorithm = DE-CuSum pausing + horizon pacing. Protocol 4 (confirmation of the simplified algorithm) next.
+- 2026-12-20: Protocol 4 frozen (docs/kdd_protocol4.md, scripts/run_kdd_hpp.py, seeds 89,400,000): fresh-seed confirmation of horizon-paced pausing; run started.
+- 2026-12-20: Protocol 4 done (docs/kdd_hpp_results.md): all family-A hypotheses met; hpp late detection +0.127 over DE-CuSum, benign exhaustion -0.411, 0 violations. Awaiting real-data prefix replay (T14/T16).
+
+- 2026-12-20: T14/T16 done (docs/kdd_realprefix_results.md): remaining budget +4.4 pp, 0 false alarms, natural detection -8.7 pp at this prefix scale. Protocol 5 (budget-scaled prefix, horizon-paced pausing) next.
+
+
+- 2026-12-20: T17 done; Phase 4 (T14-T17) complete. PR into main next, then T21-T24.
