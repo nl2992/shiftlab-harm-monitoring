@@ -29,7 +29,7 @@ Writing rule (user, 2026-12-20; the aim is to limit defensiveness and harshness 
 - [ ] T16 downstream detection in real-data replay (injected events separated from natural deterioration).
 - [ ] T17 chronological held-out windows, uncertainty across tasks and time blocks, overlap audit. Gate: benefit in >=1 real domain (>=2 preferred), no universal claim.
 ## Phase 5 theory
-- [ ] T18 resource-preservation guarantee (high-probability remaining budget at a future onset) if provable; else keep T5-T7 as explanatory.
+- [x] T18 DONE (docs/kdd_theory.md T8: high-probability remaining-budget bound under horizon pacing, conditional on bounded pacing pressure; independent of delay; empirical check in T20) resource-preservation guarantee (high-probability remaining budget at a future onset) if provable; else keep T5-T7 as explanatory.
 - [ ] T19 separation result (immediate-power-optimal policy depletes budget; preserving policy wins later) if provable.
 - [ ] T20 theory-to-empirics (delay, disagreement frequency, scarcity, number of benign episodes, horizon).
 ## Phase 6 manuscript
@@ -50,3 +50,4 @@ T04+T05 pass -> T07-T10 downstream; benefit -> method paper, none -> resource-ef
 - 2026-12-20: installed anti-defensive-writing skill; writing rule added above (applies to T21-T22 and all docs).
 - 2026-12-20: T04/T05 done: all five hypotheses of docs/kdd_noninf_protocol.md met on families A and C (368,000 paths, 0 violations). Decision Gate 1 passed. Multi-episode confirmatory run started (seeds 88,000,000).
 - 2026-12-20: T15 candidate identified (Criteo Sponsored Search); download needs the user's approval for the licence terms and file size.
+- 2026-12-20: T18 done: Proposition 8 (Freedman-based, delay-independent) in docs/kdd_theory.md.
