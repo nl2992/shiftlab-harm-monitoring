@@ -14,3 +14,4 @@ outputs/
 *.blg
 *.fls
 *.fdb_latexmk
+data/criteo/
