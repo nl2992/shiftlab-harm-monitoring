@@ -41,3 +41,4 @@ Failed gates are recorded and the decision tree followed (positive but small -> 
 - [x] W2 DONE (audit appended to docs/kdd_final_audit.md). Audit numbers vs docs, update final audit, push
 ## Log
 - 2026-12-19: all tracker-2 items ticked; Gate 2 = no detection advantage, budget-preservation Pareto only; M1 not pursued; paper rewritten (6 pages).
+- 2026-12-19: post-hoc note added to docs/kdd_delay2_results.md: V2 supports a non-inferiority + exhaustion-advantage claim (not frozen, margin not pre-registered); Gate 2 record unchanged.
