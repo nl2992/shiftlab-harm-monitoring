@@ -1,7 +1,10 @@
 """Apply the frozen selection rule of docs/kdd_accel_protocol.md to the dev archives. Usage: SYNTH.csv REAL.csv."""
 import sys
 import numpy as np, pandas as pd
-S = pd.read_csv(sys.argv[1]); R = pd.read_csv(sys.argv[2])
+S = pd.read_csv(sys.argv[1]); R = pd.read_csv(sys.argv[2]); R["task"] = R.task.astype(str)
+if "--all-tasks" not in sys.argv:  # protocol 6 amendment 1: informative tasks only (full-feedback alarm at delay 0, as in protocol 5)
+    rd = pd.read_csv("artifacts/kdd_raw/realdelay.csv.gz"); ff = rd[(rd.arm == "full_feedback@sr") & (rd.delay == 0) & (rd["null"] == 0) & (rd.alarm >= 0)]
+    inf = set(zip(ff.ds, ff.task.astype(str))); R = R[[(a, b) in inf for a, b in zip(R.ds, R.task)]]; print("informative tasks", len(inf), "rows", len(R))
 hpp = "hpp"; arms = [a for a in S.arm.unique() if a.startswith("acc_")]
 def syn(arm):
     d = S[S.arm == arm]
