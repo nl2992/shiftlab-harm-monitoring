@@ -20,7 +20,7 @@ Writing rule (user, 2026-12-20; the aim is to limit defensiveness and harshness 
 - [ ] T09 mechanism isolation (engine/budget/opportunity matched; oracle reserve; no-trigger V2).
 - [ ] T10 independent confirmation. Gate: late-episode detection difference V2 - de with 95% CI lower bound > 0, no material loss in first-episode detection (within 0.03), replicated in >=2 generator families (A and C). Effect size reported against the 5pp target.
 ## Phase 3 baselines
-- [ ] T11 matched baselines (de+linear pacing, de+protected reserve, adaptive-threshold pausing, pending-aware, SR+uniform gating, calendar reserve) with comparable tuning budgets.
+- [~] T11/T12/T13 protocol FROZEN 2026-12-20 (docs/kdd_baselines_protocol.md, scripts/run_kdd_baselines.py, dev seeds 89,100,000, held-out 89,200,000; runs after the multi-episode result) matched baselines (de+linear pacing, de+protected reserve, adaptive-threshold pausing, pending-aware, SR+uniform gating, calendar reserve) with comparable tuning budgets.
 - [ ] T12 efficiency frontiers on held-out data (operating points picked on development data).
 - [ ] T13 simplest defensible algorithm (drop burst trigger if inert; expected).
 ## Phase 4 external validity
@@ -53,3 +53,4 @@ T04+T05 pass -> T07-T10 downstream; benefit -> method paper, none -> resource-ef
 - 2026-12-20: T18 done: Proposition 8 (Freedman-based, delay-independent) in docs/kdd_theory.md.
 - 2026-12-20: T15 marked blocked (candidate dataset no longer hosted). Loop prompt updated: merge authorized by user; PR #3 merged (4e517b0).
 - 2026-12-20: T14/T16 protocol frozen (benign prefix injected before each real stream; budgets 5/10 fixed from the synthetic grid).
+- 2026-12-20: T11-T13 protocol frozen (equal tuning budget, held-out frontier, trigger-free decision rule).
