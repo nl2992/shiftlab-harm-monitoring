@@ -26,5 +26,9 @@ def work(a):
                              exhausted=int(r.exhausted), spent_frac=r.spent / r.budget, viol=int(n != "full_feedback" and r.spent > r.budget + 1e-9)))
     return rows
 if __name__ == "__main__":
-    with Pool(int(sys.argv[2]) if len(sys.argv) > 2 else 8) as p: rows = [x for ch in p.imap_unordered(work, list(enumerate(CELLS))) for x in ch]
-    pd.DataFrame(rows).to_csv(sys.argv[1], index=False); print(len(rows))
+    out = sys.argv[1]; first = True; n = 0
+    with Pool(int(sys.argv[2]) if len(sys.argv) > 2 else 8) as p:
+        for k, ch in enumerate(p.imap_unordered(work, list(enumerate(CELLS)))):
+            pd.DataFrame(ch).to_csv(out, mode="w" if first else "a", header=first, index=False); first = False; n += len(ch)
+            print(f"cell {k+1}/{len(CELLS)} rows {n}", flush=True)
+    print("DONE", n, flush=True)

@@ -1,0 +1,43 @@
+# KDD tracker 3: budget preservation as an operational advantage (started 2026-12-20)
+Direction: stop the broad algorithm search. Question: does V2's lower benign-burst exhaustion buy anything downstream (detection of a later regression), at non-inferior immediate detection? Rules: freeze protocols before runs, fresh seed blocks (87,000,000+ for new work; 86,000,000 is the non-inferiority block), preserve negatives, no fabrication, never redefine a failed hypothesis, hard-budget violations exactly 0.
+Gates are deliberately modest and data-grounded (user instruction, repeated): we require a CI bound on the right side of zero or of a stated modest margin, not large effect sizes. Effect sizes are reported either way. Anything the data reject is recorded as such. The pasted roadmap's larger numbers (10pp, 5pp, 0.02) are treated as targets to report against, not pass/fail bars. Margin for detection non-inferiority is 0.03 (frozen in docs/kdd_noninf_protocol.md before the run).
+Existing numbers (Phase 2 confirmatory, docs/kdd_delay2_results.md): detection de .469 / v2 .465; benign exhaustion .253 / .104; censored median lag 712 / 860.
+
+## Phase 0 correctness
+- [ ] T01 reveal-order validity: define acquisition/observation/reveal filtrations, counterexamples (disagreement- and tariff-dependent delays), chronological-prefix fallback; proof or stated boundary. Gate: rigorous statement plus counterexample tests; where a proof fails, say so.
+- [ ] T02 bookkeeping audit: drain, post-horizon labels, identical information across arms, three times separated, regenerate principal results from raw archives. Gate: zero discrepancies.
+- [ ] T03 freeze protocol 3 (hypotheses, seed blocks, margins, tuning budgets, inclusion/exclusion rules) before any T07+ confirmatory run.
+## Phase 1 confirm positive result
+- [~] T04 detection non-inferiority: IN PROGRESS, run frozen (docs/kdd_noninf_protocol.md, seeds 86,000,000, margin 0.03, panels A and C). Gate: LCB of V2-de > -0.03.
+- [~] T05 exhaustion: same run; gate: V2 no worse than de (upper bound < +0.03); report reduction, remaining budget through the horizon (add time series).
+- [ ] T06 latency: restricted mean detection time, deadline-specific detection, cumulative undetected loss, detection at matched false-alarm control. No strict-Pareto claim if lag worsens (observed +20.8% median).
+- [ ] Decision Gate 1 (record outcome).
+## Phase 2 downstream detection
+- [ ] T07 multi-episode benchmark (benign->harmful, harmful->recovery->harmful, repeated benign->persistent, silent deterioration after benign); reuse existing scenarios as development data, freeze a separate confirmatory panel.
+- [ ] T08 metrics: late-episode detection, remaining budget at harmful onset, cumulative undetected loss, deadline recall, monitoring survival; control false alarms across resets.
+- [ ] T09 mechanism isolation (engine/budget/opportunity matched; oracle reserve; no-trigger V2).
+- [ ] T10 independent confirmation. Gate: late-episode detection difference V2 - de with 95% CI lower bound > 0, no material loss in first-episode detection (within 0.03), replicated in >=2 generator families (A and C). Effect size reported against the 5pp target.
+## Phase 3 baselines
+- [ ] T11 matched baselines (de+linear pacing, de+protected reserve, adaptive-threshold pausing, pending-aware, SR+uniform gating, calendar reserve) with comparable tuning budgets.
+- [ ] T12 efficiency frontiers on held-out data (operating points picked on development data).
+- [ ] T13 simplest defensible algorithm (drop burst trigger if inert; expected).
+## Phase 4 external validity
+- [ ] T14 resource-constrained replay on electricity, covertype, gas, EIA; budgets frozen on development streams, not chosen to favour V2.
+- [ ] T15 naturally delayed dataset (candidates: credit repayment, timestamped forecasts, trips, fraud). Verify availability and timestamp provenance; if none can be obtained, mark BLOCKED with the reason. No synthetic stand-in presented as real.
+- [ ] T16 downstream detection in real-data replay (injected events separated from natural deterioration).
+- [ ] T17 chronological held-out windows, uncertainty across tasks and time blocks, overlap audit. Gate: benefit in >=1 real domain (>=2 preferred), no universal claim.
+## Phase 5 theory
+- [ ] T18 resource-preservation guarantee (high-probability remaining budget at a future onset) if provable; else keep T5-T7 as explanatory.
+- [ ] T19 separation result (immediate-power-optimal policy depletes budget; preserving policy wins later) if provable.
+- [ ] T20 theory-to-empirics (delay, disagreement frequency, scarcity, number of benign episodes, horizon).
+## Phase 6 manuscript
+- [ ] T21 rewrite around one contribution (title conditional on T10).
+- [ ] T22 rebuild figures 1-5.
+- [ ] T23 three-perspective reviewer audit.
+- [ ] T24 reproducibility and submission audit.
+
+## Decision tree (from roadmap)
+T04+T05 pass -> T07-T10 downstream; benefit -> method paper, none -> resource-efficiency study. T04/T05 fail -> pre-specified subgroup frontier or stop algorithm search (diagnostic/theory paper). Baselines and real replication both pass -> finalise; one passes -> narrow claims; both fail -> reassess venue.
+
+## Log
+- 2026-12-20: tracker created; T04/T05 run (seeds 86,000,000) restarted after workers were lost (first launch hung with no output); runner now writes per cell.
