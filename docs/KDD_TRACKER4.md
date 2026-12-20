@@ -18,7 +18,7 @@ Direction (third external review, 7.2/10): stop the open-ended algorithm search.
 ## Baselines and robustness
 - [ ] U11 Baselines: remaining-horizon pacing without pausing, forecast-aware pacing, matched-horizon active risk monitoring baseline, same information, budget, delay and engine.
 - [ ] U12 Horizon misspecification (n_hat/n in 0.5..2) and random delays (geometric, bursty, heterogeneous, outcome-dependent); hpp boundary-null calibration under chronological processing.
-- [ ] U13 (benchmark done, docs/kdd_cost_raw.txt; paragraph pending) hpp engineering cost: events per second, memory with pending labels, accelerated vs original overhead, 1M-event latency.
+- [x] U13 DONE (docs/kdd_cost_raw.txt; appendix scalability paragraph) hpp engineering cost: events per second, memory with pending labels, accelerated vs original overhead, 1M-event latency.
 ## Theory and paper
 - [x] U14 DONE (docs/kdd_frontier_theory.md: label-oblivious two-episode frontier, 480 labels for both at 0.9; adaptive case stated as scope) Two-episode price-of-preservation result: a stylised early-versus-late detection bound; prove what is tractable (label-oblivious or two-stage) and state its scope.
 - [x] U15 DONE (docs/kdd_overlap_audit2.md; related-work sentence added) Manuscript-level overlap audit with sibling submissions (Harm Budget, Settled-Decision Label Acquisition, RB-DP).
