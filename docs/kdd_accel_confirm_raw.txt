@@ -1,0 +1,41 @@
+rows 54000, alarms at or after the horizon 0, budget violations 0
+
+## Family A: rows 36000
+H-A1 late detection accel-hpp: -0.0075 [-0.0197,+0.0044]  lower>-0.03: True
+   benign_then_harm: -0.0175 [-0.0400,+0.0042]
+   repeated_benign_then_harm: +0.0158 [-0.0058,+0.0375]
+   benign_then_silent: -0.0208 [-0.0400,-0.0017]
+H-A2 single-episode detection accel-hpp: +0.0178 [+0.0028,+0.0333]  lower>-0.03: True
+H-A2 benign_then_harm accel-hpp: -0.0175 [-0.0408,+0.0050]  lower>-0.03: False
+H-A2 first-episode (harm_recover_harm) accel-hpp: +0.0233 [+0.0150,+0.0325]  lower>-0.03: True
+H-A3 benign exhaustion accel-hpp (10%): +0.0433 [+0.0233,+0.0633]  upper<+0.05: False
+H-A4 pre-onset false alarm de: 0/4800 CP upper 0.0008
+H-A4 pre-onset false alarm hpp: 0/4800 CP upper 0.0008
+H-A4 pre-onset false alarm hpp_accel: 1/4800 CP upper 0.0012
+H-A4 stable_null alarm de: 0/800 CP upper 0.0046
+H-A4 stable_null alarm hpp: 0/800 CP upper 0.0046
+H-A4 stable_null alarm hpp_accel: 0/800 CP upper 0.0046
+H-A6 late detection accel-de: +0.0989 [+0.0836,+0.1147]  lower>0: True
+   (hpp-de late detection for reference: +0.1064 [+0.0903,+0.1219])
+   remaining budget at onset accel-hpp: -0.0440 [-0.0471,-0.0410]
+   single-episode accel-de: +0.0622 [+0.0400,+0.0850]
+
+## Family C: rows 18000
+H-A1 late detection accel-hpp: -0.0106 [-0.0250,+0.0033]  lower>-0.03: True
+   benign_then_harm: -0.0233 [-0.0550,+0.0083]
+   repeated_benign_then_harm: -0.0083 [-0.0367,+0.0200]
+   benign_then_silent: +0.0000 [+0.0000,+0.0000]
+H-A2 single-episode detection accel-hpp: +0.0033 [-0.0178,+0.0244]  lower>-0.03: True
+H-A2 benign_then_harm accel-hpp: -0.0233 [-0.0567,+0.0083]  lower>-0.03: False
+H-A2 first-episode (harm_recover_harm) accel-hpp: +0.0283 [+0.0150,+0.0433]  lower>-0.03: True
+H-A3 benign exhaustion accel-hpp (10%): +0.0578 [+0.0267,+0.0889]  upper<+0.05: False
+H-A4 pre-onset false alarm de: 0/2400 CP upper 0.0015
+H-A4 pre-onset false alarm hpp: 0/2400 CP upper 0.0015
+H-A4 pre-onset false alarm hpp_accel: 0/2400 CP upper 0.0015
+H-A4 stable_null alarm de: 0/400 CP upper 0.0092
+H-A4 stable_null alarm hpp: 0/400 CP upper 0.0092
+H-A4 stable_null alarm hpp_accel: 0/400 CP upper 0.0092
+H-A6 late detection accel-de: +0.0833 [+0.0644,+0.1022]  lower>0: True
+   (hpp-de late detection for reference: +0.0939 [+0.0744,+0.1133])
+   remaining budget at onset accel-hpp: -0.0428 [-0.0474,-0.0383]
+   single-episode accel-de: +0.0467 [+0.0166,+0.0767]
