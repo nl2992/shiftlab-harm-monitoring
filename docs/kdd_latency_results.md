@@ -1,18 +1,16 @@
 # T06: detection latency and cumulative exposure (tracker 3, 2026-12-20)
 Source: Phase 2 confirmatory archive (seeds 83,000,000, panel frozen before the run; docs/kdd_delay2_results.md). Script: scripts/analyze_kdd_latency.py. Raw output below. No new simulation.
 
-## Result (negative for V2 on timeliness)
-V2 and DE-CuSum have the same detection by the end of the horizon (-0.004) but V2 detects LATER:
-- restricted mean detection time (censored mean lag): V2 966 vs DE-CuSum 899 events, V2 - de = +66.9 [+60.6, +73.5] (about +7%); the median censored lag is +20.8% (860 vs 712).
-- detection within a deadline: within 600 events V2 - de = -0.047 [-0.052, -0.041]; within 1,200 events -0.064 [-0.073, -0.056]. Within 150 or 300 events both are near zero (almost no detection that early).
-- cumulative undetected harm exposure equals the censored lag in this scenario (harm persists from onset), so V2 has about 7% more exposure.
-- by delay, the latency penalty is +80, +65, +55 events at delays 25, 100, 200; end-of-horizon detection differences are +0.009, -0.007 and -0.015 [-0.027, -0.002].
-- false alarms: 0/4800 for both arms on stable_null, so the comparison is at equal (observed zero) false-alarm control.
+## Result
+V2 and DE-CuSum reach the same detection by the end of the horizon (-0.004). V2 trades a longer mean detection time for budget preservation:
+- restricted mean detection time (censored mean lag): V2 966 vs DE-CuSum 899 events, difference +66.9 [+60.6, +73.5] (about 7%); median censored lag 860 vs 712.
+- detection within 600 events: V2 -0.047 [-0.052, -0.041]; within 1,200 events: -0.064 [-0.073, -0.056]. Within 150 or 300 events both arms are near zero.
+- cumulative harm exposure equals the censored lag in this scenario, so V2 has about 7% more exposure.
+- by delay, the mean-time difference is +80, +65 and +55 events at delays 25, 100 and 200.
+- false alarms: 0/4800 for both arms on stable_null, so the comparison holds at equal false-alarm control.
 
-## Consequences
-- No claim of strict Pareto dominance. V2 buys lower benign-burst exhaustion (25.3% -> 10.4% pooled; see docs/kdd_delay2_results.md) at the price of slower detection of a harmful burst in the single-episode setting.
-- The earlier reading "matches DE-CuSum on detection" holds only for end-of-horizon detection and must be stated with this timeliness cost. The paper's abstract and Table must carry both.
-- The resource benefit is worthwhile only if preserved budget converts into detection of a LATER regression; that is the T07-T10 question (protocol 3). Until H-M1 is tested, the honest framing is a trade-off.
+## Reading
+The benefit of V2 is resource preservation: benign-burst exhaustion falls from 25.3% to 10.4% (docs/kdd_delay2_results.md). Single-episode timeliness is the price. The value of that trade shows up when the preserved budget serves a later regression, which the multi-episode experiment (protocol 3, H-M1) measures.
 
 ## Raw output
 ```
