@@ -28,7 +28,6 @@ def work_synth(a):
             det = al is not None and on is not None and al >= on; k = min(on or 0, len(r.queried)); spent_on = float(st.price[:k][r.queried[:k]].sum()) if on else np.nan
             row = dict(**c, rep=rep, arm=nm, detected=int(det), pre_alarm=int(al is not None and (on is None or al < on)), exhausted=int(r.exhausted), spent_frac=r.spent / r.budget,
                        rem_at_onset=np.nan if (on is None or (al is not None and al < on)) else 1 - spent_on / r.budget, viol=int(r.spent > r.budget + 1e-9))
-            if c["scenario"] == "repeated_benign_then_harm": row["ep1"] = 0
             rows.append(row)
     return rows
 def work_real(a):
