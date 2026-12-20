@@ -6,3 +6,5 @@ Three statements changed; the direction of every result is unchanged.
 3. **Capacity versus power (Prop. 4b, T9).** Holding capacity for r_0 labels does not by itself put r_0 revealed labels into the deadline window. The statement now reads: an oracle that spends them on the first post-onset disagreements and has them revealed by the deadline reaches pow(r_0). Oracle power at the corrected r_0 = 60 is 0.50 (0.46 at the earlier 62: the exact randomised test has a discrete level, so power is not monotone between neighbouring N). Realised purchases of hpp are measured in the experiments.
 
 Validity (Prop. 1), the delay-adjusted bound (Prop. 2) and the event-order statement stand as written (U03 scoped reveal-order).
+
+4. **Oracle power (found while building U14).** `oracle_power` randomised at the wrong boundary pmf, giving a test of level above alpha and power overstated by up to 6 points at small label counts. Fixed; oracle power at N = 0, 31, 60, 120, 240 is 0.05, 0.29, 0.44, 0.67, 0.90 (was 0.05, 0.31, 0.50, 0.68, 0.90). The T5 information ceilings and every statement about detection ceilings do not use this function and are unchanged.

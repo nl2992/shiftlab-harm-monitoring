@@ -1,0 +1,29 @@
+## Oracle frontier, strong harm, rho 0.41, cap N = 240, alpha 0.05 (exact randomised LRT; power of the early and the late episode when m and N-m labels reach them)
+m_early  p_early  p_late   min(p)
+      0  0.050    0.903    0.050
+     15  0.341    0.890    0.341
+     30  0.339    0.866    0.339
+     45  0.412    0.850    0.412
+     60  0.495    0.819    0.495
+     90  0.582    0.756    0.582
+    120  0.677    0.677    0.677
+    150  0.756    0.582    0.582
+    180  0.819    0.495    0.495
+    195  0.850    0.412    0.412
+    210  0.866    0.339    0.339
+    225  0.890    0.341    0.341
+    240  0.903    0.050    0.050
+best equal-protection split: m = 3, min power 0.844
+labels for power 0.5 / 0.8 / 0.9: 3 / 3 / 233; both episodes at 0.9 need N >= 466 (cap here 240)
+
+## Measured, harm_recover_harm (delays 25/100/200, budgets 10%/20%): first-episode detection and eventual detection (either episode)
+family A de             first-episode 0.040  eventual 0.340  exhaustion 0.302
+family A de_tuned       first-episode 0.027  eventual 0.300  exhaustion 0.203
+family A fixed_reserve  first-episode 0.025  eventual 0.427  exhaustion 0.407
+family A hpp            first-episode 0.031  eventual 0.390  exhaustion 0.180
+family A v2             first-episode 0.022  eventual 0.337  exhaustion 0.157
+family C de             first-episode 0.064  eventual 0.431  exhaustion 0.297
+family C de_tuned       first-episode 0.033  eventual 0.351  exhaustion 0.216
+family C fixed_reserve  first-episode 0.032  eventual 0.501  exhaustion 0.361
+family C hpp            first-episode 0.042  eventual 0.472  exhaustion 0.175
+family C v2             first-episode 0.031  eventual 0.429  exhaustion 0.115

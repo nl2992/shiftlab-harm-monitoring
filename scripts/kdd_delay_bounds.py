@@ -9,15 +9,14 @@ RHO, E1, N_HORIZON, TAU0 = 0.41, 0.30, 2400, 1200
 k = kappa(RHO, E1); p0, p1 = p_of(EPS, RHO), p_of(E1, RHO)
 
 def oracle_power(M, alpha=ALPHA):
-    """Exact randomised LRT power with M revealed labels, null Bern(p0), alternative Bern(p1) (p1>p0 => upper tail)."""
+    """Exact randomised LRT power with M revealed labels, null Bern(p0), alternative Bern(p1) (p1>p0 => upper tail).
+    Reject if K >= k_a, where k_a is the smallest k with P0(K >= k) <= alpha; randomise at K = k_a - 1 so the level is exactly alpha (U04 fix: the earlier version randomised with the pmf at k_a)."""
     if M <= 0: return alpha
-    kk = np.arange(M + 1)
-    sf0 = binom.sf(kk - 1, M, p0)  # P0(K >= kk)
-    k_a = int(np.argmax(sf0 <= alpha)) if (sf0 <= alpha).any() else M + 1
-    pw = binom.sf(k_a - 1, M, p1) if k_a <= M else 0.0
-    p_a = binom.pmf(k_a, M, p0) if k_a <= M else 0.0
-    gamma = (alpha - (binom.sf(k_a - 1, M, p0) if k_a <= M else 0.0)) / p_a if p_a > 0 else 0.0
-    return pw + gamma * (binom.pmf(k_a - 1, M, p1) if 0 <= k_a - 1 <= M else 0.0)
+    kk = np.arange(M + 2)
+    k_a = int(np.argmax(binom.sf(kk - 1, M, p0) <= alpha))  # P0(K >= kk); kk = M+1 gives 0
+    tail0 = float(binom.sf(k_a - 1, M, p0)); edge0 = float(binom.pmf(k_a - 1, M, p0))
+    gamma = min(1.0, (alpha - tail0) / edge0) if edge0 > 0 else 0.0
+    return float(binom.sf(k_a - 1, M, p1)) + gamma * float(binom.pmf(k_a - 1, M, p1))
 
 def oracle(D, d, N):
     """Known onset, buy first N disagreements after onset, alarm judged D events after onset; label for event t is usable iff t + d < TAU0 + D."""
