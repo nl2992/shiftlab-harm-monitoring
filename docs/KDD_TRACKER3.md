@@ -60,3 +60,4 @@ T04+T05 pass -> T07-T10 downstream; benefit -> method paper, none -> resource-ef
 
 - 2026-12-20: T09, T11-T13 done: horizon pacing is the active ingredient; trigger dropped; simplest algorithm = DE-CuSum pausing + horizon pacing. Protocol 4 (confirmation of the simplified algorithm) next.
 - 2026-12-20: Protocol 4 frozen (docs/kdd_protocol4.md, scripts/run_kdd_hpp.py, seeds 89,400,000): fresh-seed confirmation of horizon-paced pausing; run started.
+- 2026-12-20: Protocol 4 done (docs/kdd_hpp_results.md): all family-A hypotheses met; hpp late detection +0.127 over DE-CuSum, benign exhaustion -0.411, 0 violations. Awaiting real-data prefix replay (T14/T16).
