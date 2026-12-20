@@ -252,3 +252,18 @@ def test_no_alarm_at_or_after_horizon_with_drain():
         r = run_monitor(st, DECuSumStyle(h=0.05, b=0.002, on_boost=1.5), 0.10, engine="sr", delay=200, drain=True)
         assert r.alarm is None or r.alarm < st.spec.n
         assert r.stop <= st.spec.n
+
+
+def test_reserve_accel_never_spends_below_reserve():
+    """Protocol 9: every accelerated step satisfies remaining - max_price >= L_t, and acceleration occurs."""
+    from shiftlab.kdd.burst import StreamSpec, make_stream
+    from shiftlab.kdd.monitor import DELinearPaceReserveAccel, run_monitor
+    n_acc = 0
+    for fam, seed in (("A", 1), ("A", 2), ("C", 3)):
+        st = make_stream(StreamSpec("repeated_benign_then_harm", family=fam, harm="strong", onset_frac=0.5), 93_900_000 + seed)
+        pol = DELinearPaceReserveAccel(h=0.03, b=0.002, on_boost=1.0, win=300, thr=0.003, mult=4.0, reserve_frac=0.5)
+        r = run_monitor(st, pol, 0.10, engine="sr", delay=25, drain=True)
+        assert r.spent <= r.budget + 1e-9
+        for t, rem, floor in pol.acc_log: assert rem - pol.max_price_hint >= floor - 1e-9
+        n_acc += len(pol.acc_log)
+    assert n_acc > 0

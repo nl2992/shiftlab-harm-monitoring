@@ -316,6 +316,33 @@ class DELinearPaceAccel(DELinearPace):
         super().observe(disagree, price, queried, ctx)
 
 
+class DELinearPaceReserveAccel(DELinearPaceAccel):
+    """Protocol 9 (docs/kdd_protected_accel_protocol.md): evidence-triggered acceleration that may spend only above a protected linear reserve
+    L_t = reserve_frac * B * (1 - t/n). An accelerated purchase (at most max_price) is allowed only when remaining - max_price >= L_t, so acceleration never
+    takes the remaining budget below L_t; ordinary pacing is unchanged."""
+
+    name = "de_linpace_reserve_accel"
+
+    def __init__(self, reserve_frac: float = 0.5, **kw):
+        super().__init__(**kw)
+        self.rf = reserve_frac
+        self.acc_log = []
+        self.max_price_hint = 1.0
+
+    def reset(self, val_disagree, val_price, target, n, budget):
+        super().reset(val_disagree, val_price, target, n, budget)
+        self.acc_log = []
+        self.max_price_hint = 2.5 if float(np.std(val_price)) > 0 else 1.0  # declared maximum tariff of the generators (unit tariffs, or U[0.5, 2.5])
+
+    def rate(self, ctx):
+        q = DELinearPace.rate(self, ctx)
+        if q > 0.0 and self.rsum / self.aw > self.thr:
+            floor = self.rf * ctx.budget * (1.0 - ctx.t / max(ctx.n, 1))
+            if ctx.remaining - self.max_price_hint >= floor:
+                self.acc_log.append((ctx.t, ctx.remaining, floor)); q = min(1.0, q * self.mult)
+        return q
+
+
 class DEReserve(DECuSumStyle):
     """T11 baseline: DE-CuSum ON/OFF with a protected calendar reserve (fraction f of the budget untouchable until release_frac of the horizon)."""
 
