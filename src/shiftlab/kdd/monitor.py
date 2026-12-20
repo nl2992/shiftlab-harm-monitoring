@@ -266,6 +266,56 @@ class DECuSumStyle(FixedGate):
             self.S += self.b
 
 
+class DELinearPace(DECuSumStyle):
+    """T11 baseline: DE-CuSum ON/OFF with V2's horizon pacing (q = remaining / (events left x recent disagreement mass)) and no burst logic."""
+
+    name = "de_linpace"
+
+    def reset(self, val_disagree, val_price, target, n, budget):
+        super().reset(val_disagree, val_price, target, n, budget)
+        self.win = deque((np.asarray(val_disagree) * np.asarray(val_price))[-400:], maxlen=400)
+
+    def rate(self, ctx):
+        if self.S < 0:
+            return 0.0
+        d = max(float(np.mean(self.win)), 1e-6)
+        return float(np.clip(self.boost * ctx.remaining / (max(ctx.n - ctx.t, 1) * d), 0.02, 1.0))
+
+    def observe(self, disagree, price, queried, ctx):
+        self.win.append(float(disagree) * price)
+        super().observe(disagree, price, queried, ctx)
+
+
+class DEReserve(DECuSumStyle):
+    """T11 baseline: DE-CuSum ON/OFF with a protected calendar reserve (fraction f of the budget untouchable until release_frac of the horizon)."""
+
+    name = "de_reserve"
+
+    def __init__(self, reserve_frac: float = 0.3, release_frac: float = 0.5, **kw):
+        super().__init__(**kw)
+        self.f, self.rel = reserve_frac, release_frac
+
+    def reset(self, val_disagree, val_price, target, n, budget):
+        super().reset(val_disagree, val_price, target, n, budget)
+        self.release_t = int(self.rel * n)
+
+    def reserve(self, ctx):
+        return self.f * ctx.budget if ctx.t < self.release_t else 0.0
+
+
+class DEPendCap(DECuSumStyle):
+    """T11 baseline (pending-label-aware acquisition): DE-CuSum that stops buying while max_pending purchased labels are still unrevealed."""
+
+    name = "de_pendcap"
+
+    def __init__(self, max_pending: int = 25, **kw):
+        super().__init__(**kw)
+        self.mp = max_pending
+
+    def rate(self, ctx):
+        return 0.0 if ctx.pending >= self.mp else super().rate(ctx)
+
+
 class V1Reserve(Policy):
     """Reserve-aware gating: protected reserve released by a past-only burst(+evidence) trigger."""
 
