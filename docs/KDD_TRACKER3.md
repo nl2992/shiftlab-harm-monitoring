@@ -30,7 +30,7 @@ Writing rule (user, 2026-12-20; the aim is to limit defensiveness and harshness 
 - [ ] T17 chronological held-out windows, uncertainty across tasks and time blocks, overlap audit. Gate: benefit in >=1 real domain (>=2 preferred), no universal claim.
 ## Phase 5 theory
 - [x] T18 DONE (docs/kdd_theory.md T8: high-probability remaining-budget bound under horizon pacing, conditional on bounded pacing pressure; independent of delay; empirical check in T20) resource-preservation guarantee (high-probability remaining budget at a future onset) if provable; else keep T5-T7 as explanatory.
-- [ ] T19 separation result (immediate-power-optimal policy depletes budget; preserving policy wins later) if provable.
+- [x] T19 DONE (docs/kdd_theory.md T9: greedy second-episode power <= alpha after a burst with mass >= N_max; paced holds >= 62 labels (oracle power 0.46) at t0 in the stated instance; immediate-episode price 0.90 -> 0.68 oracle power stated) separation result (immediate-power-optimal policy depletes budget; preserving policy wins later) if provable.
 - [ ] T20 theory-to-empirics (delay, disagreement frequency, scarcity, number of benign episodes, horizon).
 ## Phase 6 manuscript
 - [ ] T21 rewrite around one contribution (title conditional on T10).
@@ -55,3 +55,4 @@ T04+T05 pass -> T07-T10 downstream; benefit -> method paper, none -> resource-ef
 - 2026-12-20: T14/T16 protocol frozen (benign prefix injected before each real stream; budgets 5/10 fixed from the synthetic grid).
 - 2026-12-20: T11-T13 protocol frozen (equal tuning budget, held-out frontier, trigger-free decision rule).
 - 2026-12-20: Figure 1 (resource depletion) built: scripts/make_kdd_fig_depletion.py -> papers/kdd2027/fig_depletion.pdf (200 reps, seeds 89,300,000): remaining budget at harmful onset 0.56 (V2) vs 0.24 (DE-CuSum) in benign_then_harm, strong harm, delay 25, budget 10%.
+- 2026-12-20: T19 done: Proposition 9 (separation in the oracle model) with a numeric instance.
