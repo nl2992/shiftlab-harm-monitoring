@@ -38,24 +38,24 @@ by delay:
           adv  rem_gain
 delay                  
 0      0.0285    0.0289
-25     0.1031    0.1611
-100    0.0292    0.0680
-200    0.0279    0.0796
+25     0.1004    0.1611
+100    0.0213    0.0680
+200    0.0202    0.0796
 by budget:
            adv  rem_gain
 budget                  
-0.1     0.0873    0.1534
-0.2     0.0071    0.0154
+0.1     0.0784    0.1534
+0.2     0.0068    0.0154
 by onset (horizon proxy):
           adv  rem_gain
 onset                  
-0.50   0.0534    0.0776
-0.75   0.0409    0.0911
+0.50   0.0442    0.0776
+0.75   0.0410    0.0911
 by scenario / number of benign episodes:
                               adv  rem_gain
 scenario                                   
-benign_then_harm           0.0392    0.0932
-benign_then_silent         0.0662    0.0911
-repeated_benign_then_harm  0.0361    0.0689
+benign_then_harm           0.0300    0.0932
+benign_then_silent         0.0670    0.0911
+repeated_benign_then_harm  0.0308    0.0689
 
-cell-level correlation between remaining-budget gain and detection advantage: +0.742 over 48 cells
+cell-level correlation between remaining-budget gain and detection advantage: +0.734 over 48 cells

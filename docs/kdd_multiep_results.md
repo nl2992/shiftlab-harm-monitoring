@@ -67,3 +67,6 @@ H-M2 first-episode detection V2-de (harm_recover_harm, d25/100/200): -0.0267 [-0
 H-M4 pre-onset false alarm de: 3/19200 CP upper 0.0005  <=0.05: True
 H-M4 pre-onset false alarm v2: 2/19200 CP upper 0.0004  <=0.05: True
 ```
+
+## Correction (U02, 2026-12-20): labels at or after the horizon
+1,849 of 121,214 alarms in `artifacts/kdd_raw/multiep.csv.gz` had index >= 2,400 (labels revealed after the horizon under drain) and counted as detections. `scripts/correct_horizon.py` sets those paths to no detection (the original column is kept as `detected_uncorrected`); the same correction reproduces a full re-run exactly on the 180,000 protocol-4 rows. Corrected V2 minus DE-CuSum later-episode detection: +0.047 [+0.042, +0.053] on family A (was +0.053) and +0.054 [+0.046, +0.062] on family C (was +0.062); first-episode detection (-0.015 on A) and budget at onset (+0.103 / +0.131) are unchanged; the cell-level correlation between budget gain and detection advantage is +0.734. Full corrected output: `docs/kdd_multiep_raw.txt`.
