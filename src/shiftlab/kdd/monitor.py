@@ -286,6 +286,56 @@ class DELinearPace(DECuSumStyle):
         super().observe(disagree, price, queried, ctx)
 
 
+class DEForecastPace(DECuSumStyle):
+    """U11 baseline: forecast-aware pacing. Demand is forecast by a long-window mean (win events, default 2000) blended with the short 400-event mean
+    (weight `w_long`), so a jump in disagreement mass is extrapolated less than in hpp. DE ON/OFF pausing as in hpp."""
+
+    name = "de_forecast_pace"
+
+    def __init__(self, win: int = 2000, w_long: float = 0.5, **kw):
+        super().__init__(**kw)
+        self.lw, self.wl = win, w_long
+
+    def reset(self, val_disagree, val_price, target, n, budget):
+        super().reset(val_disagree, val_price, target, n, budget)
+        m = np.asarray(val_disagree) * np.asarray(val_price)
+        self.short = deque(m[-400:], maxlen=400); self.long = deque(m[-self.lw:], maxlen=self.lw)
+
+    def rate(self, ctx):
+        if self.S < 0:
+            return 0.0
+        d = max((1 - self.wl) * float(np.mean(self.short)) + self.wl * float(np.mean(self.long)), 1e-6)
+        return float(np.clip(self.boost * ctx.remaining / (max(ctx.n - ctx.t, 1) * d), 0.02, 1.0))
+
+    def observe(self, disagree, price, queried, ctx):
+        v = float(disagree) * price; self.short.append(v); self.long.append(v)
+        super().observe(disagree, price, queried, ctx)
+
+
+class DERiskActive(DECuSumStyle):
+    """U11 baseline: matched-horizon active risk monitoring (a simple proxy). No pausing; the acquisition rate is the horizon-paced rate on the long-window
+    demand times the risk ratio (recent disagreement mass / long-window mass)^gamma, so labels flow to periods of elevated disagreement."""
+
+    name = "de_risk_active"
+
+    def __init__(self, gamma: float = 1.0, **kw):
+        super().__init__(**kw)
+        self.g = gamma
+
+    def reset(self, val_disagree, val_price, target, n, budget):
+        super().reset(val_disagree, val_price, target, n, budget)
+        m = np.asarray(val_disagree) * np.asarray(val_price)
+        self.short = deque(m[-100:], maxlen=100); self.long = deque(m[-2000:], maxlen=2000)
+
+    def rate(self, ctx):
+        dl = max(float(np.mean(self.long)), 1e-6); ds = max(float(np.mean(self.short)), 1e-6)
+        return float(np.clip(ctx.remaining / (max(ctx.n - ctx.t, 1) * dl) * (ds / dl) ** self.g, 0.02, 1.0))
+
+    def observe(self, disagree, price, queried, ctx):
+        v = float(disagree) * price; self.short.append(v); self.long.append(v)
+        super().observe(disagree, price, queried, ctx)
+
+
 class DELinearPaceAccel(DELinearPace):
     """Horizon-paced pausing with evidence-triggered acceleration (docs/kdd_accel_protocol.md).
 
