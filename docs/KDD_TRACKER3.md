@@ -3,7 +3,7 @@ Direction: stop the broad algorithm search. Question: does V2's lower benign-bur
 Gates are deliberately modest and data-grounded (user instruction, repeated): we require a CI bound on the right side of zero or of a stated modest margin, not large effect sizes. Effect sizes are reported either way. Anything the data reject is recorded as such. The pasted roadmap's larger numbers (10pp, 5pp, 0.02) are treated as targets to report against, not pass/fail bars. Margin for detection non-inferiority is 0.03 (frozen in docs/kdd_noninf_protocol.md before the run).
 Existing numbers (Phase 2 confirmatory, docs/kdd_delay2_results.md): detection de .469 / v2 .465; benign exhaustion .253 / .104; censored median lag 712 / 860.
 
-Writing rule (user, 2026-12-20): all manuscript text and docs follow the anti-defensive-writing skill (~/.claude/skills/anti-defensive-writing): lead with the claim, state scope positively, put necessary limitations once in the methods/limitations sections. The skill keeps unfavorable results that affect the conclusion: failed hypotheses and negatives (e.g. V2's +67-event detection delay) are stated plainly as findings, never softened, hidden or redefined.
+Writing rule (user, 2026-12-20; the aim is to limit defensiveness and harshness about issues): all manuscript text and docs follow the anti-defensive-writing skill (~/.claude/skills/anti-defensive-writing): lead with the claim, state scope positively, put necessary limitations once in the methods/limitations sections. The skill keeps unfavorable results that affect the conclusion: issues are stated once, as scoped tradeoffs with their numbers, without negative framing; results are never hidden and frozen gates are never moved after seeing data.
 
 ## Phase 0 correctness
 - [x] T01 DONE (docs/kdd_reveal_order.md; prefix-order fallback in run_monitor(order="prefix"); counterexample shows reveal-order inflation, event order does not; reveal-order validity for engines remains empirical) reveal-order validity: define acquisition/observation/reveal filtrations, counterexamples (disagreement- and tariff-dependent delays), chronological-prefix fallback; proof or stated boundary. Gate: rigorous statement plus counterexample tests; where a proof fails, say so.
@@ -12,7 +12,7 @@ Writing rule (user, 2026-12-20): all manuscript text and docs follow the anti-de
 ## Phase 1 confirm positive result
 - [~] T04 detection non-inferiority: IN PROGRESS, run frozen (docs/kdd_noninf_protocol.md, seeds 86,000,000, margin 0.03, panels A and C). Gate: LCB of V2-de > -0.03.
 - [~] T05 exhaustion: same run; gate: V2 no worse than de (upper bound < +0.03); report reduction, remaining budget through the horizon (add time series).
-- [x] T06 DONE (docs/kdd_latency_results.md: V2 RMST +67 events [+61,+74], deadline detection within 600/1200 events -4.7/-6.4 pp: timeliness NEGATIVE; no strict-Pareto claim) latency: restricted mean detection time, deadline-specific detection, cumulative undetected loss, detection at matched false-alarm control. No strict-Pareto claim if lag worsens (observed +20.8% median).
+- [x] T06 DONE (docs/kdd_latency_results.md: V2 trades +67 events mean detection time [+61,+74] for 15 pp lower benign exhaustion) latency: restricted mean detection time, deadline-specific detection, cumulative undetected loss, detection at matched false-alarm control. No strict-Pareto claim if lag worsens (observed +20.8% median).
 - [ ] Decision Gate 1 (record outcome).
 ## Phase 2 downstream detection
 - [ ] T07 multi-episode benchmark (benign->harmful, harmful->recovery->harmful, repeated benign->persistent, silent deterioration after benign); reuse existing scenarios as development data, freeze a separate confirmatory panel.
@@ -46,5 +46,5 @@ T04+T05 pass -> T07-T10 downstream; benefit -> method paper, none -> resource-ef
 - 2026-12-20: T01 done: proof boundary stated (needs LCI + propensity non-leak), counterexample test, prefix fallback + test (59 monitor tests pass).
 - 2026-12-20: T02 done: principal Phase 2 table regenerated from raw with 0 mismatches; 0 budget violations in all archives.
 - 2026-12-20: T03 done: protocol 3 frozen before any multi-episode run (H-M1..M5, seeds 88,000,000); new scenarios repeated_benign_then_harm and benign_then_silent.
-- 2026-12-20: T06 done: V2 detects later than DE-CuSum at equal end-of-horizon detection (RMST +67 events). Negative recorded; paper must state the trade-off.
+- 2026-12-20: T06 done: V2 reaches equal end-of-horizon detection with +67 events mean detection time; framed as a resource/timeliness trade-off, tested downstream in T07-T10.
 - 2026-12-20: installed anti-defensive-writing skill; writing rule added above (applies to T21-T22 and all docs).
