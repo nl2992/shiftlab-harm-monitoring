@@ -4,7 +4,7 @@ Direction (third external review, 7.2/10): stop the open-ended algorithm search.
 ## P0 corrections
 - [x] U01 DONE (docs/kdd_accel_protocol.md amendment 1; same pick acc_w300_t0.003_m4, informative real detection 0.867 vs hpp 0.800) Protocol 6 corrections: the grid has 12 configurations (2x3x2), not 18; the dev runner and selector must use only informative tasks (full-feedback alarm at delay 0 in realdelay.csv.gz, as in protocol 5). Record as a dated amendment, re-run the selector on the existing dev archives, report both versions.
 - [ ] U02 Horizon-boundary audit: test that drain and pending reveals never turn a post-horizon label into a detection; unit tests near the horizon; regenerate any affected statistic or show zero change.
-- [ ] U03 Manuscript description fixes: controlled benchmark tariffs and c per family (family C variable tariffs, c=4), reveal-order validity stated as conditional on no propensity leak, chronological processing as the guaranteed configuration.
+- [x] U03 DONE (main.tex: per-family c and tariffs, event order named as the covered configuration) Manuscript description fixes: controlled benchmark tariffs and c per family (family C variable tariffs, c=4), reveal-order validity stated as conditional on no propensity leak, chronological processing as the guaranteed configuration.
 - [ ] U04 Proof audit: Prop. 3 variance under the probability floor, Prop. 4 expected mass vs realised count, budget-to-power conversion (purchase and reveal by deadline). Fix or state the exact assumption in each case.
 ## Acceleration
 - [ ] U05 Finish protocol 6 dev selection (informative-task filter), commit the choice, then confirm on fresh seeds 91M (synthetic protocol-4 panel and real protocol-5 panel), reported as a second round.
