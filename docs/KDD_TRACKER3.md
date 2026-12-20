@@ -59,3 +59,4 @@ T04+T05 pass -> T07-T10 downstream; benefit -> method paper, none -> resource-ef
 - 2026-12-20: T07, T08, T10, T20 done; T09 mostly done. Multi-episode confirmation: late-episode detection +5.3 pp (A) and +6.2 pp (C), all frozen gates met. Next: real-data prefix replay (T14/T16), baselines (T11-T13).
 
 - 2026-12-20: T09, T11-T13 done: horizon pacing is the active ingredient; trigger dropped; simplest algorithm = DE-CuSum pausing + horizon pacing. Protocol 4 (confirmation of the simplified algorithm) next.
+- 2026-12-20: Protocol 4 frozen (docs/kdd_protocol4.md, scripts/run_kdd_hpp.py, seeds 89,400,000): fresh-seed confirmation of horizon-paced pausing; run started.
