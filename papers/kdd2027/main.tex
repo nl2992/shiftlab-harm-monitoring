@@ -111,14 +111,15 @@ paced gating & 0.401 & 0.377\\
 calendar reserve (10) & 0.590 & 1.000\\\bottomrule
 \end{tabular}
 \end{table}
-Horizon pacing is the active ingredient (Table~\ref{tab:front}). DE with horizon pacing at its development-selected configuration reaches $0.543$ later-episode detection at $0.104$ exhaustion; against V2's most sensitive point it is $+7.3$ points ($[+5.4,+9.2]$) in detection and $13.7$ points lower in exhaustion. Tuning DE alone does not close the gap ($0.333$ at $0.228$). No selected point of another family is $0.03$-better than V2 on both axes, V2 improves on four of seven other families, and removing the burst trigger changes detection by $+0.003$ ($[-0.008,+0.014]$) and exhaustion by $+0.010$: the trigger is dropped, and HPP is the simplest algorithm that carries the benefit.
+\begin{figure}[t]\centering\includegraphics[width=0.9\columnwidth]{fig_frontier.pdf}\caption{Held-out frontier (Table~\ref{tab:front}): each point is one selected configuration. Up and to the left is better.}\label{fig:front}\end{figure}
+Horizon pacing is the active ingredient (Table~\ref{tab:front}, Fig.~\ref{fig:front}). DE with horizon pacing at its development-selected configuration reaches $0.543$ later-episode detection at $0.104$ exhaustion; against V2's most sensitive point it is $+7.3$ points ($[+5.4,+9.2]$) in detection and $13.7$ points lower in exhaustion. Tuning DE alone does not close the gap ($0.333$ at $0.228$). No selected point of another family is $0.03$-better than V2 on both axes, V2 improves on four of seven other families, and removing the burst trigger changes detection by $+0.003$ ($[-0.008,+0.014]$) and exhaustion by $+0.010$: the trigger is dropped, and HPP is the simplest algorithm that carries the benefit.
 
 \subsection{Confirmation of horizon-paced pausing}\label{sec:hpp}
 Protocol 4 confirmed HPP on fresh seeds (89.4M): 240 cells, 200 replications on family A and 100 on family C, five arms, 180{,}000 arm-paths, zero budget violations.
 
 \begin{table}[t]\centering\small
 \caption{HPP minus DE-CuSum-style pausing on fresh seeds (95\% paired bootstrap interval). Delays 25/100/200, budgets 10\% and 20\% unless stated.}\label{tab:hpp}
-\begin{tabular}{lrr}\toprule
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrr}\toprule
  & family A & family C\\\midrule
 later-episode detection & $+.127$ [$+.115,+.138$] & $+.116$ [$+.101,+.130$]\\
 single-episode detection & $+.060$ [$+.043,+.076$] & $+.033$ [$+.010,+.055$]\\
@@ -126,8 +127,9 @@ benign exhaustion (10\%) & $-.411$ [$-.436,-.387$] & $-.449$ [$-.483,-.414$]\\
 first-episode detection & $-.009$ [$-.018,+.000$] & $-.023$ [$-.037,-.008$]\\
 budget at onset & $+.192$ [$+.187,+.198$] & $+.198$ [$+.190,+.206$]\\
 detection time, harmful burst (events) & $+35.6$ & $+65.9$\\\bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
+\begin{figure}[t]\centering\includegraphics[width=0.9\columnwidth]{fig_hpp.pdf}\caption{Fresh-seed confirmation, 10\% budget: later-episode detection (left) and benign-burst exhaustion (right) against label delay, families A (solid) and C (dashed).}\label{fig:hpp}\end{figure}
 HPP detects a later regression $12.7$ points more often on family A and $11.6$ points more often on family C, with the largest gain at delay 25 ($+18.9$ points on A) and a smaller one at delay 200 ($+7.5$), and it exhausts the budget on benign bursts $41$--$45$ points less often (Table~\ref{tab:hpp}). Against V2 it detects $8.3$ points (A) and $4.7$ points (C) more later episodes with $11.8$ and $7.9$ points less exhaustion; against tuned DE it detects $18.4$ and $13.8$ points more; against the calendar reserve $5.1$ points more on A. The price of preservation is latency of $36$ events (A) and $66$ events (C) on harmful bursts, and a first-episode difference of $-0.9$ points on A and $-2.3$ points on C. Pre-onset false alarms are 0 in 9{,}600 (A) and 4{,}800 (C) HPP paths, and 0 in 1{,}600 and 800 stable-null paths.
 
 \section{Real Streams with an Injected Benign Prefix}\label{sec:real}
@@ -148,6 +150,7 @@ prefix false alarms (HPP, DE, reserve) & 0/5{,}520 each\\
 sign-flipped null alarms & 0/920 each\\\bottomrule
 \end{tabular}
 \end{table}
+\begin{figure}[t]\centering\includegraphics[width=0.9\columnwidth]{fig_real.pdf}\caption{Budget-scaled prefix on real streams. Left: mean budget left at the prefix end. Right: HPP minus DE-CuSum natural-stream detection per informative task.}\label{fig:real}\end{figure}
 HPP keeps $39$ points more of its budget at the prefix end ($53$ points at a 5\% budget, $24$ at 10\%) and detects the natural change in $0.803$ of runs against $0.779$ for DE and $0.800$ for the calendar reserve (Table~\ref{tab:real}). Detection is higher on six of 15 tasks (up to $+25$ points), within one point on seven and lower on two; one task, electricity UP, accounts for the OpenML difference ($0.056$ against $0.963$) and for the width of the pooled interval, and the median task difference is $0$. Gas Sensor, UNSW and the EIA archive are also evaluation data of concurrent sibling studies; Electricity and Forest cover are not.
 
 \section{Limitations and Conclusion}
