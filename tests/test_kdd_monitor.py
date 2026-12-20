@@ -1,0 +1,243 @@
+import numpy as np
+import pytest
+
+from shiftlab.dive.eprocess import PredictableBoundMeanEProcess
+from shiftlab.kdd.burst import SCENARIOS, StreamSpec, make_stream
+from shiftlab.kdd.monitor import POLICIES, FastEProcess, make_arm, run_monitor
+
+
+def test_fast_eprocess_matches_reference():
+    rng = np.random.default_rng(0)
+    a, b = FastEProcess(), PredictableBoundMeanEProcess()
+    for _ in range(300):
+        q = rng.uniform(0.1, 1)
+        bd = 5 / q + 0.1
+        v = float(np.clip(rng.normal(0, 2), -bd, bd))
+        assert abs(a.update(v, bound=bd) - b.update(v, bound=bd)) < 1e-9
+
+
+@pytest.mark.parametrize("family", ["A", "B"])
+def test_generator_excess_matches_target(family):
+    for sc in SCENARIOS:
+        st = make_stream(StreamSpec(sc, family=family, harm="strong"), 3)
+        assert st.cost[~st.disagree].max(initial=0) == 0
+        assert (st.onset is None) == (sc in ("stable_null", "benign_burst"))
+
+
+CAPPED = [p for p in POLICIES if p != "full_feedback"]
+ARMS = CAPPED + ["fixed_gate@grapa", "paced_gate@grapa", "fixed_gate@sr", "paced_gate@sr"]
+
+
+@pytest.mark.parametrize("name", ARMS)
+@pytest.mark.parametrize("tariffs", ["unit", "variable"])
+def test_hard_budget_never_violated(name, tariffs):
+    for sc in ("harmful_burst", "benign_burst"):
+        st = make_stream(StreamSpec(sc, n=800, n_val=200, harm="strong"), 5, tariffs)
+        pol, eng = make_arm(name)
+        r = run_monitor(st, pol, 0.05, stop_at_alarm=False, engine=eng)
+        assert r.spent <= r.budget + 1e-9
+
+
+def test_policy_rate_is_past_only():
+    # Flipping the current event's disagreement/cost must not change any q (predictability).
+    st = make_stream(StreamSpec("harmful_burst", n=600, n_val=200), 7)
+    a = run_monitor(st, POLICIES["paced_gate"](), 0.2, stop_at_alarm=False, record=True)
+    k = 300
+    st.disagree[k] = ~st.disagree[k]
+    st.cost[k] = 5.0 if st.disagree[k] else 0.0
+    b = run_monitor(st, POLICIES["paced_gate"](), 0.2, stop_at_alarm=False, record=True)
+    assert np.array_equal(a.q[: k + 1], b.q[: k + 1])
+
+
+@pytest.mark.parametrize("eng", ["mix", "grapa", "sr"])
+def test_engines_calibrated_under_stable_null_smoke(eng):
+    # Small smoke only (not a calibration claim): few false alarms on the stable null.
+    fa = 0
+    for sd in range(40):
+        st = make_stream(StreamSpec("stable_null", n=800, n_val=200), 900 + sd)
+        pol, _ = make_arm("paced_gate")
+        fa += run_monitor(st, pol, 0.2, engine=eng).alarm is not None
+    assert fa <= 6
+
+
+def test_v1_reserve_not_spent_before_release_and_cap_holds():
+    from shiftlab.kdd.monitor import V1Reserve
+
+    for sc in ("benign_burst", "harmful_burst", "stable_null"):
+        st = make_stream(StreamSpec(sc, n=1200, n_val=200, harm="strong"), 11)
+        pol = V1Reserve(f=0.5, kappa=3.0, use_evidence=True, fallback=1.0)
+        r = run_monitor(st, pol, 0.1, stop_at_alarm=False, engine="sr")
+        assert r.spent <= r.budget + 1e-9
+        if pol.release_t is None:  # never released: only the regular half may be spent
+            assert r.spent <= 0.5 * r.budget + 1.0 + 1e-9
+
+
+def test_v2_hard_cap_and_past_only():
+    from shiftlab.kdd.monitor import V2TwoTimescale
+
+    for tar in ("unit", "variable"):
+        st = make_stream(StreamSpec("harmful_burst", n=900, n_val=200, harm="strong"), 13, tar)
+        r = run_monitor(st, V2TwoTimescale(), 0.1, stop_at_alarm=False, engine="sr", record=True)
+        assert r.spent <= r.budget + 1e-9
+    k = 400
+    a = run_monitor(st, V2TwoTimescale(), 0.1, stop_at_alarm=False, engine="sr", record=True)
+    st.disagree[k] = ~st.disagree[k]
+    st.cost[k] = 5.0 if st.disagree[k] else 0.0
+    b = run_monitor(st, V2TwoTimescale(), 0.1, stop_at_alarm=False, engine="sr", record=True)
+    assert np.array_equal(a.q[: k + 1], b.q[: k + 1])
+
+
+def test_v3_hard_cap_and_past_only():
+    from shiftlab.kdd.monitor import V3EvidenceGrowth
+
+    st = make_stream(StreamSpec("harmful_burst", n=900, n_val=200, harm="strong"), 17)
+    a = run_monitor(st, V3EvidenceGrowth(), 0.1, stop_at_alarm=False, engine="sr", record=True)
+    assert a.spent <= a.budget + 1e-9
+    k = 450
+    st.disagree[k] = ~st.disagree[k]
+    st.cost[k] = 5.0 if st.disagree[k] else 0.0
+    b = run_monitor(st, V3EvidenceGrowth(), 0.1, stop_at_alarm=False, engine="sr", record=True)
+    assert np.array_equal(a.q[: k + 1], b.q[: k + 1])
+
+
+def test_one_step_betting_factor_is_exact_supermartingale_increment():
+    # Exact enumeration of (disagreement A, label y, query Q) for random predictable q and null excess <= eps:
+    # E[1 + lam V/B | past] = 1 + lam (e - eps)/B <= 1 and the factor is >= 1 - lam >= 0.
+    import itertools
+
+    rng = np.random.default_rng(0)
+    c, eps = 5.0, 0.1
+    for _ in range(200):
+        rho, p, q, lam = rng.uniform(0.02, 0.9), rng.uniform(0, 1), rng.uniform(0.02, 1), rng.uniform(0.05, 0.8)
+        e = rho * (p * (c + 1) - 1)
+        B = c / q + eps
+        tot = 0.0
+        for a, y, qq in itertools.product((0, 1), (0, 1), (0, 1)):
+            pr = (rho if a else 1 - rho) * ((p if y else 1 - p) if a else 1.0) * (q if qq else 1 - q)
+            if not a and y:
+                continue
+            cost = (c if y else -1.0) if a else 0.0
+            v = -eps + (cost / q if (a and qq) else 0.0)
+            assert abs(v) <= B + 1e-12 and 1 + lam * v / B >= -1e-12
+            tot += pr * (1 + lam * v / B)
+        assert abs(tot - (1 + lam * (e - eps) / B)) < 1e-9
+
+
+def test_delay_preserves_hard_cap_and_delays_alarm():
+    st = make_stream(StreamSpec("silent_deterioration", n=1200, n_val=200, harm="strong"), 21)
+    a = run_monitor(st, POLICIES["paced_gate"](), 0.2, engine="sr", delay=0)
+    b = run_monitor(st, POLICIES["paced_gate"](), 0.2, engine="sr", delay=25)
+    assert b.spent <= b.budget + 1e-9
+    if a.alarm is not None and b.alarm is not None:
+        assert b.alarm >= a.alarm  # same factors, applied 25 events later
+
+
+@pytest.mark.parametrize("name", CAPPED)
+def test_every_policy_is_past_only(name):
+    st = make_stream(StreamSpec("harmful_burst", n=700, n_val=200, harm="strong"), 31)
+    k = 350
+    a = run_monitor(st, make_arm(name)[0], 0.1, stop_at_alarm=False, record=True)
+    st.disagree[k] = ~st.disagree[k]
+    st.cost[k] = 5.0 if st.disagree[k] else 0.0
+    b = run_monitor(st, make_arm(name)[0], 0.1, stop_at_alarm=False, record=True)
+    assert np.array_equal(a.q[: k + 1], b.q[: k + 1])
+    assert np.array_equal(a.log_e[:k], b.log_e[:k])
+
+
+def test_no_oracle_fields_read_by_monitor_or_policies():
+    import inspect
+
+    import shiftlab.kdd.monitor as m
+
+    src = inspect.getsource(m)
+    for banned in ("stream.rho", "stream.excess", "stream.onset", ".spec.rho", "harm_cum"):
+        assert banned not in src, banned
+
+
+SEED_BLOCKS = {  # (first, last) seed actually used by each KDD stage; see docs/kdd_leakage_audit.md
+    "dev_benchmark": (70_000_000, 70_047_099), "v1_grid": (71_000_000, 71_017_059), "v2_grid": (71_600_000, 71_617_059),
+    "v2_h2h": (71_800_000, 71_817_199), "v3_grid": (71_900_000, 71_917_059), "coverage": (71_990_000, 71_998_199),
+    "validity": (72_000_000, 72_070_999), "calibration": (72_100_000, 72_424_999), "ration": (72_500_000, 72_531_999),
+    "confirmatory": (73_000_000, 73_029_299),
+}
+PRIOR_SERIES = ((58_400_000, 58_499_999), (63_200_000, 63_299_999), (66_000_000, 66_299_999), (68_000_000, 68_000_199))
+
+
+def test_seed_blocks_are_disjoint_and_not_prior():
+    items = sorted(SEED_BLOCKS.items(), key=lambda kv: kv[1][0])
+    for (n1, (a1, b1)), (n2, (a2, b2)) in zip(items, items[1:]):
+        assert b1 < a2, (n1, n2)
+    for a, b in SEED_BLOCKS.values():
+        assert all(b < c or a > d for c, d in PRIOR_SERIES)
+
+
+def test_v4_proxy_cap_and_proxy_streams():
+    from shiftlab.kdd.burst import StreamSpec, make_stream
+    from shiftlab.kdd.monitor import V4ProxyTwoTimescale, run_monitor
+    from shiftlab.kdd.stress import with_proxy, with_noisy_rho
+    for corr in (0.0, 0.7):
+        for tariffs in ("unit", "variable"):
+            st = with_proxy(make_stream(StreamSpec("harmful_burst", harm="strong"), 123, tariffs), corr, 5)
+            for rate in (0.05, 0.2):
+                r = run_monitor(st, V4ProxyTwoTimescale(), rate, engine="sr")
+                assert r.spent <= r.budget + 1e-9
+    st = with_noisy_rho(make_stream(StreamSpec("benign_then_harm", harm="strong"), 3), k=30, scale=0.5)
+    assert len(st.val_disagree) == 30 and make_stream(StreamSpec("harm_recover_harm", harm="strong"), 3).onset == 1200
+
+
+def test_pending_bookkeeping_and_drain():
+    from shiftlab.kdd.burst import StreamSpec, make_stream
+    from shiftlab.kdd.monitor import UniformHT, run_monitor
+    st = make_stream(StreamSpec("benign_burst"), 90_100)
+    assert st.max_price == 1.0
+    for d in (0, 25):
+        a = run_monitor(st, UniformHT(), 0.1, delay=d)
+        b = run_monitor(st, UniformHT(), 0.1, delay=d, drain=True)
+        for r in (a, b):
+            assert r.n_requested == r.n_released + r.n_pending and r.spent <= r.budget + 1e-9
+        assert a.n_requested == b.n_requested  # drain buys nothing
+        if a.alarm is not None:
+            assert b.alarm == a.alarm  # drain never changes an alarm that already happened
+        if b.alarm is not None and a.alarm is None:
+            assert a.exhausted and b.alarm >= a.stop  # extra alarms only after exhaustion
+    assert make_stream(StreamSpec("benign_burst", family="B"), 90_101).max_price == 2.5
+
+
+def test_random_delays_match_constant_and_budget():
+    import numpy as np
+    from shiftlab.kdd.burst import StreamSpec, make_stream
+    from shiftlab.kdd.monitor import DECuSumStyle, run_monitor
+    from shiftlab.kdd.stress import make_delays
+    st = make_stream(StreamSpec("harmful_burst", harm="strong"), 91_000)
+    for dr in (False, True):
+        a = run_monitor(st, DECuSumStyle(h=0.05, b=0.002, on_boost=1.5), 0.1, engine="sr", delay=25, drain=dr)
+        b = run_monitor(st, DECuSumStyle(h=0.05, b=0.002, on_boost=1.5), 0.1, engine="sr", delays=np.full(2400, 25), drain=dr)
+        assert (a.alarm, a.stop, a.n_released, a.spent) == (b.alarm, b.stop, b.n_released, b.spent)
+    for m in ("geometric", "bursty", "tariff", "outcome"):
+        r = run_monitor(st, DECuSumStyle(h=0.05, b=0.002, on_boost=1.5), 0.1, engine="sr", delays=make_delays(m, st, 25, 5), drain=True)
+        assert r.spent <= r.budget + 1e-9 and r.n_requested == r.n_released + r.n_pending
+
+
+def test_prefix_order_equals_reveal_order_for_constant_and_is_monotone():
+    import numpy as np
+    from shiftlab.kdd.burst import StreamSpec, make_stream
+    from shiftlab.kdd.monitor import run_monitor, V2TwoTimescale
+    st = make_stream(StreamSpec("stable_null", family="A", harm="strong"), 5)
+    n = st.spec.n; mk = lambda: V2TwoTimescale(kappa=3.0, up=1.5, down=0.5, lam=0.0, h=0.05, b=0.002)
+    d = np.full(n, 25)
+    a = run_monitor(st, mk(), 0.1, engine="sr", delays=d, drain=True)
+    b = run_monitor(st, mk(), 0.1, engine="sr", delays=d, drain=True, order="prefix")
+    assert a.alarm == b.alarm and a.spent == b.spent  # constant delay: orders coincide
+    rng = np.random.default_rng(0); d2 = rng.geometric(1 / 40, n)
+    r = run_monitor(st, mk(), 0.1, engine="sr", delays=d2, drain=True, order="prefix")
+    assert r.spent <= r.budget + 1e-9
+
+
+def test_t11_baselines_respect_hard_budget_and_run():
+    import numpy as np
+    from shiftlab.kdd.burst import StreamSpec, make_stream
+    from shiftlab.kdd.monitor import run_monitor, DELinearPace, DEReserve, DEPendCap
+    st = make_stream(StreamSpec("benign_then_harm", family="A", harm="strong"), 11)
+    for pol in (DELinearPace(h=0.05, b=0.002, on_boost=1.5), DEReserve(h=0.05, b=0.002, on_boost=1.5), DEPendCap(max_pending=25, h=0.05, b=0.002, on_boost=1.5)):
+        r = run_monitor(st, pol, 0.1, engine="sr", delay=100, drain=True)
+        assert r.spent <= r.budget + 1e-9 and r.n_pending >= 0

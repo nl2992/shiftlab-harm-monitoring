@@ -1,0 +1,11 @@
+# Phase 4 protocol: random delays and clustered-null calibration. Frozen BEFORE any run: 2026-12-19
+Questions. (D1) Does validity (T1) survive non-constant label delays when factors are applied in reveal order? Which delay mechanisms are safe (exogenous, tariff-dependent: assumptions ND+LCI of Theorem 5) and which break it (outcome-dependent)? (D2) The clustered generator B violates the eventwise conditional null E[C_t|H_{t-1}] <= eps. A new family C (same Markov arrivals, label law set from the conditional arrival probability, src/shiftlab/kdd/burst.py) satisfies it by design (check: E[C|prev=1]=.063, E[C|prev=0]=.047 vs eps .1 on stable_null; family B: .504 / .008). Is the failure of B caused by temporal dependence or by the violated null?
+Design. Scenario boundary_burst (excess exactly eps, the least favourable null with a disagreement burst). Arms: v2@sr, de_cusum@mix (h .05 b .001 boost 1.5), paced_gate@sr; drain=True. Delay mechanisms (mean 25 events, src/shiftlab/kdd/stress.py make_delays): constant, geometric (exogenous i.i.d.), bursty (two-state congestion chain, exogenous), tariff (depends on free tariff), outcome (costly outcomes revealed early, benign late: violates ND).
+Configs (5000 paths each, seeds 84,000,000 + 40,000*config + path; a stream-seeded delay seed = path):
+ C1-C10: family C, mechanisms {constant,geometric,bursty,tariff,outcome} x budget {10%, 20%}
+ C11-C12: family B, constant delay 25, budgets {10%, 20%}
+ C13-C14: family A, mechanisms {geometric, outcome}, budget 20%
+Total 14 configs x 3 arms = 42 arm-configs, 210,000 paths, horizon 2400.
+Pass criterion (modest, as tracker): for family C and family A with exogenous or tariff delays, simultaneous Clopper-Pearson upper bound (confidence 1 - 0.05/42) <= 5% for every arm, and exactly 0 budget violations in all paths.
+Registered expectations: H-V1 family C passes under constant, geometric, bursty and tariff delays (T5 assumptions). H-V2 family B fails or sits closer to the boundary than C (the violated null, not clustering as such, is the cause) - judged by C's rate being below B's for the same arm/delay. H-V3 outcome-dependent delay inflates false alarms (assumption violation); if it does not, that is reported as robustness found, not as validity.
+Failures are results, not errors; no config is dropped after seeing outputs.

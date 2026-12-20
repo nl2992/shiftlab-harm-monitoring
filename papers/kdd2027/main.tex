@@ -1,0 +1,167 @@
+\documentclass[sigconf,anonymous,review]{acmart}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\setcopyright{none}
+\acmConference[KDD '27]{ACM SIGKDD Conference on Knowledge Discovery and Data Mining}{2027}{}
+\acmDOI{}\acmISBN{}
+\usepackage{booktabs,amsmath,graphicx}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb{E}}
+\newtheorem{prop}{Proposition}
+\begin{document}
+\title{Detecting Model Regressions under Delayed Feedback and Finite Label Budgets}
+\author{Anonymous Author(s)}
+\begin{abstract}
+A team monitors whether a new decision policy harms outcomes relative to the policy it replaced. Labels are costly, arrive after a delay, and may not exceed a hard budget; they are bought only where the two policies disagree. When a policy change makes disagreements frequent (a \emph{disagreement burst}), fixed or paced gating spends its budget on the burst, and delayed labels make acting on revealed evidence stale. We study this interaction with anytime-valid betting monitors. (i) We prove validity under any past-measurable acquisition rule with pausing, a protected reserve, a hard cap and non-informative label delays applied in reveal order, and show by calibration (210{,}000 paths) that exogenous and tariff-dependent random delays keep the simultaneous false-alarm upper bound below 2.1\%, that outcome-dependent delays inflate it, and that the failure of a clustered generator is caused by its violated conditional null rather than by clustering. (ii) A delay-adjusted information bound shows that delay costs exactly an additive $d$-event shortening of the usable window, so the collapse of delay-unaware pausing (detection 0.43 to 0.10 at a 100-event delay and a 10\% budget in our first confirmatory run) is algorithmic loss, not an information limit. (iii) In a pre-registered ablation on fresh seeds (374{,}400 arm-paths) we find that a two-timescale monitor (V2) does \emph{not} detect more often than delay-unaware DE-CuSum-style pausing on the same engine ($-0.004$, 95\% CI $[-0.013,+0.004]$) but exhausts the budget on benign bursts far less often (10\% against 25\%); its disagreement-burst trigger is inert; and a pending-label-aware pausing rule degenerates to never pausing. (iv) We report a bookkeeping correction that removed an earlier engine-matched advantage. On four public drift domains with imposed label delays we report the real-data counterpart. All negative results are retained; we make no claim of a new state-of-the-art monitor.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Deploying a new decision policy raises a monitoring question: is it harming outcomes relative to the policy it replaced? Outcomes are costly to observe, but the two policies agree on most inputs and agreement carries no information about their cost difference. This suggests \emph{disagreement gating}: buy labels only where the policies differ, weight by inverse propensity, and run an anytime-valid betting test \cite{waudbysmith2024,ramdas2023savi,xu2024active}.
+
+Two things break this in practice. First, the policy change itself can make disagreements frequent: a fixed acquisition rate calibrated before the change spends its budget in the burst (at a 10\% budget and a disagreement rate of $8\%\to41\%$, fixed gating, a calendar reserve and uniform-temporal pacing exhaust the cap in 96--100\% of paths), leaving the rest of the deployment unmonitored. Second, labels arrive late. A monitor that pauses acquisition when revealed evidence looks benign \cite{banerjee2012decusum} then acts on stale information, and a monitor that stops at budget exhaustion can discard labels it has already paid for. The question of this paper is how delayed feedback, disagreement bursts and finite label budgets interact, and which part of the loss is a fundamental information limit and which part is algorithmic.
+
+Contributions.
+\begin{itemize}
+\item \textbf{Validity under delay.} Reveal-order betting with pausing, reserve, cap and non-informative delays is valid (Sec.~\ref{sec:theory}); 210{,}000-path calibration confirms exogenous and tariff-dependent delays, exposes outcome-dependent delays as a failure, and separates temporal dependence from a violated null (Sec.~\ref{sec:valid}).
+\item \textbf{A delay-adjusted detectability bound and frontier.} Delay costs an additive $d$ events of usable window; for label-oblivious schedules coverage shrinks linearly in $d$ (Sec.~\ref{sec:theory}). These are explanatory consequences of standard information bounds, not a new proof technique.
+\item \textbf{A mechanism ablation on fresh seeds.} What a two-timescale monitor does and does not buy under delay (Sec.~\ref{sec:ablation}), including three negative findings.
+\item \textbf{Disclosure and real data.} A bookkeeping error that inflated an earlier result, and the imposed-delay replay on four public drift domains (Sec.~\ref{sec:real}).
+\end{itemize}
+
+\section{Problem and Related Work}
+\paragraph{Setting.} Events $t=1,\dots,n$. A deployed and a reference policy produce actions; $A_t\in\{0,1\}$ indicates disagreement. The paired cost $C_t=\text{cost(deployed)}-\text{cost(reference)}\in[-c,c]$ is $0$ when $A_t=0$. A label revealing $C_t$ costs a tariff $P_t\ge p_{\min}$, can only be bought when $A_t=1$, and is \emph{revealed} $d_t\ge0$ events after the purchase; total spend is capped at $B$. The null is $H_0:\E[C_t\mid\mathcal{H}_{t-1}]\le\eps$ for all $t$; the monitor must satisfy $\Pr(\text{ever alarm})\le\alpha$. The acquisition rule picks $q_t$ from the observed past and a coin $U_t<q_t$ buys the label. The increment $V_t=-\eps+A_tC_tQ_t/q_t$ is bounded by $B_t=c/q_t+\eps$, and a mixture of stakes bets on $V_t/B_t$; each factor is applied when its label is revealed. A label is \emph{pending} between purchase and reveal. We distinguish three times: budget exhaustion, the reveal of the last purchased label, and the end of the horizon; a monitor keeps processing pending labels after exhaustion (``drain'').
+
+\paragraph{Related work.} Sequential tests for harmful shift with labels \cite{podkopaev2022tracking}, active anytime-valid risk control \cite{xu2024active}, prediction-powered e-values \cite{csillag2025} and active inference \cite{zrnic2024active} supply the betting and inverse-propensity machinery we inherit. DE-CuSum-style on--off observation control \cite{banerjee2012decusum} is the closest mechanism for costly observations; we implement its acquisition idea only, with the e-process controlling false alarms. DISCERN \cite{discern} gives label-complexity bounds for paired no-regression audits that pay only for disagreement; we inherit its setting and study bursts and delay. Classical quickest change detection \cite{page1954,lorden1971,moustakides1986,lai1998,tartakovsky2014} supplies CUSUM-type detectors, worst-case delay criteria and information bounds of the kind we apply; those results do not combine a hard cap on purchased labels with label delay. Novelty of the primitives is not claimed.
+
+\section{Theory}\label{sec:theory}
+Let $\mathcal{H}_{t-1}$ contain all events before $t$ and all earlier coins; the policy's information $\mathcal{O}_{t-1}\subseteq\mathcal{H}_{t-1}$. Two assumptions on delays: \textbf{(ND)} the law of the delays $(d_t)$ given the free process, the past and the coins is the same under the null and the harmful law and does not depend on $Y_t$ (constant, i.i.d., exogenous congestion and tariff- or feature-dependent delays qualify; outcome-dependent delays do not); \textbf{(LCI)} given the free process, the label law of event $t$ depends on the past only through its free part.
+\begin{prop}[Validity]
+Let $q_t$ be $\mathcal{O}_{t-1}$-measurable (any function of the observed past, including pausing, reserve locks, the hard-cap stop and any past-measurable function of pending-label counts), $\lambda_t\in[0,\lambda_{\max}]$ with $\lambda_{\max}<1$ predictable, $K=\prod(1+\lambda_sV_s/B_s)$ with factors applied in reveal order (factor $1$ at paused steps). Under $H_0$, (ND) and (LCI), $K$ is a nonnegative supermartingale, so are fixed-weight and started mixtures, and $\Pr(\exists t\le n:K_t\ge1/\alpha)\le\alpha$.
+\end{prop}
+The proof uses unbiasedness of inverse-propensity weighting for a predictable $q_t$ and an independent coin, $V_t/B_t\ge-1$, and Ville's inequality \cite{ville1939}; $q_t$ and $B_t$ must be past-measurable (Sec.~\ref{sec:app-v4}), and it breaks if delays depend on outcomes (Sec.~\ref{sec:valid}).
+\begin{prop}[Information bound, delay-adjusted]\label{prop:delay}
+Suppose the free parts have the same law under the null law $P_0$ and a harmful law $P_1$, which differ only in the label law, with per-label divergence at most $\kappa$ from the onset $\tau_0$. Any monitor with level $\alpha$ and power $1-\beta\ge\alpha$ for the event ``alarm by clock $\tau_0+D$'' satisfies $\mathrm{kl}(1-\beta,\alpha)\le\kappa\,\E_1[N_{\mathrm{rev}}(D)]$, where $N_{\mathrm{rev}}(D)$ counts labels of harmful-window events revealed by $\tau_0+D$. For a constant delay $d$ and i.i.d.\ disagreements of rate $\rho$, $\E_1[N_{\mathrm{rev}}(D)]\le\min\{N_{\max},\rho(D-d)_+\}$.
+\end{prop}
+The bound is the data-processing argument of an information bound for the observation record ordered by reveal time; $\mathrm{kl}$ is binary relative entropy. The delay enters only through the shortened window $D-d$: money cannot recover it. Fig.~\ref{fig:ceiling} gives the ceiling at the strong-harm, $\rho=0.41$ benchmark point. With a full-horizon deadline the ceiling is 1.00 for every delay below 400 events, so an information-optimal monitor would lose nothing to such delays; the ceiling falls only for tight deadlines (e.g.\ $D=300$: 0.88, 0.84, 0.70, 0.48 at $d=0,25,100,200$). An exact randomised likelihood-ratio oracle with known onset, in a model where it spends on the first $N$ post-onset disagreements, agrees (Appendix~\ref{sec:app-oracle}). At constant per-event harm the per-label information scales as $\rho^{-2}$ while opportunities grow as $\rho$, so bursts make harm hard to detect even with full feedback.
+\begin{figure}[t]\centering\includegraphics[width=0.85\columnwidth]{fig_ceiling.pdf}
+\caption{Power ceiling of any level-$\alpha$ monitor (Prop.~\ref{prop:delay}; strong harm, $\rho=0.41$, $c=5$, $\alpha=0.05$) against constant label delay for three detection deadlines. Computed from the bound, not measured.}\label{fig:ceiling}
+\end{figure}
+\begin{prop}[Coverage frontier for label-oblivious schedules]
+If a schedule that does not react to labels (fixed, paced on disagreement counts, calendar reserve) achieves power $1-\beta$ at deadline $D$ for every onset in a set $T$ under constant delay $d$, then $|T|\le N_{\max}(D-d)_+/n^*$ with $n^*=\mathrm{kl}(1-\beta,\alpha)/\kappa$. A benign burst of length $L_b$ spent at the in-window rate needed to meet the deadline costs at least $n^*L_bp_{\min}/(D-d)$, so the number of benign bursts the budget survives is at most $N_{\max}(D-d)/(n^*L_b)$.
+\end{prop}
+Raising acquisition to buy delayed evidence in time therefore makes later monitoring impossible, quantitatively, for non-reactive schedules; whether reactive rules escape the frontier is the empirical question below. Both propositions are consequences of standard information-theoretic arguments; we present them as explanatory. A rationing guarantee holds in expectation only (Appendix~\ref{sec:app-proofs}).
+
+\section{Monitors}
+\textbf{Evidence engines.} \emph{mix}: equal-weight mixture over five fixed stakes. \emph{SR}: equal-weight mixture over 12 prespecified start times $\times$ two stakes (a started mixture). The engine is varied independently of the policy.\\
+\textbf{Acquisition rules.} Uniform HT; fixed and paced gating; calendar reserve (fraction released at a fixed time); \textbf{DE-CuSum-style} on--off control (a statistic over revealed normalised increments pauses acquisition when evidence is benign); and \textbf{V2}, which combines horizon-preserving pacing (rate proportional to remaining budget over remaining horizon and recent disagreement demand), a disagreement-burst boost, past-only evidence gating and the same on--off pausing. Three further designs of ours (V1, V3, V4) are negative results (Appendix~\ref{sec:app-neg}). All rates are functions of the past only; the cap and reserve locks are enforced pathwise. \textbf{Ablations.} V2 without the burst trigger; V2 without pausing; and \emph{defer-pause} variants of DE-CuSum and V2 that never switch off while any purchased label is still pending (a pending-label-aware rule).
+
+\section{Controlled Experiments}\label{sec:ablation}
+\textbf{Benchmark.} Horizon 2400, base disagreement 0.08, burst 0.41 at the onset, i.i.d.\ arrivals ($c=5$, family A), unit tariffs, budgets 5/10/20\%. Scenarios used here: harmful burst, transient harmful burst, benign burst and stable null. Fixed constant label delays $d\in\{0,25,100,200\}$. Each stage's protocol was committed before its run; seed blocks are disjoint.
+
+\textbf{Bookkeeping correction.} While preparing this study we found that the monitor's event loop stopped when the budget was exhausted and discarded purchased-but-unrevealed labels. In a sensitivity run (development seeds, 36{,}000 paths) releasing them raised DE-CuSum on the SR engine by up to $0.135$ and moved the engine-matched difference V2 $-$ DE-CuSum from $+0.028$ to $-0.035$ ($[-0.085,+0.015]$). An earlier confirmatory run (129{,}600 arm-paths, five pre-registered gates, all met) had reported $+0.082$ ($[+0.040,+0.123]$) for this difference under the old convention; that margin is \emph{not} established. All results below drain pending labels.
+
+\textbf{Confirmatory ablation.} Protocol and panel were frozen after a 120{,}000-path screen on development seeds and before the run; the run comprised 104 cells $\times$ 400 replications $\times$ 9 arms $=374{,}400$ arm-paths on fresh seeds, all on the SR engine, with zero budget violations and no false alarm in 4{,}800 stable-null paths per arm. Table~\ref{tab:abl} and Fig.~\ref{fig:delay} give pooled results (strong harm, delays 25/100/200, budgets 10\% and 20\%, onsets 25/50/75\%).
+\begin{table}[t]\centering\small
+\caption{Confirmatory ablation, SR engine, pooled over delays 25/100/200, budgets 10\%/20\% and three onsets. Detection: strong harmful burst; exhausted: share of benign bursts on which the whole budget is spent.}\label{tab:abl}
+\begin{tabular}{lrr}\toprule
+arm & detection & benign burst exhausted\\\midrule
+DE-CuSum-style & 0.469 & 0.253\\
+V2 & 0.465 & 0.104\\
+V2 without burst trigger & 0.466 & 0.102\\
+V2 without pausing & 0.442 & 0.544\\
+DE-CuSum, defer-pause & 0.421 & 0.833\\
+V2, defer-pause & 0.449 & 0.541\\
+calendar reserve & 0.536 & 0.787\\
+paced gating & 0.324 & 0.203\\
+full feedback (uncapped) & 0.730 & 0.000\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{fig_delay.pdf}
+\caption{Confirmatory ablation (SR engine, strong harmful burst; 95\% normal intervals over paths): detection and benign-burst budget exhaustion against label delay. The delay-unaware DE-CuSum and V2 detect equally; V2 exhausts the budget less; the calendar reserve detects most at 20\% but exhausts on nearly every benign burst.}\label{fig:delay}
+\end{figure*}
+\textbf{Findings.} (1) \emph{No detection advantage.} V2 minus delay-unaware DE-CuSum is $-0.004$ ($[-0.013,+0.004]$) pooled, $-0.006$ at 10\% and $-0.003$ at 20\% budget. The pre-registered detection hypothesis is not met; against the defer-pause variant V2 gains $+0.19$ at 10\% and loses $0.10$ at 20\%, so that comparator is not a meaningful delay-adapted baseline. (2) \emph{A budget-preservation advantage.} On benign bursts V2 exhausts the budget less often than DE-CuSum by $0.273$ ($[-0.289,-0.258]$) at a 10\% budget and delays 25--200, and by $0.024$ at 20\%; at delay 0 the gap is $0.068$. V2 is thus a Pareto improvement over DE-CuSum on (detection, benign exhaustion) at delay, not a detection gain. (3) \emph{The disagreement-burst trigger is inert.} Removing it changes detection by $+0.001$ ($[-0.003,+0.005]$) and exhaustion by $-0.002$; the behaviour comes from horizon-preserving pacing together with pausing (without pausing exhaustion rises to 0.544). (4) \emph{Defer-pause degenerates.} Once $d\ge1/(q\rho)$ some label is almost always pending, so the rule never pauses; it matches V2 without pausing and exhausts on 83\% of benign bursts. We could not find a pending-aware rule that beats V2 and did not pursue one further. (5) At delay 0, V2's detection is within 0.012 of DE-CuSum. (6) The calendar reserve detects the most among capped arms (0.536; 0.65--0.76 at a 20\% budget) but exhausts on 79\% of benign bursts; full feedback reaches 0.73, so a large information-to-practice gap remains. In the development screen no capped arm exceeded 0.11 at a 5\% budget with delay (5\% was not part of the confirmatory panel).
+
+\textbf{Engine effect.} In our first confirmatory run DE-CuSum on the \emph{mix} engine fell from 0.43 detection at delay 0 to 0.10 at delay 100 (legacy convention; 0.16 after draining on development seeds), while V2 on the SR engine did not: part of the apparent delay robustness of V2 is the engine, which an engine-matched comparison removes.
+
+\section{Validity under Random Delays and Clustered Arrivals}\label{sec:valid}
+We calibrated at the least-favourable null (excess exactly $\eps$ with a disagreement burst) with 5{,}000 full-horizon paths per arm-configuration, 14 configurations $\times$ 3 arms $=210{,}000$ paths, 0 budget violations, simultaneous Clopper--Pearson bounds at confidence $1-0.05/42$ (protocol frozen before the run). We added a clustered generator (family C) with the same Markov arrivals as the earlier clustered family B but with the label law set from the conditional arrival probability, so that $\E[C_t\mid\mathcal{H}_{t-1}]\le\eps$ holds by design.
+\begin{table}[t]\centering\small
+\caption{Ever-alarm rate at the boundary null, delay mean 25, budget 10\%/20\%.}\label{tab:valid}
+\begin{tabular}{llrrr}\toprule
+family & delay mechanism & DE-CuSum (mix) & paced (SR) & V2 (SR)\\\midrule
+C & constant & .002/.004 & .002/.006 & .005/.010\\
+C & geometric & .005/.007 & .003/.010 & .008/.015\\
+C & bursty congestion & .006/.005 & .002/.007 & .006/.010\\
+C & tariff-dependent & .002/.005 & .002/.006 & .006/.010\\
+C & \textbf{outcome-dependent} & \textbf{.040}/.035 & .003/.009 & .006/.025\\
+A & outcome-dependent (20\%) & \textbf{.049} & .016 & .027\\
+B (null violated) & constant & \textbf{.085}/\textbf{.085} & .037/\textbf{.080} & .026/\textbf{.055}\\\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:valid} shows that every arm passes (largest simultaneous upper bound 2.05\%) under constant, geometric, bursty and tariff-dependent delays on family C and geometric delays on family A, as the reveal-order proposition predicts. Family B, with identical clustering but a violated conditional null, reaches 2.6--8.5\% ever-alarm depending on arm and budget (upper bounds up to 9.8\%; above 5\% for DE-CuSum and, at a 20\% budget, for paced gating and V2), so the earlier failure on clustered arrivals is caused by the violated null, not by temporal dependence. Outcome-dependent delays (costly outcomes revealed early) inflate false alarms by 6--20$\times$ for DE-CuSum (to 4.9\% on family A, upper bound 5.9\%) and about 1.7-fold for V2: validity is not claimed for informative delays.
+
+\section{Real Data with Imposed Delays}\label{sec:real}
+We ran the frozen panel on streams built under pre-registered protocols, all with the same construction: a deployed model frozen early against a refit (or the operator's own forecast) as reference, paired cost under imposed costs (false negative 5, false positive 1), alarm threshold fixed in advance, and no tuning after outcomes. ``Informative'' means that full feedback (SR engine) alarms. Detection results are monitoring behaviour on autocorrelated data, not calibrated error rates.
+\begin{itemize}
+\item \textbf{Gas Sensor Array Drift} (six tasks): full feedback on the SR engine alarms on five tasks; tasks 2 and 4 are ambiguous (task 4's mean paired cost exceeds $\eps$; on task 2 the capped pausing arms do not alarm). Elsewhere the SR and pausing arms alarm in essentially all replicates with 11--90 labels.
+\item \textbf{Electricity prices} and \textbf{Forest cover} (OpenML, two tasks each): all four tasks are informative (SR full feedback alarms at events 5572, 4516, 26954, 69920).
+\item \textbf{EIA forecast pair} (six balancing authorities selected by a pre-registered rule): a frozen ridge forecaster against the operator's day-ahead forecast; 3--6\% natural disagreements; five informative tasks. DE-CuSum alarms in every replicate within 161--195 events with 8--10 labels on four of them and never on MIDW (0/50); V2 and the calendar reserve alarm later.
+\item \textbf{Controls}: UNSW-NB15 (five tasks) and Airlines (two tasks) have no alarm from any arm including full feedback.
+\end{itemize}
+Gas Sensor, UNSW and the EIA archive are also evaluation data of concurrent sibling studies; Electricity and Forest cover are not. None of these domains records outcome-availability times, so delays below are \emph{imposed replay} delays (a label bought at event $t$ is revealed $d$ events later), not historical release times.
+\input{realdelay}
+
+\section{Limitations and Conclusion}
+\textbf{Limitations.} (i) The headline is a diagnosis: V2 does not beat delay-unaware DE-CuSum on detection under the corrected bookkeeping, and no delay-adapted design that beats it was found; the defer-pause rule is degenerate and is a weak comparator. (ii) The benchmarks are synthetic generators of our own design with imposed cost ratios; the ablation covers i.i.d.\ arrivals, constant delays and one horizon. (iii) The delay bound and frontier are consequences of standard information inequalities; the frontier covers label-oblivious schedules only and no exact oracle for the unknown-onset reactive problem is given, so near-optimality of any monitor is not claimed. (iv) Calibration covers one scenario, one mean delay, three arms; random delays were not part of the ablation. (v) Real data: imposed rather than recorded delays; stream-level truth derived from the same costs; two of four informative domains overlap with concurrent sibling studies. (vi) An earlier bookkeeping error inflated one result; it is disclosed above and all post-correction numbers drain pending labels.
+
+\textbf{Conclusion.} Delayed feedback does not by itself limit detectability at long deadlines; what fails under delay is acting on stale revealed evidence, and what a two-timescale monitor buys is preservation of the label budget on benign bursts at equal detection, not faster detection. Validity survives exogenous random delays and fails for outcome-dependent ones. We release the benchmark, protocols and every negative result.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\appendix
+\section{Earlier designs and the first confirmatory run}\label{sec:app-neg}
+\textbf{Designs.} V1 releases a protected reserve when a fast disagreement estimate exceeds $\kappa$ times a slow one; V3 maximises expected log-evidence growth minus a priced spend (in the stake-limited regime expected growth is almost linear in $q$, so the unconstrained rule is bang--bang and drains the budget early; a depletion cap did not rescue it). On validation seeds V1 scored 0.28 and V3 0.129 against 0.52 for a calendar reserve and 0.50 for DE-CuSum-style pausing; V2 scored 0.341 against 0.425 for DE-CuSum on the mix engine ($-0.085$, $[-0.118,-0.048]$).\\
+\begin{table*}[t]\centering\small
+\caption{Confirmatory run (untouched seeds, 300 paired replications per cell, two families, budgets 5/10/20\%; entries are means over the six family--budget cells). Benign-burst budget exhaustion is the share of paths that spend the whole budget before the horizon. Full feedback is uncapped.}\label{tab:conf}
+\begin{tabular}{lrrrr}\toprule
+arm & detection, harmful burst & budget exhausted, benign burst & detection, silent drift & detection, transient burst\\\midrule
+V2 (candidate; SR) & 0.387 & 0.106 & 0.801 & 0.037\\
+V1 (SR) & 0.253 & 0.011 & 0.966 & 0.047\\
+V3 (SR) & 0.342 & 0.363 & 0.972 & 0.039\\
+DE-CuSum-style (mix) & 0.477 & 0.062 & 0.661 & 0.143\\
+DE-CuSum-style (SR) & 0.403 & 0.159 & 0.773 & 0.059\\
+calendar reserve (SR) & 0.498 & 0.862 & 0.981 & 0.117\\
+paced gating (SR) & 0.297 & 0.426 & 0.976 & 0.031\\
+paced gating (mix) & 0.034 & 0.424 & 0.708 & 0.000\\
+fixed gating (mix) & 0.111 & 0.988 & 0.673 & 0.008\\
+uniform HT (mix) & 0.039 & 0.516 & 0.094 & 0.002\\
+full feedback (mix, uncapped) & 0.582 & 0.000 & 0.817 & 0.021\\\bottomrule
+\end{tabular}
+\end{table*}
+\textbf{Confirmatory outcome.} The pre-registered gates for the frozen candidate V2 against the validation-selected comparator (DE-CuSum-style, mix) both \emph{fail}: pooled detection difference $-0.091$ (CI $[-0.117,-0.064]$; the criterion was $+0.10$), censored-delay ratio $0.87$ (criterion $1.5$), coverage $0.998$ and zero budget violations (met), and on transient bursts $-0.106$ (non-inferiority margin $-0.03$). Table~\ref{tab:conf} and Fig.~\ref{fig:conf} give the regime map. No arm dominates: pausing wins transient bursts and low budgets; the calendar reserve wins persistent bursts at 20\% budget (0.91--0.94) but exhausts the budget on 86\% of benign bursts; SR-gated pacing wins silent drift (0.98) but not bursts. Full feedback reaches only 0.58 on strong bursts, in line with the information gap of the information section.
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{fig_confirm.pdf}
+\caption{Confirmatory regime map (pooled over families). Left: detection under a strong harmful burst; centre: budget exhausted on benign bursts (lower is better); right: detection of silent deterioration. No arm is best in all three.}\label{fig:conf}
+\end{figure}
+
+\textbf{Further stress (exploratory).} Descriptive runs on fresh seeds (200 replications per cell, 12{,}000 paths per part): a benign burst followed by a harmful one, and a harmful burst, recovery and a second burst, rank the calendar reserve first at a 20\% budget (0.70 and 0.46) but not at 10\% (0.09 against 0.32 for DE-CuSum in the first scenario); truncating, thinning or duplicating the warm-up disagreement sample changes V2's detection by at most about 0.04 (compared against the confirmatory cells on different seeds, so within sampling noise).
+
+\subsection*{Proxy-weighted acquisition (V4)}\label{sec:app-v4}
+A cheap per-event proxy correlated with the label should let a monitor spend labels where they matter. We multiplied V2's rate by a standardised current proxy. The first version failed the pre-registered calibration: at excess exactly $\eps$ and proxy correlation 0.5 the ever-alarm rate was 33\% (upper bound 35\%) at a 10\% budget and 21\% at 20\%, against 0.2--0.6\% with an uninformative proxy. The bound $B_t=c/q_t+\eps$ that normalises the bet depended on the current $q_t$, which depends on the proxy, so the normalisation correlated with the label and the validity proposition's past-measurability requirement was violated. Normalising with a past-measurable floor of $q_t$ restores validity (0--1 alarms in 3{,}000 paths in every tested setting) but detection collapses (harmful burst 0.04--0.05 versus 0.31--0.35 for V2, regardless of proxy quality); a narrower clip chosen after seeing this (second attempt, frozen in advance) is valid but still loses to V2 ($-0.05$ to $-0.10$) and to DE-CuSum even at proxy correlation 0.7. Both pre-registered V4 hypotheses failed. We read this as evidence that bound-normalised betting with variable $q_t$ cannot profit from a proxy without a better betting scheme.
+
+\subsection*{Calibration (family A, fixed delays)}
+At the least-favourable null (excess exactly $\eps$) and on stable and benign-burst nulls, 5{,}000 full-horizon paths per arm-configuration (35 configurations including fixed delays of 25 and 100 events and variable tariffs; i.i.d. family) gave ever-alarm rates of at most 1.98\% (largest simultaneous Clopper--Pearson upper bound 2.64\% at confidence $1-0.05/35$) and zero budget violations for the five arms tested (V2, DE-CuSum, calendar reserve, paced gating, uniform HT). On \emph{clustered} arrivals the theory's assumption fails: after a disagreement the conditional excess is far above $\eps$ even if the marginal excess equals it, e-process means rose to 4.1 and the ever-alarm rate reached 4.35\% (upper bound 5.03\%) for front-loaded gating. Marginal-null calibration is therefore not evidence of validity. Random delays are covered separately in Sec.~\ref{sec:valid}; missing-not-at-random labels are not covered.
+
+\subsection*{Scalability}
+Pure-Python, single-thread. Cost per event is flat from $10^4$ to $10^6$ events: 3--4\,$\mu$s for fixed gating, uniform HT and DE-CuSum, 54 for V2; $10^6$ events take about 3.5\,s for the cheap arms and 54--79\,s for V2 and V3; monitor state is $O(1)$.
+\section{Exact oracle}\label{sec:app-oracle}
+Known onset, known Bernoulli label laws ($p_i=(1+e_i/\rho)/(c+1)$), a hard cap $N$, constant delay $d$, and a monitor that spends on the first $N$ post-onset disagreements and applies the exact randomised likelihood-ratio test at level $\alpha$ to the labels revealed by the deadline. At $\rho=0.41$, strong harm: with $N=240$ the oracle's power is 0.903 at every delay up to 200 when $D=1200$; for $D=300$ it is 0.696, 0.666, 0.559, 0.391 at $d=0,25,100,200$; for $D=150$ it is 0.473, 0.429, 0.320, 0.050 (scripts/kdd\_delay\_bounds.py). Delay matters only when the deadline leaves little usable window.
+\section{Proof sketches and reproducibility}\label{sec:app-proofs}
+\textbf{Validity.} If $q_t>0$ then $\E[V_t\mid\mathcal{H}_{t-1},A_t,C_t,P_t]=C_t-\eps$ because $Q_t$ is a function of $U_t$ and the $\mathcal{H}_{t-1}$-measurable $q_t$. Since $C_t\ge-c$, $V_t/B_t\ge-1$, so $1+\lambda_tV_t/B_t\ge1-\lambda_{\max}>0$ and the conditional mean is at most one under the null. Under (ND) and (LCI) the information at the time a factor is applied adds only free-process and delay information that is independent of $Y_t$, so the conditional mean given the information available at application is unchanged; mixtures and Ville's inequality finish. Outcome-dependent delays make the revealed set selected by outcome, which breaks the argument.\\
+\textbf{Delay-adjusted bound.} Order the observation record by clock; (ND) and (LCI) make the likelihood ratio factorise over revealed labels, data processing for the alarm indicator and monotonicity of $\mathrm{kl}$ give $\mathrm{kl}(1-\beta,\alpha)\le\mathrm{KL}$, and the chain rule leaves at most $\kappa$ per revealed harmful-window label. \textbf{Frontier.} Apply the bound at each onset with $N_{\mathrm{rev}}\le$ purchases in $[\tau,\tau+D-d]$, use equality of oblivious purchase laws under null and alternative, and sum over disjoint windows.\\
+\textbf{Rationing.} If $\E[A_tP_t\mid\text{past}]\le d_{\max}$ and $q_t=\min(1,a_t/d_{\max})$ with $a_t=R_t/(n-t+1)$, then $\E[R_t]\ge B(n-t+1)/n$; only this expectation is guaranteed (33\% of paths still exhausted the cap at a valid demand ceiling).\\
+\textbf{Reserve necessity.} Labels before $\tau$ have the same law under both hypotheses, so $\E_1[S(\tau)]=\E_0[S(\tau)]$; with a pathwise cap $\E_1[N_I]\le N_{\max}-\E_0[S(\tau)]$; combine with the information bound.\\
+\textbf{Protocols and artefacts.} Protocols (docs/kdd\_*\_protocol.md) were committed before each run; the confirmatory seed blocks are disjoint (ablation 83.0M, calibration 84.0M, real-data replay 85.0M; earlier blocks 70.0M--80.0M). Raw outputs are archived in artifacts/kdd\_raw. 58 unit tests check budget caps, past-only rates, pending-label bookkeeping, reveal-order equivalence with constant delay, oracle-field absence, seed-block disjointness and exact one-step martingale enumeration.
+\end{document}

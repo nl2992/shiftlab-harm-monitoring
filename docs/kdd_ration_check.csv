@@ -1,0 +1,17 @@
+scenario,dmax,assumption,t,meanR,se,plan,exh,ok
+benign_burst,0.1,violated,600,192.24,0.205,180.1,1.0,True
+benign_burst,0.1,violated,1200,144.046,0.292,120.1,1.0,True
+benign_burst,0.1,violated,1800,8.607,0.089,60.1,1.0,False
+benign_burst,0.1,violated,2300,0.004,0.002,10.1,1.0,False
+benign_burst,0.5,holds,600,229.32,0.099,180.1,0.327,True
+benign_burst,0.5,holds,1200,215.005,0.147,120.1,0.327,True
+benign_burst,0.5,holds,1800,121.47,0.234,60.1,0.327,True
+benign_burst,0.5,holds,2300,28.08,0.145,10.1,0.327,True
+stable_null,0.1,holds,600,192.027,0.212,180.1,0.0,True
+stable_null,0.1,holds,1200,144.005,0.301,120.1,0.0,True
+stable_null,0.1,holds,1800,96.003,0.373,60.1,0.0,True
+stable_null,0.1,holds,2300,56.021,0.421,10.1,0.0,True
+stable_null,0.5,holds,600,229.106,0.103,180.1,0.0,True
+stable_null,0.5,holds,1200,214.724,0.153,120.1,0.0,True
+stable_null,0.5,holds,1800,192.189,0.193,60.1,0.0,True
+stable_null,0.5,holds,2300,156.057,0.258,10.1,0.0,True

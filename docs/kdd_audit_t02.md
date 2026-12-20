@@ -1,0 +1,9 @@
+# T02: bookkeeping audit (tracker 3, 2026-12-20)
+Result: zero discrepancies, leakage or budget violations. Evidence: scripts/audit_kdd_raw.py, raw output docs/kdd_audit_t02_raw.txt.
+- Regeneration: every arm and all five columns of the Pareto table in docs/kdd_delay2_results.md (detection, benign exhaustion, spend, pending at stop, censored median lag) are reproduced from artifacts/kdd_raw/ablate_confirm.csv.gz (374,400 rows): 9/9 arms MATCH, 0 mismatches.
+- Budget: 0 violations in the Phase 2 confirmatory (374,400 rows), Phase 2 screen (120,000), drain sensitivity (36,000), delay validity (210,000) and real-data replay (58,719) archives; max spent_frac = 1.000000 on capped arms.
+- Pending/released: pending <= requested and pending >= 0 in every row. Purchased labels are processed after exhaustion (drain=True, tested in test_pending_bookkeeping_and_drain). Labels whose reveal clock falls after the horizon are never applied and are counted in n_pending at the end (reported as "pending at stop").
+- Three times kept apart: Result carries t_exhaust (budget exhaustion), the alarm index, and t_final_reveal (last applied label). The first two can precede the third; no result uses them interchangeably.
+- Identical information: all arms of a replicate share the same stream (arrivals, disagreements, prices, costs), the same coin sequence, and the same delay vector; arms differ only in their acquisition rule q_t. Paired differences are therefore over identical replicates (no replicate is missing an arm: 0 incomplete groups).
+- Null cells: stable_null has no onset, detections = 0 by construction and false alarms = 0 of 43,200 arm-paths.
+- Stated limits: the audit regenerates from the archived per-path outputs; it does not independently re-simulate. Delays are imposed constants in this archive; the reveal-order caveat of T01 is relevant only to the random-delay experiments (Phase 4), where the empirical calibration stands.

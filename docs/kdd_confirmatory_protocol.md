@@ -1,0 +1,8 @@
+# Confirmatory run (C1/C2): frozen before opening seeds 73000000-73099999
+
+Status of claims. R5 recorded that no candidate beats the strongest comparators on validation, so the primary gate is expected to FAIL; this run exists to report that outcome on untouched seeds, not to tune anything. No arm below is modified after this commit.
+Candidate (frozen, best validated member of the ladder): V2 `v2|k=3.0|up=1.5|dn=0.5|lam=0.0|h=0.05|b=0.002` @sr. Also run, as pre-registered descriptive arms: V1-best (f=0.2,k=2,ev=1,fb=1.0)@sr, V3-best (d=0.2,fc=slow,k=2.0)@sr, de_cusum@mix (h=.05,b=.001,boost 1.5), de_cusum@sr (h=.05,b=.002,boost 1.5), fixed_reserve@sr (f=.5, rel .6), paced_gate@sr, paced_gate@mix, fixed_gate@mix, uniform_ht@mix, full_feedback@mix (uncapped reference).
+Cells: families A,B x scenarios {harmful_burst (strong), silent_deterioration (strong), transient_harmful_burst (strong), benign_burst, stable_null} x r in {0.05, 0.10, 0.20}; rho1 = 0.41, onset 50%; 300 paired reps per cell; seed = 73000000 + 1000*cell + rep.
+Primary gate C1 (candidate V2 vs the validation-selected strongest comparator de_cusum@mix, pooled over harmful_burst cells): (a) detection +10 pp with paired 95% bootstrap lower bound > 0, OR censored delay 1.5x faster at comparable detection and spend; (b) coverage >= 90% in harmful_burst cells; (c) 0 hard-budget violations in all arms. All three needed.
+Secondary gate C2: detection not lower than the comparator's by more than 3 pp in silent_deterioration and transient_harmful_burst cells (lower 95% bound of V2 minus comparator > -0.03).
+Outcome rules: failing C1 is reported as failed; no re-run, no post-hoc arm tuning. Descriptive regime map for every arm is reported regardless.

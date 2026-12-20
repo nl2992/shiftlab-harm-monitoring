@@ -33,21 +33,21 @@ Table~\ref{tab:eia} reports detection over $200$ query replicates per cell, and 
 
 \begin{table}[t]
 \centering
-\caption{EIA injected harm over the ten cells with detectable harm: cells at detection $1.00$, or the range of detection, by budget.}
+\caption{EIA injected harm over the ten cells with detectable harm, by budget. ``$k/10$'' means detection $1.00$ in $k$ of the ten cells, and ``$2/10$ detect'' means any detection in two cells; other entries give the range or maximum of detection rates across the ten cells.}
 \label{tab:eia}
 \begin{tabular}{lcccc}
 \toprule
 Arm & $r=0.02$ & $r=0.05$ & $r=0.10$ & $r=0.20$ \\
 \midrule
-gated HT, fixed & 2 of 10 & 10 & 10 & 10 \\
-gated HT, paced & $\le0.33$ everywhere & $0.00$--$1.00$ & 9 & 10 \\
-gated empirical Bernstein, paced & 0 & $\le0.44$ & $0.00$--$1.00$ & 6 \\
+gated HT, fixed & $2/10$ detect & $10/10$ & $10/10$ & $10/10$ \\
+gated HT, paced & $\le0.33$ & $0.00$--$1.00$ & $9/10$ & $10/10$ \\
+gated empirical Bernstein, paced & $0.00$ & $\le0.44$ & $0.00$--$1.00$ & $6/10$ \\
 ungated HT & $0.00$--$0.48$ & $0.00$--$1.00$ & $0.02$--$1.00$ & $0.06$--$1.00$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-From a $5\%$ budget upward, fixed gating matches the full-feedback median delay in all ten cells (for example $1{,}232$ hours for both on CISO-2026 with a $50\%$ onset), using $338$ to $701$ labels.
+From a $5\%$ budget upward, fixed gating, which on these paths labels every disagreement ($q_D=1$), matches the full-feedback median delay in all ten cells (for example $1{,}232$ hours for both on CISO-2026 with a $50\%$ onset), using $338$ to $701$ labels.
 At $r=0.05$ ungated HT is slower in that cell ($1{,}884$ hours), and at $r=0.20$ on ERCO-2026 with a $75\%$ onset it detects $6\%$ of replicates while every gated HT arm detects all of them.
 At $r=0.02$ the reserve of about $140$--$170$ labels runs out before the summer harm, which explains the low fixed-gating detection in that column.
 
@@ -55,3 +55,21 @@ At $r=0.02$ the reserve of about $140$--$170$ labels runs out before the summer 
 After onset, injected disagreements rise from about $0.1\%$ to $6$--$15\%$ of events. The past-only $200$-event pacer then pushes $q$ toward its $0.10$ floor, and the bound $5/q+\varepsilon$ grows with it.
 Paced gating is slower than fixed gating on these paths and the empirical-Bernstein engine is slowest, the same ordering as the synthetic intervention sweep of Section~\ref{sec:pacing}.
 A pacing floor and window are therefore design choices to register in any prospective deployment.
+
+\paragraph{Provenance and a prospective window.}
+The registered archive snapshot (retrieved 2026-10-20) is not on the machine used here. The stream set we rebuilt came from a snapshot retrieved 2026-12-13, and its manifest records that it is not the registered one; its disagreement counts (CISO-2026: $150$) match those of the registered results, but its stream hash differs from the one recorded at the freeze, so we cannot show that the registered results used identical streams. The prospective extension reproduces the December-13 streams exactly for all pre-cutoff events.
+The $53$ days after the freeze contained $1{,}283$ (CISO) and $1{,}332$ (ERCO) hourly events and \emph{no} natural disagreements. The registered null, the unmodified analysis and the injected-harm control all returned zero alarms, and the injection changed only $6$ actions in ERCO and none in CISO.
+These analyses are therefore vacuous: they cannot test calibration or power, and we draw no prospective conclusion.
+
+\section{An external domain: sensor drift}\label{sec:gas}
+We used the Gas Sensor Array Drift data ($13{,}910$ readings, ten chronological batches, six gases; file order within a batch is assumed to be time order). For each gas, the deployed policy is a logistic regression frozen on batches $1$--$2$, the reference is the same model refit on all earlier batches at each batch start, and costs are imposed (missed gas $5$, false alarm $1$).
+The protocol was frozen before any monitor ran (seeds $69000000$--$69000199$; null $69100000$--$69100999$).
+Calibration held: $0$ false alarms in $1{,}000$ sign-flipped replicates in each of $24$ cells, although this null is weak because its mean cost is far below $\epsilon$. Where full feedback stayed silent (tasks $2$, $3$, $4$) gated monitoring never alarmed.
+Gated monitoring used $1.1$ to $13.4$ times fewer labels. The detection endpoint \emph{failed}: full feedback alarms in tasks $1$, $5$ and $6$; gating matched it in task $1$, but in task $5$ it detected in $0.0\%$ and $0.5\%$ of replicates at budgets $0.05$ and $0.10$ against $6.5\%$ and $16.5\%$ for uniform labelling, and in task $6$ it detected $9.5\%$ against $100\%$ at $0.05$ and alarmed later than uniform at $0.10$ and $0.20$.
+Disagreement is concentrated in a few batches, so the $200$-event pacing window and the $5/q+\epsilon$ support bound plausibly hurt, but we did not test this and did not retune. On real drifting data, gating is a label saver with control of false alarms, not a reliable detection improvement.
+
+\paragraph{A second external domain: network flows.}
+We repeated the design on UNSW-NB15 ($2{,}540{,}047$ raw flows; every $100$th flow after the first $200{,}000$, giving $23{,}401$ events) with five imposed-cost tasks, a frozen logistic regression and a block-refit reference (seeds $70000000$--$70000099$; null $70100000$--$70100399$).
+Disagreement is only $0.3$--$1.1\%$ of events, and full feedback never alarmed in any task, so the detection endpoint is vacuous: this study cannot show that gating detects harm on intrusion data.
+Calibration held ($0$ false alarms in $400$ replicates in each of $20$ cells, a weak null) and gated monitoring used about $5$ to $60$ times fewer labels.
+
