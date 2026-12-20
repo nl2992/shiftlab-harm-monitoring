@@ -286,6 +286,36 @@ class DELinearPace(DECuSumStyle):
         super().observe(disagree, price, queried, ctx)
 
 
+class DELinearPaceAccel(DELinearPace):
+    """Horizon-paced pausing with evidence-triggered acceleration (docs/kdd_accel_protocol.md).
+
+    While ON, if the mean normalised increment over the last `win` events exceeds `thr` (past-only), the
+    pacing rate is multiplied by `mult` (clipped to 1). Otherwise identical to DELinearPace.
+    """
+
+    name = "de_linpace_accel"
+
+    def __init__(self, win: int = 100, thr: float = 0.05, mult: float = 4.0, **kw):
+        super().__init__(**kw)
+        self.aw, self.thr, self.mult = win, thr, mult
+
+    def reset(self, val_disagree, val_price, target, n, budget):
+        super().reset(val_disagree, val_price, target, n, budget)
+        self.rw = deque([0.0] * self.aw, maxlen=self.aw)
+        self.rsum = 0.0
+
+    def rate(self, ctx):
+        q = super().rate(ctx)
+        if q > 0.0 and self.rsum / self.aw > self.thr:
+            q = min(1.0, q * self.mult)
+        return q
+
+    def observe(self, disagree, price, queried, ctx):
+        self.rsum += ctx.last_r - self.rw[0]
+        self.rw.append(ctx.last_r)
+        super().observe(disagree, price, queried, ctx)
+
+
 class DEReserve(DECuSumStyle):
     """T11 baseline: DE-CuSum ON/OFF with a protected calendar reserve (fraction f of the budget untouchable until release_frac of the horizon)."""
 
