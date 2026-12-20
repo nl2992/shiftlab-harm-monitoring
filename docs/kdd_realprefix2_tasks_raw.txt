@@ -1,0 +1,16 @@
+per-task means (informative; delays 25/100, budgets 5/10%): hpp detection, de_cusum detection, difference, remaining-budget difference
+c5b  covertype:CLS1   hpp 1.000 de 1.000 diff +0.000 [+0.000,+0.000] rem +0.392
+c5b  covertype:CLS2   hpp 1.000 de 0.750 diff +0.250 [+0.181,+0.319] rem +0.393
+c5b  electricity:DOWN hpp 1.000 de 1.000 diff +0.000 [+0.000,+0.000] rem +0.392
+c5b  electricity:UP   hpp 0.056 de 0.963 diff -0.906 [-0.950,-0.856] rem +0.393
+eia  eia:MIDA         hpp 1.000 de 0.769 diff +0.231 [+0.169,+0.300] rem +0.389
+eia  eia:MIDW         hpp 0.994 de 0.988 diff +0.006 [-0.013,+0.025] rem +0.390
+eia  eia:MISO         hpp 1.000 de 0.750 diff +0.250 [+0.181,+0.325] rem +0.387
+eia  eia:PJM          hpp 1.000 de 0.750 diff +0.250 [+0.188,+0.312] rem +0.389
+eia  eia:TEX          hpp 0.994 de 1.000 diff -0.006 [-0.019,+0.000] rem +0.388
+eia  eia:US48         hpp 0.000 de 0.000 diff +0.000 [+0.000,+0.000] rem +0.390
+gas  1                hpp 1.000 de 1.000 diff +0.000 [+0.000,+0.000] rem +0.386
+gas  2                hpp 0.000 de 0.000 diff +0.000 [+0.000,+0.000] rem +0.389
+gas  4                hpp 1.000 de 0.750 diff +0.250 [+0.188,+0.319] rem +0.386
+gas  5                hpp 1.000 de 0.969 diff +0.031 [+0.006,+0.062] rem +0.385
+gas  6                hpp 1.000 de 1.000 diff +0.000 [+0.000,+0.000] rem +0.386
