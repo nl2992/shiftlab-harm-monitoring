@@ -1,0 +1,15 @@
+## T06 latency (harmful_burst, strong, delays 25/100/200, budgets 10/20 pct, pooled over onsets; n paired paths = 7200)
+RMST (censored mean lag, events) de 899, v2 966; V2-de +66.9 [+60.6,+73.5]
+median censored lag: de 712, v2 860 (+20.8%)
+detected within  150 events: de 0.000 v2 0.000  V2-de -0.0001 [-0.0004,+0.0000]
+detected within  300 events: de 0.009 v2 0.009  V2-de +0.0001 [-0.0017,+0.0019]
+detected within  600 events: de 0.160 v2 0.113  V2-de -0.0465 [-0.0524,-0.0406]
+detected within 1200 events: de 0.424 v2 0.360  V2-de -0.0642 [-0.0726,-0.0560]
+Cumulative undetected harm exposure = censored lag here (harm persists from onset), so RMST is also the exposure measure; lower is better.
+
+By delay (RMST V2-de, detection V2-de):
+  delay  25: RMST +80.4 [+67.4,+93.8]   detection +0.0088 [-0.0071,+0.0246]
+  delay 100: RMST +65.3 [+55.1,+76.2]   detection -0.0071 [-0.0208,+0.0067]
+  delay 200: RMST +55.0 [+46.0,+63.9]   detection -0.0146 [-0.0271,-0.0021]
+
+False alarms (stable_null, all cells): de 0/4800, v2 0/4800  -> detection compared at equal (zero observed) false-alarm control

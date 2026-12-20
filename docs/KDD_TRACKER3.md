@@ -10,7 +10,7 @@ Existing numbers (Phase 2 confirmatory, docs/kdd_delay2_results.md): detection d
 ## Phase 1 confirm positive result
 - [~] T04 detection non-inferiority: IN PROGRESS, run frozen (docs/kdd_noninf_protocol.md, seeds 86,000,000, margin 0.03, panels A and C). Gate: LCB of V2-de > -0.03.
 - [~] T05 exhaustion: same run; gate: V2 no worse than de (upper bound < +0.03); report reduction, remaining budget through the horizon (add time series).
-- [ ] T06 latency: restricted mean detection time, deadline-specific detection, cumulative undetected loss, detection at matched false-alarm control. No strict-Pareto claim if lag worsens (observed +20.8% median).
+- [x] T06 DONE (docs/kdd_latency_results.md: V2 RMST +67 events [+61,+74], deadline detection within 600/1200 events -4.7/-6.4 pp: timeliness NEGATIVE; no strict-Pareto claim) latency: restricted mean detection time, deadline-specific detection, cumulative undetected loss, detection at matched false-alarm control. No strict-Pareto claim if lag worsens (observed +20.8% median).
 - [ ] Decision Gate 1 (record outcome).
 ## Phase 2 downstream detection
 - [ ] T07 multi-episode benchmark (benign->harmful, harmful->recovery->harmful, repeated benign->persistent, silent deterioration after benign); reuse existing scenarios as development data, freeze a separate confirmatory panel.
@@ -44,3 +44,4 @@ T04+T05 pass -> T07-T10 downstream; benefit -> method paper, none -> resource-ef
 - 2026-12-20: T01 done: proof boundary stated (needs LCI + propensity non-leak), counterexample test, prefix fallback + test (59 monitor tests pass).
 - 2026-12-20: T02 done: principal Phase 2 table regenerated from raw with 0 mismatches; 0 budget violations in all archives.
 - 2026-12-20: T03 done: protocol 3 frozen before any multi-episode run (H-M1..M5, seeds 88,000,000); new scenarios repeated_benign_then_harm and benign_then_silent.
+- 2026-12-20: T06 done: V2 detects later than DE-CuSum at equal end-of-horizon detection (RMST +67 events). Negative recorded; paper must state the trade-off.
