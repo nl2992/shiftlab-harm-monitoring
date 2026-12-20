@@ -20,7 +20,7 @@ Direction (third external review, 7.2/10): stop the open-ended algorithm search.
 - [ ] U12 Horizon misspecification (n_hat/n in 0.5..2) and random delays (geometric, bursty, heterogeneous, outcome-dependent); hpp boundary-null calibration under chronological processing.
 - [ ] U13 hpp engineering cost: events per second, memory with pending labels, accelerated vs original overhead, 1M-event latency.
 ## Theory and paper
-- [ ] U14 Two-episode price-of-preservation result: a stylised early-versus-late detection bound; prove what is tractable (label-oblivious or two-stage) and state its scope.
+- [x] U14 DONE (docs/kdd_frontier_theory.md: label-oblivious two-episode frontier, 480 labels for both at 0.9; adaptive case stated as scope) Two-episode price-of-preservation result: a stylised early-versus-late detection bound; prove what is tractable (label-oblivious or two-stage) and state its scope.
 - [x] U15 DONE (docs/kdd_overlap_audit2.md; related-work sentence added) Manuscript-level overlap audit with sibling submissions (Harm Budget, Settled-Decision Label Acquisition, RB-DP).
 - [ ] U16 Manuscript consolidation: single method, single mechanism; electricity UP expanded; V1-V4 to appendix; regenerate figures from archives; update docs/kdd_final_audit.md; merge branch via PR when the loop completes.
 
