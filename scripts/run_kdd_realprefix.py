@@ -37,9 +37,15 @@ def work(a):
 if __name__ == "__main__":
     T = RD.tasks()
     jobs = [(ds, t, i, rep, False, v) for ds, t, i in T for rep in range(50) for v in VARIANTS] + [(ds, t, i, rep, True, v) for ds, t, i in T for rep in range(20) for v in VARIANTS]
-    print(len(T), "tasks", len(jobs), "jobs", flush=True); first = True; n = 0
+    import os
+    out = sys.argv[1]; first = True; n = 0
+    if os.path.exists(out) and os.path.getsize(out) > 0:  # resume: skip jobs whose rows are already on disk
+        done = pd.read_csv(out, usecols=["ds", "task", "null", "variant", "rep"]).drop_duplicates()
+        seen = set(zip(done.ds, done.task.astype(str), done.null, done.variant, done.rep)); first = False
+        jobs = [j for j in jobs if (j[0], str(j[1]), int(j[4]), j[5], j[3]) not in seen]
+    print(len(T), "tasks", len(jobs), "jobs to run", flush=True)
     with Pool(int(sys.argv[2]) if len(sys.argv) > 2 else 8) as p:
         for k, ch in enumerate(p.imap_unordered(work, jobs, chunksize=4)):
-            pd.DataFrame(ch).to_csv(sys.argv[1], mode="w" if first else "a", header=first, index=False); first = False; n += len(ch)
+            pd.DataFrame(ch).to_csv(out, mode="w" if first else "a", header=first, index=False); first = False; n += len(ch)
             if k % 50 == 0: print(f"job {k}/{len(jobs)} rows {n}", flush=True)
     print("DONE", n, flush=True)
