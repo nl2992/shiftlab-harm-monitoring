@@ -104,6 +104,15 @@ def schedule(spec: StreamSpec) -> tuple[np.ndarray, np.ndarray]:
         rho[w] = spec.rho1
         rho[after] = spec.rho1
         e[after] = hi
+    elif s == "repeated_benign_then_harm":  # tracker 3 T07: three 200-event benign bursts, then a persistent harmful burst
+        for k in range(3):
+            a = int((0.1 + 0.15 * k) * n)
+            rho[(t >= a) & (t < min(a + 200, t0))] = spec.rho1
+        rho[after] = spec.rho1
+        e[after] = hi
+    elif s == "benign_then_silent":  # tracker 3 T07: a benign disagreement burst, then excess harm with NO disagreement change
+        rho[(t >= int(0.2 * n)) & (t < t0)] = spec.rho1
+        e[after] = hi
     elif s == "harm_recover_harm":  # R1 Exp C: harmful burst, recovery, second harmful burst
         d = spec.duration
         w1 = after & (t < t0 + d)

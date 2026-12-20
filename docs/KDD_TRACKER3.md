@@ -6,7 +6,7 @@ Existing numbers (Phase 2 confirmatory, docs/kdd_delay2_results.md): detection d
 ## Phase 0 correctness
 - [x] T01 DONE (docs/kdd_reveal_order.md; prefix-order fallback in run_monitor(order="prefix"); counterexample shows reveal-order inflation, event order does not; reveal-order validity for engines remains empirical) reveal-order validity: define acquisition/observation/reveal filtrations, counterexamples (disagreement- and tariff-dependent delays), chronological-prefix fallback; proof or stated boundary. Gate: rigorous statement plus counterexample tests; where a proof fails, say so.
 - [x] T02 DONE (docs/kdd_audit_t02.md: 9/9 arms reproduced from raw, 0 violations in 5 archives) bookkeeping audit: drain, post-horizon labels, identical information across arms, three times separated, regenerate principal results from raw archives. Gate: zero discrepancies.
-- [ ] T03 freeze protocol 3 (hypotheses, seed blocks, margins, tuning budgets, inclusion/exclusion rules) before any T07+ confirmatory run.
+- [x] T03 DONE (docs/kdd_protocol3.md, scripts/run_kdd_multiep.py, new scenarios in burst.py; confirmatory seeds 88,000,000) freeze protocol 3 (hypotheses, seed blocks, margins, tuning budgets, inclusion/exclusion rules) before any T07+ confirmatory run.
 ## Phase 1 confirm positive result
 - [~] T04 detection non-inferiority: IN PROGRESS, run frozen (docs/kdd_noninf_protocol.md, seeds 86,000,000, margin 0.03, panels A and C). Gate: LCB of V2-de > -0.03.
 - [~] T05 exhaustion: same run; gate: V2 no worse than de (upper bound < +0.03); report reduction, remaining budget through the horizon (add time series).
@@ -43,3 +43,4 @@ T04+T05 pass -> T07-T10 downstream; benefit -> method paper, none -> resource-ef
 - 2026-12-20: tracker created; T04/T05 run (seeds 86,000,000) restarted after workers were lost (first launch hung with no output); runner now writes per cell.
 - 2026-12-20: T01 done: proof boundary stated (needs LCI + propensity non-leak), counterexample test, prefix fallback + test (59 monitor tests pass).
 - 2026-12-20: T02 done: principal Phase 2 table regenerated from raw with 0 mismatches; 0 budget violations in all archives.
+- 2026-12-20: T03 done: protocol 3 frozen before any multi-episode run (H-M1..M5, seeds 88,000,000); new scenarios repeated_benign_then_harm and benign_then_silent.
