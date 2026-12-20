@@ -4,9 +4,10 @@ df = pd.read_csv(sys.argv[1]); out = []
 def P(s): print(s); out.append(s)
 n, delta = 2400, 0.05
 core = df[(df.family == "A") & (df.harm == "strong") & df.scenario.isin(["benign_then_harm", "repeated_benign_then_harm", "benign_then_silent"]) & df.arm.isin(["v2", "de"])]
+# U04: the probability floor adds q_min * pimax^2 * t0 to the Freedman variance
 def bound(t0, K, B=240.0, pimax=1.0, qmin=0.02):  # B = budget * n (unit prices in family A)
     L = sum(1 / (n - s) for s in range(t0)); piK = np.prod([1 - K / (n - s) for s in range(t0)])
-    return (B * piK - np.sqrt(2 * K * pimax * B * L * np.log(1 / delta)) - (2 / 3) * pimax * np.log(1 / delta) - qmin * pimax * t0) / B
+    return (B * piK - np.sqrt(2 * (K * pimax * B * L + qmin * pimax ** 2 * t0) * np.log(1 / delta)) - (2 / 3) * pimax * np.log(1 / delta) - qmin * pimax * t0) / B
 P("## Proposition 8 vs measured remaining budget at onset (fraction of budget; family A, strong harm)")
 P("onset  delay  budget  arm   mean_rem  q05_rem   bound(K=1)  bound(K=2)  frac_below_bound(K=1)")
 for (o, dl, b, a), g in core.groupby(["onset", "delay", "budget", "arm"]):
