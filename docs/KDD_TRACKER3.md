@@ -54,3 +54,4 @@ T04+T05 pass -> T07-T10 downstream; benefit -> method paper, none -> resource-ef
 - 2026-12-20: T15 marked blocked (candidate dataset no longer hosted). Loop prompt updated: merge authorized by user; PR #3 merged (4e517b0).
 - 2026-12-20: T14/T16 protocol frozen (benign prefix injected before each real stream; budgets 5/10 fixed from the synthetic grid).
 - 2026-12-20: T11-T13 protocol frozen (equal tuning budget, held-out frontier, trigger-free decision rule).
+- 2026-12-20: Figure 1 (resource depletion) built: scripts/make_kdd_fig_depletion.py -> papers/kdd2027/fig_depletion.pdf (200 reps, seeds 89,300,000): remaining budget at harmful onset 0.56 (V2) vs 0.24 (DE-CuSum) in benign_then_harm, strong harm, delay 25, budget 10%.
