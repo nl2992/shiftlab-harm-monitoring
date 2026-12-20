@@ -10,10 +10,10 @@ Writing rule (user, 2026-12-20; the aim is to limit defensiveness and harshness 
 - [x] T02 DONE (docs/kdd_audit_t02.md: 9/9 arms reproduced from raw, 0 violations in 5 archives) bookkeeping audit: drain, post-horizon labels, identical information across arms, three times separated, regenerate principal results from raw archives. Gate: zero discrepancies.
 - [x] T03 DONE (docs/kdd_protocol3.md, scripts/run_kdd_multiep.py, new scenarios in burst.py; confirmatory seeds 88,000,000) freeze protocol 3 (hypotheses, seed blocks, margins, tuning budgets, inclusion/exclusion rules) before any T07+ confirmatory run.
 ## Phase 1 confirm positive result
-- [~] T04 detection non-inferiority: IN PROGRESS, run frozen (docs/kdd_noninf_protocol.md, seeds 86,000,000, margin 0.03, panels A and C). Gate: LCB of V2-de > -0.03.
-- [~] T05 exhaustion: same run; gate: V2 no worse than de (upper bound < +0.03); report reduction, remaining budget through the horizon (add time series).
+- [x] T04 DONE (docs/kdd_noninf_results.md: V2-de +0.0008 [-0.0041,+0.0058] panel A, +0.0142 [+0.0082,+0.0203] panel C; margin 0.03 met) detection non-inferiority: run frozen (docs/kdd_noninf_protocol.md, seeds 86,000,000, margin 0.03, panels A and C). Gate: LCB of V2-de > -0.03.
+- [x] T05 DONE (benign exhaustion -27.7 pp panel A, -33.7 pp panel C, 0 violations; remaining-budget trajectory in protocol 3 as rem_at_onset) exhaustion: same run; gate: V2 no worse than de (upper bound < +0.03); report reduction, remaining budget through the horizon (add time series).
 - [x] T06 DONE (docs/kdd_latency_results.md: V2 trades +67 events mean detection time [+61,+74] for 15 pp lower benign exhaustion) latency: restricted mean detection time, deadline-specific detection, cumulative undetected loss, detection at matched false-alarm control. No strict-Pareto claim if lag worsens (observed +20.8% median).
-- [ ] Decision Gate 1 (record outcome).
+- [x] Decision Gate 1: non-inferiority and preservation both met on two families; proceed to Phase 2 (multi-episode run in progress, seeds 88,000,000).
 ## Phase 2 downstream detection
 - [ ] T07 multi-episode benchmark (benign->harmful, harmful->recovery->harmful, repeated benign->persistent, silent deterioration after benign); reuse existing scenarios as development data, freeze a separate confirmatory panel.
 - [ ] T08 metrics: late-episode detection, remaining budget at harmful onset, cumulative undetected loss, deadline recall, monitoring survival; control false alarms across resets.
@@ -48,3 +48,4 @@ T04+T05 pass -> T07-T10 downstream; benefit -> method paper, none -> resource-ef
 - 2026-12-20: T03 done: protocol 3 frozen before any multi-episode run (H-M1..M5, seeds 88,000,000); new scenarios repeated_benign_then_harm and benign_then_silent.
 - 2026-12-20: T06 done: V2 reaches equal end-of-horizon detection with +67 events mean detection time; framed as a resource/timeliness trade-off, tested downstream in T07-T10.
 - 2026-12-20: installed anti-defensive-writing skill; writing rule added above (applies to T21-T22 and all docs).
+- 2026-12-20: T04/T05 done: all five hypotheses of docs/kdd_noninf_protocol.md met on families A and C (368,000 paths, 0 violations). Decision Gate 1 passed. Multi-episode confirmatory run started (seeds 88,000,000).
