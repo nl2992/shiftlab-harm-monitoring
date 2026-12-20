@@ -26,5 +26,5 @@ Direction (third external review, 7.2/10): stop the open-ended algorithm search.
 
 ## U02 progress (2026-12-20)
 Finding: with `drain=True` the monitor released labels revealed at or after the horizon, so 931 of 51,360 hpp-archive alarms (1.8%) and 1,849 of 121,214 multiep alarms carried an index >= n = 2,400 and counted as detections. Exact correction of the hpp archive (detected and alarm < n): hpp-de late-episode gap family A 0.1056 -> 0.0959 (repeated_benign_then_harm), family C 0.1369 -> 0.1263; first-detection gaps shrink by 1 to 1.7 pp and stay positive. Fixed in `monitor.py` (no release at or after the horizon; test `test_no_alarm_at_or_after_horizon_with_drain` fails before the fix, passes after). Re-runs on the same seeds: protocol 4 (`artifacts/dev/hpp_fixed.csv`, running), then multiep, noninf, baselines_eval, realprefix2, then re-analysis and manuscript numbers.
-- [ ] U02a re-run protocol 4 and re-analyse
+- [x] U02a DONE (corrected hpp-de late detection +0.116 A, +0.104 C; all gates unchanged; manuscript updated)
 - [ ] U02b re-run multiep, noninf, baselines (held-out frontier), realprefix2 and re-analyse; update every manuscript number that moves

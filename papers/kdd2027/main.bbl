@@ -1,0 +1,206 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{15}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[Agarwal et~al\mbox{.}(2014)]%
+        {agarwal2014pacing}
+\bibfield{author}{\bibinfo{person}{Deepak Agarwal}, \bibinfo{person}{Souvik
+  Ghosh}, \bibinfo{person}{Kai Wei}, {and} \bibinfo{person}{Siyu You}.}
+  \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{Budget Pacing for Targeted Online Advertisements at
+  {LinkedIn}}. In \bibinfo{booktitle}{\emph{Proceedings of the 20th ACM SIGKDD
+  International Conference on Knowledge Discovery and Data Mining}}.
+  \bibinfo{publisher}{ACM}, \bibinfo{pages}{1613--1619}.
+\newblock
+
+
+\bibitem[Balachandran(2026)]%
+        {discern}
+\bibfield{author}{\bibinfo{person}{Vishnu~Bindu Balachandran}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Pay Only for Disagreement: Certified No-Regression
+  Verdicts for Model Updates with Matching Label-Complexity Bounds}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2609.17560}}
+  (\bibinfo{year}{2026}).
+\newblock
+
+
+\bibitem[Banerjee and Veeravalli(2012)]%
+        {banerjee2012decusum}
+\bibfield{author}{\bibinfo{person}{Taposh Banerjee} {and}
+  \bibinfo{person}{Venugopal~V. Veeravalli}.} \bibinfo{year}{2012}\natexlab{}.
+\newblock \showarticletitle{Data-efficient quickest change detection with
+  on-off observation control}.
+\newblock \bibinfo{journal}{\emph{Sequential Analysis}} \bibinfo{volume}{31},
+  \bibinfo{number}{1} (\bibinfo{year}{2012}), \bibinfo{pages}{40--77}.
+\newblock
+
+
+\bibitem[Csillag et~al\mbox{.}(2025)]%
+        {csillag2025}
+\bibfield{author}{\bibinfo{person}{Daniel Csillag},
+  \bibinfo{person}{Claudio~Jose Struchiner}, {and}
+  \bibinfo{person}{Guilherme~Tegoni Goedert}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Prediction-Powered E-Values}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 42nd International Conference on
+  Machine Learning}}.
+\newblock
+
+
+\bibitem[Lai(1998)]%
+        {lai1998}
+\bibfield{author}{\bibinfo{person}{Tze~Leung Lai}.}
+  \bibinfo{year}{1998}\natexlab{}.
+\newblock \showarticletitle{Information bounds and quick detection of parameter
+  changes in stochastic systems}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Information Theory}}
+  \bibinfo{volume}{44}, \bibinfo{number}{7} (\bibinfo{year}{1998}),
+  \bibinfo{pages}{2917--2929}.
+\newblock
+
+
+\bibitem[Lorden(1971)]%
+        {lorden1971}
+\bibfield{author}{\bibinfo{person}{Gary Lorden}.}
+  \bibinfo{year}{1971}\natexlab{}.
+\newblock \showarticletitle{Procedures for reacting to a change in
+  distribution}.
+\newblock \bibinfo{journal}{\emph{The Annals of Mathematical Statistics}}
+  \bibinfo{volume}{42}, \bibinfo{number}{6} (\bibinfo{year}{1971}),
+  \bibinfo{pages}{1897--1908}.
+\newblock
+
+
+\bibitem[Moustakides(1986)]%
+        {moustakides1986}
+\bibfield{author}{\bibinfo{person}{George~V. Moustakides}.}
+  \bibinfo{year}{1986}\natexlab{}.
+\newblock \showarticletitle{Optimal stopping times for detecting changes in
+  distributions}.
+\newblock \bibinfo{journal}{\emph{The Annals of Statistics}}
+  \bibinfo{volume}{14}, \bibinfo{number}{4} (\bibinfo{year}{1986}),
+  \bibinfo{pages}{1379--1387}.
+\newblock
+
+
+\bibitem[Page(1954)]%
+        {page1954}
+\bibfield{author}{\bibinfo{person}{E.~S. Page}.}
+  \bibinfo{year}{1954}\natexlab{}.
+\newblock \showarticletitle{Continuous inspection schemes}.
+\newblock \bibinfo{journal}{\emph{Biometrika}} \bibinfo{volume}{41},
+  \bibinfo{number}{1/2} (\bibinfo{year}{1954}), \bibinfo{pages}{100--115}.
+\newblock
+
+
+\bibitem[Podkopaev and Ramdas(2022)]%
+        {podkopaev2022tracking}
+\bibfield{author}{\bibinfo{person}{Aleksandr Podkopaev} {and}
+  \bibinfo{person}{Aaditya Ramdas}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Tracking the risk of a deployed model and detecting
+  harmful distribution shifts}. In \bibinfo{booktitle}{\emph{International
+  Conference on Learning Representations}}.
+\newblock
+
+
+\bibitem[Ramdas et~al\mbox{.}(2023)]%
+        {ramdas2023savi}
+\bibfield{author}{\bibinfo{person}{Aaditya Ramdas}, \bibinfo{person}{Peter
+  Gr{\"u}nwald}, \bibinfo{person}{Vladimir Vovk}, {and} \bibinfo{person}{Glenn
+  Shafer}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Game-Theoretic Statistics and Safe Anytime-Valid
+  Inference}.
+\newblock \bibinfo{journal}{\emph{Statist. Sci.}} \bibinfo{volume}{38},
+  \bibinfo{number}{4} (\bibinfo{year}{2023}), \bibinfo{pages}{576--601}.
+\newblock
+
+
+\bibitem[Tartakovsky et~al\mbox{.}(2014)]%
+        {tartakovsky2014}
+\bibfield{author}{\bibinfo{person}{Alexander Tartakovsky},
+  \bibinfo{person}{Igor Nikiforov}, {and} \bibinfo{person}{Michele
+  Basseville}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{Sequential Analysis: Hypothesis Testing and
+  Changepoint Detection}}.
+\newblock \bibinfo{publisher}{Chapman and Hall/CRC}.
+\newblock
+
+
+\bibitem[Ville(1939)]%
+        {ville1939}
+\bibfield{author}{\bibinfo{person}{Jean Ville}.}
+  \bibinfo{year}{1939}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{{\'E}tude critique de la notion de
+  collectif}}.
+\newblock \bibinfo{publisher}{Gauthier-Villars}.
+\newblock
+
+
+\bibitem[Waudby-Smith and Ramdas(2024)]%
+        {waudbysmith2024}
+\bibfield{author}{\bibinfo{person}{Ian Waudby-Smith} {and}
+  \bibinfo{person}{Aaditya Ramdas}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Estimating means of bounded random variables by
+  betting}.
+\newblock \bibinfo{journal}{\emph{Journal of the Royal Statistical Society:
+  Series B}} \bibinfo{volume}{86}, \bibinfo{number}{1} (\bibinfo{year}{2024}),
+  \bibinfo{pages}{1--27}.
+\newblock
+
+
+\bibitem[Xu et~al\mbox{.}(2024)]%
+        {xu2024active}
+\bibfield{author}{\bibinfo{person}{Ziyu Xu}, \bibinfo{person}{Nikos
+  Karampatziakis}, {and} \bibinfo{person}{Paul Mineiro}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Active, anytime-valid risk controlling prediction
+  sets}. In \bibinfo{booktitle}{\emph{Advances in Neural Information Processing
+  Systems}}.
+\newblock
+
+
+\bibitem[Zrnic and Cand{\`e}s(2024)]%
+        {zrnic2024active}
+\bibfield{author}{\bibinfo{person}{Tijana Zrnic} {and}
+  \bibinfo{person}{Emmanuel~J. Cand{\`e}s}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Active statistical inference}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 41st International Conference on
+  Machine Learning}}.
+\newblock
+
+
+\end{thebibliography}

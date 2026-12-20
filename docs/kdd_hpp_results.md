@@ -1,3 +1,18 @@
+# Correction (U02, 2026-12-20): protocol 4 re-run with labels at or after the horizon excluded
+The first run released purchased labels that were revealed at or after the horizon (`drain`), so 1.8% of hpp-archive alarms had index >= 2,400 and counted as detections. The corrected run uses the same streams and seeds (89.4M); `artifacts/kdd_raw/hpp.csv.gz` and `docs/kdd_hpp_raw.txt` hold the corrected data and analysis. 0 budget violations, 0 alarms at or after the horizon.
+
+| hypothesis (hpp minus de) | family A | family C |
+|---|---|---|
+| H-S1 late-episode detection | +0.116 [+0.105, +0.128] | +0.104 [+0.090, +0.118] |
+| H-S2 single-episode detection | +0.042 [+0.025, +0.059] | +0.019 [-0.003, +0.042] |
+| H-S3 benign exhaustion (10%) | -0.411 [-0.436, -0.387] | -0.449 [-0.483, -0.414] |
+| H-S4 first-episode detection | -0.009 [-0.018, +0.000] | -0.023 [-0.037, -0.008] |
+| remaining budget at onset | +0.192 [+0.187, +0.198] | +0.198 [+0.190, +0.206] |
+| detection time, harmful burst (events) | +34.2 | +65.0 |
+hpp minus V2 late detection +0.081 (A) / +0.046 (C); hpp minus tuned DE +0.174 / +0.123. Every frozen gate gives the same verdict as before. Pre-onset false alarms for hpp: 0/9,600 (A), 0/4,800 (C); stable null 0/1,600 and 0/800.
+
+The sections below are the first version, kept for the record.
+
 # Protocol 4 results: horizon-paced pausing (hpp) on fresh seeds (2026-12-20)
 Protocol: docs/kdd_protocol4.md (frozen before the run). Seeds 89,400,000+. 5 arms over 240 cells (family A 200 reps, family C 100 reps), SR engine, hard cap, drain. Data: artifacts/kdd_raw/hpp.csv.gz. Scripts: scripts/run_kdd_hpp.py, analyze_kdd_hpp.py.
 
