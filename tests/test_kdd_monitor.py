@@ -231,3 +231,13 @@ def test_prefix_order_equals_reveal_order_for_constant_and_is_monotone():
     rng = np.random.default_rng(0); d2 = rng.geometric(1 / 40, n)
     r = run_monitor(st, mk(), 0.1, engine="sr", delays=d2, drain=True, order="prefix")
     assert r.spent <= r.budget + 1e-9
+
+
+def test_t11_baselines_respect_hard_budget_and_run():
+    import numpy as np
+    from shiftlab.kdd.burst import StreamSpec, make_stream
+    from shiftlab.kdd.monitor import run_monitor, DELinearPace, DEReserve, DEPendCap
+    st = make_stream(StreamSpec("benign_then_harm", family="A", harm="strong"), 11)
+    for pol in (DELinearPace(h=0.05, b=0.002, on_boost=1.5), DEReserve(h=0.05, b=0.002, on_boost=1.5), DEPendCap(max_pending=25, h=0.05, b=0.002, on_boost=1.5)):
+        r = run_monitor(st, pol, 0.1, engine="sr", delay=100, drain=True)
+        assert r.spent <= r.budget + 1e-9 and r.n_pending >= 0
