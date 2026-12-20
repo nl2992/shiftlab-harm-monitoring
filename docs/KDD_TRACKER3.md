@@ -4,7 +4,7 @@ Gates are deliberately modest and data-grounded (user instruction, repeated): we
 Existing numbers (Phase 2 confirmatory, docs/kdd_delay2_results.md): detection de .469 / v2 .465; benign exhaustion .253 / .104; censored median lag 712 / 860.
 
 ## Phase 0 correctness
-- [ ] T01 reveal-order validity: define acquisition/observation/reveal filtrations, counterexamples (disagreement- and tariff-dependent delays), chronological-prefix fallback; proof or stated boundary. Gate: rigorous statement plus counterexample tests; where a proof fails, say so.
+- [x] T01 DONE (docs/kdd_reveal_order.md; prefix-order fallback in run_monitor(order="prefix"); counterexample shows reveal-order inflation, event order does not; reveal-order validity for engines remains empirical) reveal-order validity: define acquisition/observation/reveal filtrations, counterexamples (disagreement- and tariff-dependent delays), chronological-prefix fallback; proof or stated boundary. Gate: rigorous statement plus counterexample tests; where a proof fails, say so.
 - [ ] T02 bookkeeping audit: drain, post-horizon labels, identical information across arms, three times separated, regenerate principal results from raw archives. Gate: zero discrepancies.
 - [ ] T03 freeze protocol 3 (hypotheses, seed blocks, margins, tuning budgets, inclusion/exclusion rules) before any T07+ confirmatory run.
 ## Phase 1 confirm positive result
@@ -41,3 +41,4 @@ T04+T05 pass -> T07-T10 downstream; benefit -> method paper, none -> resource-ef
 
 ## Log
 - 2026-12-20: tracker created; T04/T05 run (seeds 86,000,000) restarted after workers were lost (first launch hung with no output); runner now writes per cell.
+- 2026-12-20: T01 done: proof boundary stated (needs LCI + propensity non-leak), counterexample test, prefix fallback + test (59 monitor tests pass).
