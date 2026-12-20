@@ -6,7 +6,7 @@ def P(s): print(s); out.append(s)
 P(f"rows {len(df)}; budget violations {int(df.viol.sum())}; pre-onset alarms {int(df.pre_alarm.sum())}")
 keys = ["budget", "demand", "duration", "delay"]
 g = df.groupby(keys + ["arm"]).agg(det=("detected", "mean"), exh_pre=("exh_pre", "mean"), rem=("rem_at_onset", "mean")).reset_index()
-w = g.pivot_table(index=keys, columns="arm", values=["det", "exh_pre", "rem"]); w.columns = [f"{a}_{b}" for a, b in w.columns]; w = w.reset_index()
+w = g.pivot_table(index=keys, columns="arm", values=["det", "exh_pre", "rem"]); w.columns = [f"{b}_{a}" if b else a for a, b in w.columns]; w = w.reset_index()
 def label(r):
     if max(r.de_det, r.hpp_det, r.hpp_accel_det, r.fixed_reserve_det) < 0.05: return "unresolvable"
     gain = r.hpp_det - r.de_det
