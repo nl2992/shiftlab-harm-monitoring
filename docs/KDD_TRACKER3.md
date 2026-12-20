@@ -33,10 +33,10 @@ Writing rule (user, 2026-12-20; the aim is to limit defensiveness and harshness 
 - [x] T19 DONE (docs/kdd_theory.md T9: greedy second-episode power <= alpha after a burst with mass >= N_max; paced holds >= 62 labels (oracle power 0.46) at t0 in the stated instance; immediate-episode price 0.90 -> 0.68 oracle power stated) separation result (immediate-power-optimal policy depletes budget; preserving policy wins later) if provable.
 - [x] T20 DONE (docs/kdd_theory_emp.md: V2 above the Proposition 8 bound in all family-A cells; advantage tracks scarcity, correlation +0.74) theory-to-empirics (delay, disagreement frequency, scarcity, number of benign episodes, horizon).
 ## Phase 6 manuscript
-- [ ] T21 rewrite around one contribution (title conditional on T10).
-- [ ] T22 rebuild figures 1-5.
-- [ ] T23 three-perspective reviewer audit.
-- [ ] T24 reproducibility and submission audit.
+- [x] T21 DONE (papers/kdd2027/main.tex rewritten around budget preservation; title 'Preserving Audit Capacity for Sequential Model Regression Detection under Delayed Feedback'; 7 pages, clean compile; anti-defensive style). Review in T23.
+- [x] T22 DONE (Fig. 1 depletion, frontier, HPP by delay, real-stream panel; validity under delay in Table 1 and ceiling figure kept in appendix; scripts/make_kdd_figures3.py regenerates from artifacts/kdd_raw).
+- [x] T23 DONE (docs/kdd_reviewer_audit.md: three-perspective audit; edits applied to main.tex: validity wording, budget-pacing related work with verified citation, family-C first-episode interval, free-parameter sentence).
+- [x] T24 DONE (docs/kdd_final_audit.md: 259 tests pass; all analyses reproduce from artifacts/kdd_raw; 0 violations; anonymity and format checked).
 
 ## Decision tree (from roadmap)
 T04+T05 pass -> T07-T10 downstream; benefit -> method paper, none -> resource-efficiency study. T04/T05 fail -> pre-specified subgroup frontier or stop algorithm search (diagnostic/theory paper). Baselines and real replication both pass -> finalise; one passes -> narrow claims; both fail -> reassess venue.
@@ -66,3 +66,11 @@ T04+T05 pass -> T07-T10 downstream; benefit -> method paper, none -> resource-ef
 
 
 - 2026-12-20: T17 done; Phase 4 (T14-T17) complete. PR into main next, then T21-T24.
+
+- 2026-12-20: T21 manuscript rewrite done (7 pages). T22 figures, T23 reviewer audit, T24 final audit remain.
+
+- 2026-12-20: T22 figures done. T23 reviewer audit and T24 final audit remain.
+
+- 2026-12-20: T23 reviewer audit done. T24 final audit remains.
+
+- 2026-12-20: T24 done. All items checked or blocked (T15). PR into main, then stop the loop.
