@@ -35,7 +35,7 @@ Writing rule (user, 2026-12-20; the aim is to limit defensiveness and harshness 
 ## Phase 6 manuscript
 - [x] T21 DONE (papers/kdd2027/main.tex rewritten around budget preservation; title 'Preserving Audit Capacity for Sequential Model Regression Detection under Delayed Feedback'; 7 pages, clean compile; anti-defensive style). Review in T23.
 - [x] T22 DONE (Fig. 1 depletion, frontier, HPP by delay, real-stream panel; validity under delay in Table 1 and ceiling figure kept in appendix; scripts/make_kdd_figures3.py regenerates from artifacts/kdd_raw).
-- [ ] T23 three-perspective reviewer audit.
+- [x] T23 DONE (docs/kdd_reviewer_audit.md: three-perspective audit; edits applied to main.tex: validity wording, budget-pacing related work with verified citation, family-C first-episode interval, free-parameter sentence).
 - [ ] T24 reproducibility and submission audit.
 
 ## Decision tree (from roadmap)
@@ -70,3 +70,5 @@ T04+T05 pass -> T07-T10 downstream; benefit -> method paper, none -> resource-ef
 - 2026-12-20: T21 manuscript rewrite done (7 pages). T22 figures, T23 reviewer audit, T24 final audit remain.
 
 - 2026-12-20: T22 figures done. T23 reviewer audit and T24 final audit remain.
+
+- 2026-12-20: T23 reviewer audit done. T24 final audit remains.
