@@ -24,9 +24,9 @@ Writing rule (user, 2026-12-20; the aim is to limit defensiveness and harshness 
 - [x] T12 DONE (held-out frontier in docs/kdd_baselines_results.md). Efficiency frontiers.
 - [x] T13 DONE (burst trigger dropped, equivalent within 0.03; simplest defensible algorithm = DE-CuSum pausing + horizon pacing, de_linpace cfg 3 on the dev best-J rule; fresh-seed confirmation in docs/kdd_protocol4.md). Simplest algorithm.
 ## Phase 4 external validity
-- [~] T14 protocol FROZEN 2026-12-20 (docs/kdd_realprefix_protocol.md, scripts/run_kdd_realprefix.py, seeds 89,000,000; run starts when the multi-episode run frees the CPU) resource-constrained replay on electricity, covertype, gas, EIA; budgets frozen on development streams, not chosen to favour V2.
+- [x] T14 DONE as frozen (docs/kdd_realprefix_results.md): H-P3 and H-P4 met; the 600-event prefix is small against real horizons, so V2's pacing costs natural-stream detection (-0.087). Scale-matched replay with the simplified algorithm is protocol 5 under T17.
 - [x] T15 BLOCKED, reason recorded 2026-12-20: the one verified candidate with genuine click-to-conversion delays (Criteo Sponsored Search Conversion Log) is no longer hosted (its page redirects to the lab homepage, the former direct link returns 404, no mirror found); the local domains (EIA, gas, covertype, electricity) carry no per-label availability time. T16 proceeds with imposed delays on the four real domains and states that the delays are imposed. A genuinely delayed dataset remains the open external-validity item for the paper's limitations section. naturally delayed dataset (candidates: credit repayment, timestamped forecasts, trips, fraud). Verify availability and timestamp provenance; if none can be obtained, mark BLOCKED with the reason. No synthetic stand-in presented as real.
-- [ ] T16 downstream detection in real-data replay (injected events separated from natural deterioration).
+- [x] T16 DONE as frozen (docs/kdd_realprefix_results.md): injected and natural parts separated; H-P1/H-P2 measured, scale-matched follow-up in protocol 5.
 - [ ] T17 chronological held-out windows, uncertainty across tasks and time blocks, overlap audit. Gate: benefit in >=1 real domain (>=2 preferred), no universal claim.
 ## Phase 5 theory
 - [x] T18 DONE (docs/kdd_theory.md T8: high-probability remaining-budget bound under horizon pacing, conditional on bounded pacing pressure; independent of delay; empirical check in T20) resource-preservation guarantee (high-probability remaining budget at a future onset) if provable; else keep T5-T7 as explanatory.
@@ -61,3 +61,5 @@ T04+T05 pass -> T07-T10 downstream; benefit -> method paper, none -> resource-ef
 - 2026-12-20: T09, T11-T13 done: horizon pacing is the active ingredient; trigger dropped; simplest algorithm = DE-CuSum pausing + horizon pacing. Protocol 4 (confirmation of the simplified algorithm) next.
 - 2026-12-20: Protocol 4 frozen (docs/kdd_protocol4.md, scripts/run_kdd_hpp.py, seeds 89,400,000): fresh-seed confirmation of horizon-paced pausing; run started.
 - 2026-12-20: Protocol 4 done (docs/kdd_hpp_results.md): all family-A hypotheses met; hpp late detection +0.127 over DE-CuSum, benign exhaustion -0.411, 0 violations. Awaiting real-data prefix replay (T14/T16).
+
+- 2026-12-20: T14/T16 done (docs/kdd_realprefix_results.md): remaining budget +4.4 pp, 0 false alarms, natural detection -8.7 pp at this prefix scale. Protocol 5 (budget-scaled prefix, horizon-paced pausing) next.
