@@ -25,7 +25,7 @@ Writing rule (user, 2026-12-20; the aim is to limit defensiveness and harshness 
 - [ ] T13 simplest defensible algorithm (drop burst trigger if inert; expected).
 ## Phase 4 external validity
 - [ ] T14 resource-constrained replay on electricity, covertype, gas, EIA; budgets frozen on development streams, not chosen to favour V2.
-- [ ] T15 naturally delayed dataset (candidates: credit repayment, timestamped forecasts, trips, fraud). Verify availability and timestamp provenance; if none can be obtained, mark BLOCKED with the reason. No synthetic stand-in presented as real.
+- [ ] T15 (candidate found 2026-12-20, awaiting user go-ahead to download: Criteo Sponsored Search Conversion Log, https://ailab.criteo.com/?p=672, has a click timestamp and the click-to-conversion delay per row, so delays are genuine; EIA/gas/covertype/electricity have no per-label availability time; size and licence terms to be checked before download) naturally delayed dataset (candidates: credit repayment, timestamped forecasts, trips, fraud). Verify availability and timestamp provenance; if none can be obtained, mark BLOCKED with the reason. No synthetic stand-in presented as real.
 - [ ] T16 downstream detection in real-data replay (injected events separated from natural deterioration).
 - [ ] T17 chronological held-out windows, uncertainty across tasks and time blocks, overlap audit. Gate: benefit in >=1 real domain (>=2 preferred), no universal claim.
 ## Phase 5 theory
@@ -49,3 +49,4 @@ T04+T05 pass -> T07-T10 downstream; benefit -> method paper, none -> resource-ef
 - 2026-12-20: T06 done: V2 reaches equal end-of-horizon detection with +67 events mean detection time; framed as a resource/timeliness trade-off, tested downstream in T07-T10.
 - 2026-12-20: installed anti-defensive-writing skill; writing rule added above (applies to T21-T22 and all docs).
 - 2026-12-20: T04/T05 done: all five hypotheses of docs/kdd_noninf_protocol.md met on families A and C (368,000 paths, 0 violations). Decision Gate 1 passed. Multi-episode confirmatory run started (seeds 88,000,000).
+- 2026-12-20: T15 candidate identified (Criteo Sponsored Search); download needs the user's approval for the licence terms and file size.
