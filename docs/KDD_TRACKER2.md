@@ -32,8 +32,8 @@ Failed gates are recorded and the decision tree followed (positive but small -> 
 ## Phase 3 One pending-aware extension (conditional on A3)
 - [x] M1 BLOCKED-BY-GATE (not pursued: pending evidence not shown to be the bottleneck; the pending-defer rule degenerates to never-pause and does not beat V2; kill criterion). Pending-aware V2 (only if pending evidence is the bottleneck); kill if it does not beat delay-adapted DE-CuSum on validation seeds
 ## Phase 4 Random delays + validity
-- [ ] D1 Delay mechanisms: geometric, bursty exogenous, tariff-dependent, outcome-dependent (stress); reveal-order procedure justified
-- [ ] D2 Clustered generator satisfying the eventwise conditional null; 5,000 paths/config, simultaneous bounds
+- [x] D1 DONE (docs/kdd_delay_validity_results.md: ND delays valid, outcome-dependent inflate false alarms). Delay mechanisms: geometric, bursty exogenous, tariff-dependent, outcome-dependent (stress); reveal-order procedure justified
+- [x] D2 DONE (family C passes, family B fails: violated null not clustering). Clustered generator satisfying the eventwise conditional null; 5,000 paths/config, simultaneous bounds
 ## Phase 5 Real data delay
 - [ ] R1 Delayed replay on Gas, Electricity, Covertype, EIA (all six BAs), engine-matched; Airlines/UNSW as controls; imposed vs historical delays labelled
 ## Manuscript
