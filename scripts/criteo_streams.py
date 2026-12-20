@@ -1,16 +1,17 @@
 """Protocol 7 stream loader (docs/kdd_criteo_protocol.md)."""
+import os
 from pathlib import Path
 import numpy as np, pandas as pd
 from shiftlab.kdd.burst import Stream, StreamSpec
-ROOT = Path(__file__).resolve().parents[1]; WARM = 200; RHO_BURST = 0.41
+ROOT = Path(__file__).resolve().parents[1]; SUF = os.environ.get("CRITEO_SUFFIX", ""); WARM = 200; RHO_BURST = 0.41
 _f = None
 def frame():
     global _f
-    if _f is None: _f = pd.read_parquet(ROOT / "data/criteo/streams.parquet")
+    if _f is None: _f = pd.read_parquet(ROOT / f"data/criteo/streams{SUF}.parquet")
     return _f
 def tasks():
     import json
-    facts = json.load(open(ROOT / "data/criteo/facts.json")); return [(k, v["task_index"]) for k, v in facts.items()]
+    facts = json.load(open(ROOT / f"data/criteo/facts{SUF}.json")); return [(k, v["task_index"]) for k, v in facts.items()]
 def make(task, seed, null, timing="fixed", prefix=False):
     f = frame(); f = f[f.target == task].sort_values("index"); a = f.disagreement.to_numpy(bool); z = f.paired_cost.to_numpy(float)
     dl = f["delay_fixed" if timing == "fixed" else "delay_actual"].to_numpy(np.int64)
