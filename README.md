@@ -23,6 +23,12 @@ pip install -e ".[dev]"
 pytest -q
 ```
 
+### Colab (T4 GPU)
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nl2992/shiftlab-harm-monitoring/blob/paper1-reproducibility-and-wording/notebooks/colab_t4.ipynb)
+
+`notebooks/colab_t4.ipynb` clones the repo in full, keeps Colab's CUDA build of PyTorch, links `outputs/` and `data/` to Google Drive so runs survive disconnects, and runs the tests. It also lists the untracked inputs to copy to Drive and which scripts use the GPU. Only the gated-comparison runner (stages after `fidelity`) and the EIA 2026 confirmation run on CUDA; the other scripts are CPU-bound and run faster on a laptop than on Colab's two vCPUs.
+
 Large raw data and run outputs are not tracked. Scripts regenerate them, and each protocol or results note under `docs/` states the seeds and commands it used.
 
 ## Related repositories

@@ -1,0 +1,6 @@
+regime,alarms,wall_minus_event_median,wall_minus_event_max,matches_prefix_formula,never_early,pending_max
+immediate,109,0.0,0.0,109,109,0
+fixed3,109,3.0,3.0,109,109,3
+fixed12,109,12.0,12.0,109,109,12
+uniform0_6,109,4.0,6.0,109,109,6
+bursty,109,43.0,60.0,109,109,10

@@ -1,0 +1,53 @@
+# KDD tracker 3: budget preservation as an operational advantage (started 2026-12-20)
+Direction: stop the broad algorithm search. Question: does V2's lower benign-burst exhaustion buy anything downstream (detection of a later regression), at non-inferior immediate detection? Rules: freeze protocols before runs, fresh seed blocks (87,000,000+ for new work; 86,000,000 is the non-inferiority block), preserve negatives, no fabrication, never redefine a failed hypothesis, hard-budget violations exactly 0.
+Gates are deliberately modest and data-grounded (user instruction, repeated): we require a CI bound on the right side of zero or of a stated modest margin, not large effect sizes. Effect sizes are reported either way. Anything the data reject is recorded as such. The pasted roadmap's larger numbers (10pp, 5pp, 0.02) are treated as targets to report against, not pass/fail bars. Margin for detection non-inferiority is 0.03 (frozen in docs/kdd_noninf_protocol.md before the run).
+Existing numbers (Phase 2 confirmatory, docs/kdd_delay2_results.md): detection de .469 / v2 .465; benign exhaustion .253 / .104; censored median lag 712 / 860.
+
+Writing rule (user, 2026-12-20; the aim is to limit defensiveness and harshness about issues): all manuscript text and docs follow the anti-defensive-writing skill (~/.claude/skills/anti-defensive-writing): lead with the claim, state scope positively, put necessary limitations once in the methods/limitations sections. The skill keeps unfavorable results that affect the conclusion: issues are stated once, as scoped tradeoffs with their numbers, without negative framing; results are never hidden and frozen gates are never moved after seeing data.
+
+## Phase 0 correctness
+- [x] T01 DONE (docs/kdd_reveal_order.md; prefix-order fallback in run_monitor(order="prefix"); counterexample shows reveal-order inflation, event order does not; reveal-order validity for engines remains empirical) reveal-order validity: define acquisition/observation/reveal filtrations, counterexamples (disagreement- and tariff-dependent delays), chronological-prefix fallback; proof or stated boundary. Gate: rigorous statement plus counterexample tests; where a proof fails, say so.
+- [x] T02 DONE (docs/kdd_audit_t02.md: 9/9 arms reproduced from raw, 0 violations in 5 archives) bookkeeping audit: drain, post-horizon labels, identical information across arms, three times separated, regenerate principal results from raw archives. Gate: zero discrepancies.
+- [x] T03 DONE (docs/kdd_protocol3.md, scripts/run_kdd_multiep.py, new scenarios in burst.py; confirmatory seeds 88,000,000) freeze protocol 3 (hypotheses, seed blocks, margins, tuning budgets, inclusion/exclusion rules) before any T07+ confirmatory run.
+## Phase 1 confirm positive result
+- [x] T04 DONE (docs/kdd_noninf_results.md: V2-de +0.0008 [-0.0041,+0.0058] panel A, +0.0142 [+0.0082,+0.0203] panel C; margin 0.03 met) detection non-inferiority: run frozen (docs/kdd_noninf_protocol.md, seeds 86,000,000, margin 0.03, panels A and C). Gate: LCB of V2-de > -0.03.
+- [x] T05 DONE (benign exhaustion -27.7 pp panel A, -33.7 pp panel C, 0 violations; remaining-budget trajectory in protocol 3 as rem_at_onset) exhaustion: same run; gate: V2 no worse than de (upper bound < +0.03); report reduction, remaining budget through the horizon (add time series).
+- [x] T06 DONE (docs/kdd_latency_results.md: V2 trades +67 events mean detection time [+61,+74] for 15 pp lower benign exhaustion) latency: restricted mean detection time, deadline-specific detection, cumulative undetected loss, detection at matched false-alarm control. No strict-Pareto claim if lag worsens (observed +20.8% median).
+- [x] Decision Gate 1: non-inferiority and preservation both met on two families; proceed to Phase 2 (multi-episode run in progress, seeds 88,000,000).
+## Phase 2 downstream detection
+- [ ] T07 multi-episode benchmark (benign->harmful, harmful->recovery->harmful, repeated benign->persistent, silent deterioration after benign); reuse existing scenarios as development data, freeze a separate confirmatory panel.
+- [ ] T08 metrics: late-episode detection, remaining budget at harmful onset, cumulative undetected loss, deadline recall, monitoring survival; control false alarms across resets.
+- [ ] T09 mechanism isolation (engine/budget/opportunity matched; oracle reserve; no-trigger V2).
+- [ ] T10 independent confirmation. Gate: late-episode detection difference V2 - de with 95% CI lower bound > 0, no material loss in first-episode detection (within 0.03), replicated in >=2 generator families (A and C). Effect size reported against the 5pp target.
+## Phase 3 baselines
+- [ ] T11 matched baselines (de+linear pacing, de+protected reserve, adaptive-threshold pausing, pending-aware, SR+uniform gating, calendar reserve) with comparable tuning budgets.
+- [ ] T12 efficiency frontiers on held-out data (operating points picked on development data).
+- [ ] T13 simplest defensible algorithm (drop burst trigger if inert; expected).
+## Phase 4 external validity
+- [ ] T14 resource-constrained replay on electricity, covertype, gas, EIA; budgets frozen on development streams, not chosen to favour V2.
+- [ ] T15 (candidate found 2026-12-20, awaiting user go-ahead to download: Criteo Sponsored Search Conversion Log, https://ailab.criteo.com/?p=672, has a click timestamp and the click-to-conversion delay per row, so delays are genuine; EIA/gas/covertype/electricity have no per-label availability time; size and licence terms to be checked before download) naturally delayed dataset (candidates: credit repayment, timestamped forecasts, trips, fraud). Verify availability and timestamp provenance; if none can be obtained, mark BLOCKED with the reason. No synthetic stand-in presented as real.
+- [ ] T16 downstream detection in real-data replay (injected events separated from natural deterioration).
+- [ ] T17 chronological held-out windows, uncertainty across tasks and time blocks, overlap audit. Gate: benefit in >=1 real domain (>=2 preferred), no universal claim.
+## Phase 5 theory
+- [x] T18 DONE (docs/kdd_theory.md T8: high-probability remaining-budget bound under horizon pacing, conditional on bounded pacing pressure; independent of delay; empirical check in T20) resource-preservation guarantee (high-probability remaining budget at a future onset) if provable; else keep T5-T7 as explanatory.
+- [ ] T19 separation result (immediate-power-optimal policy depletes budget; preserving policy wins later) if provable.
+- [ ] T20 theory-to-empirics (delay, disagreement frequency, scarcity, number of benign episodes, horizon).
+## Phase 6 manuscript
+- [ ] T21 rewrite around one contribution (title conditional on T10).
+- [ ] T22 rebuild figures 1-5.
+- [ ] T23 three-perspective reviewer audit.
+- [ ] T24 reproducibility and submission audit.
+
+## Decision tree (from roadmap)
+T04+T05 pass -> T07-T10 downstream; benefit -> method paper, none -> resource-efficiency study. T04/T05 fail -> pre-specified subgroup frontier or stop algorithm search (diagnostic/theory paper). Baselines and real replication both pass -> finalise; one passes -> narrow claims; both fail -> reassess venue.
+
+## Log
+- 2026-12-20: tracker created; T04/T05 run (seeds 86,000,000) restarted after workers were lost (first launch hung with no output); runner now writes per cell.
+- 2026-12-20: T01 done: proof boundary stated (needs LCI + propensity non-leak), counterexample test, prefix fallback + test (59 monitor tests pass).
+- 2026-12-20: T02 done: principal Phase 2 table regenerated from raw with 0 mismatches; 0 budget violations in all archives.
+- 2026-12-20: T03 done: protocol 3 frozen before any multi-episode run (H-M1..M5, seeds 88,000,000); new scenarios repeated_benign_then_harm and benign_then_silent.
+- 2026-12-20: T06 done: V2 reaches equal end-of-horizon detection with +67 events mean detection time; framed as a resource/timeliness trade-off, tested downstream in T07-T10.
+- 2026-12-20: installed anti-defensive-writing skill; writing rule added above (applies to T21-T22 and all docs).
+- 2026-12-20: T04/T05 done: all five hypotheses of docs/kdd_noninf_protocol.md met on families A and C (368,000 paths, 0 violations). Decision Gate 1 passed. Multi-episode confirmatory run started (seeds 88,000,000).
+- 2026-12-20: T15 candidate identified (Criteo Sponsored Search); download needs the user's approval for the licence terms and file size.
+- 2026-12-20: T18 done: Proposition 8 (Freedman-based, delay-independent) in docs/kdd_theory.md.

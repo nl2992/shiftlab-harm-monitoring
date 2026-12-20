@@ -1,0 +1,58 @@
+{
+  "n_flows": 2540047,
+  "stream_events": 23401,
+  "stime_first": 1421927377.0,
+  "stime_last": 1424262068.0,
+  "tasks": {
+    "any": {
+      "disagreements": 72,
+      "rate": 0.0031,
+      "per_quarter": [
+        0,
+        26,
+        29,
+        17
+      ]
+    },
+    "Generic": {
+      "disagreements": 137,
+      "rate": 0.0059,
+      "per_quarter": [
+        0,
+        36,
+        50,
+        51
+      ]
+    },
+    "Exploits": {
+      "disagreements": 255,
+      "rate": 0.0109,
+      "per_quarter": [
+        0,
+        73,
+        105,
+        77
+      ]
+    },
+    "Fuzzers": {
+      "disagreements": 146,
+      "rate": 0.0062,
+      "per_quarter": [
+        0,
+        45,
+        48,
+        53
+      ]
+    },
+    "DoS": {
+      "disagreements": 171,
+      "rate": 0.0073,
+      "per_quarter": [
+        0,
+        45,
+        75,
+        51
+      ]
+    }
+  }
+}

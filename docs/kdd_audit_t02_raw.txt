@@ -1,0 +1,21 @@
+rows 374400; arms ['de', 'de_pa', 'fixed_reserve', 'full_feedback', 'paced_gate', 'v2', 'v2_noburst', 'v2_nopause', 'v2_pa']; cells 104
+budget violations (capped arms): 0; max spent_frac 1.000000
+spent_frac > 1+1e-9: 0
+pending > requested: 0; negative pending: 0
+replicates missing an arm: 0
+stable_null detected (must be 0): 0; false alarms 0 of 43200
+pooled harmful_burst detection: de 0.281, de_pa 0.256, fixed_reserve 0.341, full_feedback 0.508, paced_gate 0.202, v2 0.283, v2_noburst 0.283, v2_nopause 0.278, v2_pa 0.269
+benign exhaustion delays 25-200 (all budgets): de 0.447, de_pa 0.889, fixed_reserve 0.858, full_feedback 0.000, paced_gate 0.449, v2 0.229, v2_noburst 0.226, v2_nopause 0.667, v2_pa 0.662
+benign exhaustion 10% budget: de 0.469, de_pa 1.000, fixed_reserve 1.000, full_feedback 0.000, paced_gate 0.406, v2 0.196, v2_noburst 0.193, v2_nopause 0.793, v2_pa 0.790
+pooled harmful+transient detection: de 0.253, de_pa 0.241, fixed_reserve 0.311, full_feedback 0.468, paced_gate 0.178, v2 0.250, v2_noburst 0.251, v2_nopause 0.247, v2_pa 0.239
+negative lag among detected: 0
+de             mine det 0.469 exh 0.253 spend 0.687 pend 28.7 lag 712 | doc (0.469, 0.253, 0.687, 28.7, 712) | MATCH
+de_pa          mine det 0.421 exh 0.833 spend 0.875 pend 21.0 lag 600 | doc (0.421, 0.833, 0.875, 21.0, 600) | MATCH
+v2             mine det 0.465 exh 0.104 spend 0.666 pend 25.2 lag 860 | doc (0.465, 0.104, 0.666, 25.2, 860) | MATCH
+v2_noburst     mine det 0.466 exh 0.102 spend 0.666 pend 25.1 lag 862 | doc (0.466, 0.102, 0.666, 25.1, 862) | MATCH
+v2_nopause     mine det 0.442 exh 0.544 spend 0.854 pend 19.2 lag 938 | doc (0.442, 0.544, 0.854, 19.2, 938) | MATCH
+v2_pa          mine det 0.449 exh 0.541 spend 0.851 pend 19.2 lag 931 | doc (0.449, 0.541, 0.851, 19.2, 931) | MATCH
+fixed_reserve  mine det 0.536 exh 0.787 spend 0.802 pend 23.3 lag 756 | doc (0.536, 0.787, 0.802, 23.3, 756) | MATCH
+paced_gate     mine det 0.324 exh 0.203 spend 0.790 pend 14.7 lag 1054 | doc (0.324, 0.203, 0.79, 14.7, 1054) | MATCH
+full_feedback  mine det 0.730 exh 0.000 spend 1.197 pend 44.4 lag 600 | doc (0.73, 0.0, 1.197, 44.4, 600) | MATCH
+table mismatches: 0

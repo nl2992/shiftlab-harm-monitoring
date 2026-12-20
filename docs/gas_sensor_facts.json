@@ -1,0 +1,92 @@
+{
+  "1": {
+    "events": 12221,
+    "disagreements": 1990,
+    "disagreement_rate": 0.1628,
+    "per_batch": [
+      0,
+      30,
+      26,
+      149,
+      730,
+      15,
+      69,
+      971
+    ]
+  },
+  "2": {
+    "events": 12221,
+    "disagreements": 859,
+    "disagreement_rate": 0.0703,
+    "per_batch": [
+      0,
+      7,
+      3,
+      30,
+      423,
+      3,
+      1,
+      392
+    ]
+  },
+  "3": {
+    "events": 12221,
+    "disagreements": 185,
+    "disagreement_rate": 0.0151,
+    "per_batch": [
+      0,
+      0,
+      0,
+      0,
+      6,
+      2,
+      2,
+      175
+    ]
+  },
+  "4": {
+    "events": 12221,
+    "disagreements": 1352,
+    "disagreement_rate": 0.1106,
+    "per_batch": [
+      0,
+      27,
+      11,
+      362,
+      333,
+      64,
+      153,
+      402
+    ]
+  },
+  "5": {
+    "events": 12221,
+    "disagreements": 498,
+    "disagreement_rate": 0.0407,
+    "per_batch": [
+      0,
+      35,
+      1,
+      57,
+      108,
+      108,
+      17,
+      172
+    ]
+  },
+  "6": {
+    "events": 12221,
+    "disagreements": 1467,
+    "disagreement_rate": 0.12,
+    "per_batch": [
+      0,
+      0,
+      0,
+      0,
+      511,
+      87,
+      4,
+      865
+    ]
+  }
+}

@@ -93,10 +93,11 @@ def starting_provenance() -> dict:
         | {
             PROTOCOL,
             Path(__file__),
-            ROOT / "uv.lock",
             ROOT / "scripts/reproduce_timans_risk_monitor_paired_cost.py",
             ROOT / "docs/stratified_monitor_regime_map.md",
         }
+        # The lock file is not tracked in this repository; hash it only when present.
+        | {p for p in [ROOT / "uv.lock"] if p.exists()}
     )
     return {
         "started_at_utc": datetime.now(UTC).isoformat(),
