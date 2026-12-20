@@ -35,8 +35,9 @@ Failed gates are recorded and the decision tree followed (positive but small -> 
 - [x] D1 DONE (docs/kdd_delay_validity_results.md: ND delays valid, outcome-dependent inflate false alarms). Delay mechanisms: geometric, bursty exogenous, tariff-dependent, outcome-dependent (stress); reveal-order procedure justified
 - [x] D2 DONE (family C passes, family B fails: violated null not clustering). Clustered generator satisfying the eventwise conditional null; 5,000 paths/config, simultaneous bounds
 ## Phase 5 Real data delay
-- [ ] R1 Delayed replay on Gas, Electricity, Covertype, EIA (all six BAs), engine-matched; Airlines/UNSW as controls; imposed vs historical delays labelled
+- [x] R1 DONE (docs/kdd_realdelay_results.md: 15 of 23 tasks informative; mix-engine DE-CuSum loses detection with delay in 4 of 4 domains, engine-matched DE-CuSum and V2 do not; no recorded-release-time domain available). Delayed replay on Gas, Electricity, Covertype, EIA (all six BAs), engine-matched; Airlines/UNSW as controls; imposed vs historical delays labelled
 ## Manuscript
-- [ ] W1 Rewrite: title "Detecting Model Regressions under Delayed Feedback and Finite Label Budgets"; V1-V4/tables to appendix; figures 1-3
-- [ ] W2 Audit numbers vs docs, update final audit, push
+- [x] W1 DONE (papers/kdd2027/main.tex rewritten, 6 pages). Rewrite: title "Detecting Model Regressions under Delayed Feedback and Finite Label Budgets"; V1-V4/tables to appendix; figures 1-3
+- [x] W2 DONE (audit appended to docs/kdd_final_audit.md). Audit numbers vs docs, update final audit, push
 ## Log
+- 2026-12-19: all tracker-2 items ticked; Gate 2 = no detection advantage, budget-preservation Pareto only; M1 not pursued; paper rewritten (6 pages).
