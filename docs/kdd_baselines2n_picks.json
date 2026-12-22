@@ -1,0 +1,31 @@
+{
+ "de": [
+  0,
+  4
+ ],
+ "de_linpace": [
+  0,
+  3,
+  6
+ ],
+ "de_reserve": [
+  8,
+  10
+ ],
+ "fixed_reserve": [
+  11
+ ],
+ "forecast_pace": [
+  0,
+  1
+ ],
+ "pace_nopause": [
+  0
+ ],
+ "paced_gate": [
+  0
+ ],
+ "risk_active": [
+  0
+ ]
+}
