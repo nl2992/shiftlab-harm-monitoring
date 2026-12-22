@@ -116,3 +116,6 @@ Scope and cost. The separation is for acquisition policies with the same detecto
 
 
 Correction (U04, 2026-12-20): the randomised level-alpha test in `scripts/kdd_delay_bounds.py` randomised with the pmf at the rejection boundary instead of the one below it, so its level exceeded alpha and its power was overstated by up to 6 points at small N and non-monotone in N. The tables above use the corrected test (exact level alpha, monotone power); earlier values were 0.31, 0.46 (N = 62), 0.68 and D = 300 / 150 rows of 0.696 and 0.473.
+
+### T8 update (2026-12-22, P0.6)
+Proposition 8 holds with a time-varying predictable envelope K_t < n - t in place of K: pi_K(t0) = prod_{s<t0} (1 - K_s/(n-s)), L_K = sum_{s<t0} K_s/(n-s), and the variance term K pi_max B L becomes pi_max B L_K (same proof: E[R_{t+1}|F_t] >= R_t (1 - K_t/(n-t)), M_t = R_t/pi_K(t)). For the implemented HPP the pressure is K_t = c mu_t / m_t and exceeds 1 on most unclipped steps (up to 4.1); results and the verified envelope in docs/kdd_budget_theorem_hpp.md. The K = 1 numbers above (r_0 = 60, power 0.44) are the stationary-estimate idealisation, not an HPP guarantee; the HPP guarantee under the verified envelope is r_0 ~ 27 labels (power 0.26).
