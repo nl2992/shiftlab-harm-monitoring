@@ -301,6 +301,23 @@ class HorizonPacingOnly(DELinearPace):
         return float(np.clip(self.boost * ctx.remaining / (max(self.nhr * ctx.n - ctx.t, 1) * d), 0.02, 1.0))
 
 
+class RollingHorizonHPP(DELinearPace):
+    """P1.2 alternative (docs/kdd_robust_protocol.md amendment 2): HPP without a known horizon. The remaining horizon is assumed to equal the time elapsed
+    (kappa * t, at least t_min events), so the policy never reads n. Evidence pausing and demand estimation are as in HPP; one frozen configuration."""
+
+    name = "hpp_rolling"
+
+    def __init__(self, kappa: float = 1.0, t_min: int = 200, **kw):
+        super().__init__(**kw)
+        self.kappa, self.tmin = kappa, t_min
+
+    def rate(self, ctx):
+        if self.S < 0:
+            return 0.0
+        d = max(float(np.mean(self.win)), 1e-6)
+        return float(np.clip(self.boost * ctx.remaining / (max(self.kappa * ctx.t, self.tmin) * d), 0.02, 1.0))
+
+
 class DEForecastPace(DECuSumStyle):
     """U11 baseline: forecast-aware pacing. Demand is forecast by a long-window mean (win events, default 2000) blended with the short 400-event mean
     (weight `w_long`), so a jump in disagreement mass is extrapolated less than in hpp. DE ON/OFF pausing as in hpp."""
@@ -847,6 +864,7 @@ POLICIES = {
     "fixed_reserve": FixedReserve,
     "de_cusum_style": DECuSumStyle,
     "pace_only": HorizonPacingOnly,
+    "hpp_rolling": RollingHorizonHPP,
     "full_feedback": FullFeedback,
     "v1_reserve": V1Reserve,
     "v2_two_timescale": V2TwoTimescale,

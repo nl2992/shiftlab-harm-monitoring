@@ -1,0 +1,35 @@
+rows 16000; budget violations 0; pre-onset alarms: hpp 0.0001, de 0.0005
+
+## benign_then_harm: later episode. hpp(n_hat = r n) minus DE-CuSum (paired), by delay mechanism and r. rmst/excess in events / cost units (negative = hpp better)
+constant25   r=0.5 : hpp det 0.110 rem@onset 0.428 exh<onset 0.020 | diff vs DE: detected +0.095 [+0.050,+0.145]; det800 +0.095 [+0.050,+0.140]; rmst -36.725 [-58.558,-14.709]; excess -44.124 [-68.850,-21.657]; rem_at_onset +0.178 [+0.154,+0.201]
+constant25   r=0.75: hpp det 0.295 rem@onset 0.613 exh<onset 0.000 | diff vs DE: detected +0.285 [+0.220,+0.355]; det800 +0.265 [+0.205,+0.325]; rmst -77.535 [-100.144,-55.254]; excess -107.482 [-133.648,-82.148]; rem_at_onset +0.371 [+0.353,+0.389]
+constant25   r=1.0 : hpp det 0.350 rem@onset 0.737 exh<onset 0.000 | diff vs DE: detected +0.350 [+0.285,+0.420]; det800 +0.100 [+0.060,+0.145]; rmst -16.180 [-26.190,-7.855]; excess -53.753 [-68.600,-39.811]; rem_at_onset +0.493 [+0.476,+0.509]
+constant25   r=1.5 : hpp det 0.075 rem@onset 0.823 exh<onset 0.000 | diff vs DE: detected +0.075 [+0.040,+0.115]; det800 +0.025 [+0.005,+0.050]; rmst -2.200 [-4.550,-0.425]; excess -11.221 [-18.988,-4.679]; rem_at_onset +0.582 [+0.567,+0.597]
+constant25   r=2.0 : hpp det 0.020 rem@onset 0.870 exh<onset 0.000 | diff vs DE: detected +0.015 [-0.005,+0.040]; det800 +0.000 [-0.015,+0.015]; rmst +2.780 [-0.435,+8.775]; excess +0.172 [-5.538,+7.375]; rem_at_onset +0.628 [+0.616,+0.640]
+constant100  r=0.5 : hpp det 0.135 rem@onset 0.421 exh<onset 0.005 | diff vs DE: detected -0.040 [-0.110,+0.025]; det800 -0.020 [-0.080,+0.040]; rmst -1.300 [-21.616,+19.651]; excess +9.825 [-16.148,+36.138]; rem_at_onset -0.094 [-0.131,-0.058]
+constant100  r=0.75: hpp det 0.285 rem@onset 0.650 exh<onset 0.000 | diff vs DE: detected +0.135 [+0.065,+0.200]; det800 +0.125 [+0.060,+0.195]; rmst -24.945 [-43.181,-6.494]; excess -44.002 [-68.774,-18.325]; rem_at_onset +0.150 [+0.119,+0.181]
+constant100  r=1.0 : hpp det 0.345 rem@onset 0.742 exh<onset 0.000 | diff vs DE: detected +0.165 [+0.085,+0.245]; det800 -0.070 [-0.130,-0.010]; rmst +25.635 [+11.814,+40.695]; excess +8.306 [-13.576,+30.700]; rem_at_onset +0.231 [+0.204,+0.258]
+constant100  r=1.5 : hpp det 0.075 rem@onset 0.846 exh<onset 0.000 | diff vs DE: detected -0.060 [-0.115,+0.000]; det800 -0.115 [-0.165,-0.070]; rmst +30.480 [+17.615,+44.440]; excess +39.739 [+22.881,+58.385]; rem_at_onset +0.332 [+0.306,+0.358]
+constant100  r=2.0 : hpp det 0.030 rem@onset 0.890 exh<onset 0.000 | diff vs DE: detected -0.125 [-0.185,-0.070]; det800 -0.135 [-0.185,-0.090]; rmst +40.810 [+25.080,+58.560]; excess +54.096 [+34.912,+74.480]; rem_at_onset +0.388 [+0.365,+0.412]
+geometric25  r=0.5 : hpp det 0.125 rem@onset 0.422 exh<onset 0.050 | diff vs DE: detected -0.085 [-0.150,-0.020]; det800 -0.060 [-0.125,+0.005]; rmst +19.405 [-5.866,+43.253]; excess +28.248 [+0.000,+55.839]; rem_at_onset -0.155 [-0.189,-0.121]
+geometric25  r=0.75: hpp det 0.260 rem@onset 0.617 exh<onset 0.000 | diff vs DE: detected +0.020 [-0.060,+0.095]; det800 +0.005 [-0.070,+0.080]; rmst +24.830 [-1.272,+53.456]; excess +8.575 [-21.561,+39.250]; rem_at_onset +0.072 [+0.042,+0.103]
+geometric25  r=1.0 : hpp det 0.440 rem@onset 0.729 exh<onset 0.000 | diff vs DE: detected +0.235 [+0.145,+0.320]; det800 -0.070 [-0.140,+0.000]; rmst +33.795 [+12.763,+55.760]; excess -2.842 [-29.964,+25.606]; rem_at_onset +0.166 [+0.137,+0.194]
+geometric25  r=1.5 : hpp det 0.090 rem@onset 0.820 exh<onset 0.000 | diff vs DE: detected -0.125 [-0.190,-0.055]; det800 -0.185 [-0.240,-0.135]; rmst +72.110 [+50.859,+94.612]; excess +79.894 [+56.324,+104.762]; rem_at_onset +0.247 [+0.218,+0.278]
+geometric25  r=2.0 : hpp det 0.045 rem@onset 0.877 exh<onset 0.000 | diff vs DE: detected -0.160 [-0.225,-0.100]; det800 -0.185 [-0.240,-0.135]; rmst +61.520 [+41.964,+81.865]; excess +78.057 [+54.927,+103.196]; rem_at_onset +0.302 [+0.276,+0.332]
+bursty25     r=0.5 : hpp det 0.045 rem@onset 0.344 exh<onset 0.035 | diff vs DE: detected -0.110 [-0.160,-0.065]; det800 -0.105 [-0.150,-0.060]; rmst +35.025 [+16.090,+54.662]; excess +45.423 [+25.039,+66.566]; rem_at_onset -0.150 [-0.178,-0.122]
+bursty25     r=0.75: hpp det 0.215 rem@onset 0.581 exh<onset 0.000 | diff vs DE: detected +0.100 [+0.035,+0.165]; det800 +0.100 [+0.035,+0.165]; rmst -15.085 [-38.832,+8.281]; excess -31.311 [-58.875,-4.189]; rem_at_onset +0.104 [+0.079,+0.129]
+bursty25     r=1.0 : hpp det 0.375 rem@onset 0.684 exh<onset 0.000 | diff vs DE: detected +0.260 [+0.185,+0.335]; det800 +0.020 [-0.035,+0.075]; rmst +25.880 [+4.317,+48.091]; excess -18.571 [-42.803,+7.032]; rem_at_onset +0.215 [+0.190,+0.239]
+bursty25     r=1.5 : hpp det 0.090 rem@onset 0.788 exh<onset 0.000 | diff vs DE: detected -0.080 [-0.145,-0.015]; det800 -0.150 [-0.205,-0.095]; rmst +67.790 [+44.748,+92.252]; excess +66.273 [+40.620,+93.419]; rem_at_onset +0.298 [+0.275,+0.324]
+bursty25     r=2.0 : hpp det 0.025 rem@onset 0.847 exh<onset 0.000 | diff vs DE: detected -0.105 [-0.155,-0.055]; det800 -0.110 [-0.160,-0.065]; rmst +36.215 [+21.470,+52.091]; excess +44.468 [+27.269,+63.774]; rem_at_onset +0.346 [+0.321,+0.372]
+
+## benign_burst: budget exhaustion (share of paths), hpp(n_hat = r n) and DE-CuSum
+constant25  : r=0.5: hpp 0.385; r=0.75: hpp 0.495; r=1.0: hpp 0.140; r=1.5: hpp 0.000; r=2.0: hpp 0.000; de 0.998
+constant100 : r=0.5: hpp 0.515; r=0.75: hpp 0.520; r=1.0: hpp 0.080; r=1.5: hpp 0.000; r=2.0: hpp 0.000; de 0.289
+geometric25 : r=0.5: hpp 0.470; r=0.75: hpp 0.440; r=1.0: hpp 0.065; r=1.5: hpp 0.000; r=2.0: hpp 0.000; de 0.199
+bursty25    : r=0.5: hpp 0.695; r=0.75: hpp 0.640; r=1.0: hpp 0.125; r=1.5: hpp 0.000; r=2.0: hpp 0.000; de 0.337
+
+## Range of r where the later-detection interval vs DE-CuSum stays above 0 (per mechanism)
+constant25  : r=0.5:yes, r=0.75:yes, r=1.0:yes, r=1.5:yes, r=2.0:no
+constant100 : r=0.5:no, r=0.75:yes, r=1.0:yes, r=1.5:no, r=2.0:no
+geometric25 : r=0.5:no, r=0.75:no, r=1.0:yes, r=1.5:no, r=2.0:no
+bursty25    : r=0.5:no, r=0.75:yes, r=1.0:yes, r=1.5:no, r=2.0:no
