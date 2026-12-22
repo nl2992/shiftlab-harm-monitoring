@@ -74,3 +74,4 @@ HPP vs DE-CuSum: later detection +11.6 pp A / +10.4 pp C ([10.5,12.8] / [9.0,11.
 2026-12-22 P1.1: tune done (15,120 rows); picks committed (docs/kdd_baselines2_picks.json) before eval; eval launched (96.5M, artifacts/dev/baselines2_eval.csv, log scratchpad/b2eval.log); next: analysis script + native-engine pass
 2026-12-22 P1.1: eval analysed; no comparator beats HPP on both axes; main.tex Sec 6.2 paragraph added; remaining: native-engine secondary run
 2026-12-22 P1.1: amendment 3 committed; native-engine tune launched (run_kdd_baselines2_native.py tune -> artifacts/dev/baselines2n_tune.csv, log scratchpad/b2ntune.log); next: select -> docs/kdd_baselines2n_picks.json, eval -> artifacts/dev/baselines2n_eval.csv, analyse with analyze_kdd_baselines2.py, then tick P1.1
+2026-12-22 P1.1: native tune done, picks committed (docs/kdd_baselines2n_picks.json), native eval launched (artifacts/dev/baselines2n_eval.csv, log scratchpad/b2neval.log); next: analyse, tick P1.1
