@@ -1,0 +1,76 @@
+## Part B: hpp boundary-null ever-alarm rate (boundary_burst, excess exactly eps); rows 56000; budget violations 0
+family mech r order | alarms/paths  rate  CP upper(95%)  gate(<=0.05; covered mechanisms)
+C constant  0.10 reveal  | 10/2000 0.0050 0.0092 pass
+C constant  0.10 prefix  | 10/2000 0.0050 0.0092 pass
+C constant  0.20 reveal  | 24/2000 0.0120 0.0178 pass
+C constant  0.20 prefix  | 24/2000 0.0120 0.0178 pass
+C geometric 0.10 reveal  | 15/2000 0.0075 0.0123 pass
+C geometric 0.10 prefix  | 2/2000 0.0010 0.0036 pass
+C geometric 0.20 reveal  | 25/2000 0.0125 0.0184 pass
+C geometric 0.20 prefix  | 9/2000 0.0045 0.0085 pass
+C bursty    0.10 reveal  | 12/2000 0.0060 0.0105 pass
+C bursty    0.10 prefix  | 8/2000 0.0040 0.0079 pass
+C bursty    0.20 reveal  | 26/2000 0.0130 0.0190 pass
+C bursty    0.20 prefix  | 14/2000 0.0070 0.0117 pass
+C tariff    0.10 reveal  | 13/2000 0.0065 0.0111 pass
+C tariff    0.10 prefix  | 8/2000 0.0040 0.0079 pass
+C tariff    0.20 reveal  | 23/2000 0.0115 0.0172 pass
+C tariff    0.20 prefix  | 19/2000 0.0095 0.0148 pass
+C outcome   0.10 reveal  | 23/2000 0.0115 0.0172 stress (no gate)
+C outcome   0.10 prefix  | 16/2000 0.0080 0.0130 stress (no gate)
+C outcome   0.20 reveal  | 92/2000 0.0460 0.0561 stress (no gate)
+C outcome   0.20 prefix  | 29/2000 0.0145 0.0208 stress (no gate)
+B constant  0.10 reveal  | 84/2000 0.0420 0.0517 stress (no gate)
+B constant  0.10 prefix  | 84/2000 0.0420 0.0517 stress (no gate)
+B constant  0.20 reveal  | 100/2000 0.0500 0.0605 stress (no gate)
+B constant  0.20 prefix  | 100/2000 0.0500 0.0605 stress (no gate)
+A geometric 0.20 reveal  | 37/2000 0.0185 0.0254 pass
+A geometric 0.20 prefix  | 25/2000 0.0125 0.0184 pass
+A outcome   0.20 reveal  | 61/2000 0.0305 0.0390 stress (no gate)
+A outcome   0.20 prefix  | 36/2000 0.0180 0.0248 stress (no gate)
+Part B gate on covered mechanisms: MET
+
+## Part C: detection under random delays; rows 12800; budget violations 0; pre-onset alarm rate hpp 0.0002 de 0.0000
+scenario mech budget order | hpp det, de det | hpp - de [95% CI] (paired)
+harmful_burst     geometric 0.20 reveal  | 0.885, 0.810 | +0.075 [+0.015,+0.135]
+harmful_burst     geometric 0.10 reveal  | 0.485, 0.520 | -0.035 [-0.130,+0.060]
+harmful_burst     geometric 0.20 prefix  | 0.785, 0.830 | -0.045 [-0.090,-0.005]
+harmful_burst     geometric 0.10 prefix  | 0.165, 0.240 | -0.075 [-0.145,-0.010]
+harmful_burst     bursty    0.10 reveal  | 0.455, 0.520 | -0.065 [-0.140,+0.005]
+harmful_burst     bursty    0.20 reveal  | 0.840, 0.740 | +0.100 [+0.040,+0.160]
+harmful_burst     bursty    0.10 prefix  | 0.235, 0.310 | -0.075 [-0.155,+0.005]
+harmful_burst     bursty    0.20 prefix  | 0.850, 0.850 | +0.000 [-0.045,+0.045]
+harmful_burst     tariff    0.10 reveal  | 0.455, 0.350 | +0.105 [+0.020,+0.195]
+harmful_burst     tariff    0.10 prefix  | 0.445, 0.330 | +0.115 [+0.035,+0.195]
+harmful_burst     tariff    0.20 reveal  | 0.810, 0.755 | +0.055 [-0.005,+0.115]
+harmful_burst     tariff    0.20 prefix  | 0.780, 0.770 | +0.010 [-0.055,+0.075]
+harmful_burst     outcome   0.10 reveal  | 0.350, 0.345 | +0.005 [-0.075,+0.085]
+harmful_burst     outcome   0.10 prefix  | 0.500, 0.475 | +0.025 [-0.055,+0.110]
+harmful_burst     outcome   0.20 reveal  | 0.860, 0.895 | -0.035 [-0.075,+0.005]
+harmful_burst     outcome   0.20 prefix  | 0.785, 0.795 | -0.010 [-0.070,+0.055]
+benign_then_harm  geometric 0.10 reveal  | 0.360, 0.210 | +0.150 [+0.070,+0.235]
+benign_then_harm  geometric 0.20 reveal  | 0.715, 0.700 | +0.015 [-0.055,+0.085]
+benign_then_harm  geometric 0.10 prefix  | 0.110, 0.000 | +0.110 [+0.070,+0.155]
+benign_then_harm  geometric 0.20 prefix  | 0.565, 0.360 | +0.205 [+0.130,+0.280]
+benign_then_harm  bursty    0.10 reveal  | 0.365, 0.150 | +0.215 [+0.140,+0.295]
+benign_then_harm  bursty    0.10 prefix  | 0.185, 0.005 | +0.180 [+0.125,+0.235]
+benign_then_harm  bursty    0.20 reveal  | 0.825, 0.655 | +0.170 [+0.110,+0.235]
+benign_then_harm  bursty    0.20 prefix  | 0.665, 0.565 | +0.100 [+0.025,+0.175]
+benign_then_harm  tariff    0.10 reveal  | 0.370, 0.015 | +0.355 [+0.285,+0.425]
+benign_then_harm  tariff    0.10 prefix  | 0.340, 0.025 | +0.315 [+0.245,+0.385]
+benign_then_harm  tariff    0.20 reveal  | 0.750, 0.730 | +0.020 [-0.050,+0.090]
+benign_then_harm  tariff    0.20 prefix  | 0.765, 0.630 | +0.135 [+0.055,+0.215]
+benign_then_harm  outcome   0.10 reveal  | 0.290, 0.000 | +0.290 [+0.230,+0.355]
+benign_then_harm  outcome   0.10 prefix  | 0.325, 0.090 | +0.235 [+0.165,+0.310]
+benign_then_harm  outcome   0.20 reveal  | 0.675, 0.330 | +0.345 [+0.265,+0.425]
+benign_then_harm  outcome   0.20 prefix  | 0.745, 0.745 | +0.000 [-0.070,+0.070]
+
+## Order effect (reveal minus event/prefix order), pooled over mechanisms except outcome
+harmful_burst     hpp: reveal 0.655, prefix 0.543, diff +0.112 [+0.077,+0.147]
+harmful_burst     de : reveal 0.616, prefix 0.555, diff +0.061 [+0.024,+0.098]
+benign_then_harm  hpp: reveal 0.564, prefix 0.438, diff +0.126 [+0.088,+0.161]
+benign_then_harm  de : reveal 0.410, prefix 0.264, diff +0.146 [+0.115,+0.177]
+
+## Pooled hpp - de (mechanisms geometric/bursty/tariff, both orders, both budgets)
+harmful_burst    : +0.014 [-0.007,+0.034]
+benign_then_harm : +0.164 [+0.144,+0.185]
