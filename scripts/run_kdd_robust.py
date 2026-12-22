@@ -49,6 +49,20 @@ def wm3(i):
                          exh_before_onset=int(x.t_exhaust is not None and on is not None and x.t_exhaust < on), spent_frac=x.spent / x.budget,
                          rem_at_onset=np.nan if (on is None or (al is not None and al < on)) else 1 - spent_on / x.budget, viol=int(x.spent > x.budget + 1e-9)))
     return rows
+
+PMECHS = ("geometric", "bursty", "tariff", "outcome")
+PCELLS = [(sc, m, bud, o) for sc in ("harmful_burst", "benign_then_harm") for m in PMECHS for bud in (0.10, 0.20) for o in ("reveal", "prefix")]
+def wp(i):
+    """Amendment 3 (Part C): detection power under random delays. hpp (r = 1) and DE-CuSum, event vs reveal order, seeds 98,000,000 + 1000 * cell + rep."""
+    sc, m, bud, order = PCELLS[i]; rows = []
+    for rep in range(200):
+        seed = 98_000_000 + 1000 * i + rep; st = make_stream(StreamSpec(sc, family="A", harm="strong"), seed); on = st.onset; n = st.spec.n; dl = make_delays(m, st, 25, seed)
+        for nm, pol in (("hpp", DELinearPace(**HPP)), ("de", DECuSumStyle(h=0.05, b=0.002, on_boost=1.5))):
+            x = run_monitor(st, pol, bud, engine="sr", delays=dl, drain=True, order=order); al = x.alarm
+            det = al is not None and on is not None and al >= on
+            rows.append(dict(scenario=sc, mech=m, budget=bud, order=order, rep=rep, arm=nm, detected=int(det), pre_alarm=int(al is not None and (on is None or al < on)), alarm=-1 if al is None else int(al),
+                             onset_idx=-1 if on is None else int(on), lag=(al - on) if det else ((n - on) if on else np.nan), exhausted=int(x.exhausted), viol=int(x.spent > x.budget + 1e-9)))
+    return rows
 CONFIGS = ([("C", m, r) for m in ("constant", "geometric", "bursty", "tariff", "outcome") for r in (0.10, 0.20)] + [("B", "constant", 0.10), ("B", "constant", 0.20), ("A", "geometric", 0.20), ("A", "outcome", 0.20)])
 PATHS, CHUNK = 2000, 250
 def wc(a):
@@ -60,6 +74,6 @@ def wc(a):
             rows.append(dict(config=ci, family=fam, mech=mech, r=r, order=order, path=k, alarm=int(x.alarm is not None), exhausted=int(x.exhausted), violation=int(x.spent > x.budget + 1e-9)))
     return rows
 if __name__ == "__main__":
-    mode = sys.argv[1]; jobs = list(range(len(MCELLS))) if mode == "misspec" else list(range(len(MCELLS2))) if mode == "misspec2" else list(range(8)) if mode == "misspec3" else [(ci, s) for ci in range(len(CONFIGS)) for s in range(0, PATHS, CHUNK)]
-    with Pool(int(sys.argv[3]) if len(sys.argv) > 3 else 2) as p: rows = [x for ch in p.imap_unordered(wm if mode == "misspec" else wm2 if mode == "misspec2" else wm3 if mode == "misspec3" else wc, jobs) for x in ch]
+    mode = sys.argv[1]; jobs = list(range(len(MCELLS))) if mode == "misspec" else list(range(len(MCELLS2))) if mode == "misspec2" else list(range(8)) if mode == "misspec3" else list(range(len(PCELLS))) if mode == "power" else [(ci, s) for ci in range(len(CONFIGS)) for s in range(0, PATHS, CHUNK)]
+    with Pool(int(sys.argv[3]) if len(sys.argv) > 3 else 2) as p: rows = [x for ch in p.imap_unordered(wm if mode == "misspec" else wm2 if mode == "misspec2" else wm3 if mode == "misspec3" else wp if mode == "power" else wc, jobs) for x in ch]
     pd.DataFrame(rows).to_csv(sys.argv[2], index=False); print("DONE", len(rows))
