@@ -1,0 +1,15 @@
+misspec3 rows 1600; budget violations 0; pre-onset alarm rate 0.0000
+
+benign_then_harm: rolling-horizon HPP minus DE-CuSum / minus hpp(r=1), paired by seed
+  constant100 : det 0.020 rem@onset 0.642 | vs DE -0.160 [-0.220,-0.105] | vs hpp(r=1) -0.325 [-0.390,-0.260]
+  constant25  : det 0.020 rem@onset 0.634 | vs DE +0.020 [+0.005,+0.040] | vs hpp(r=1) -0.330 [-0.400,-0.265]
+  geometric25 : det 0.050 rem@onset 0.632 | vs DE -0.155 [-0.220,-0.090] | vs hpp(r=1) -0.390 [-0.460,-0.320]
+  bursty25    : det 0.030 rem@onset 0.572 | vs DE -0.085 [-0.135,-0.040] | vs hpp(r=1) -0.345 [-0.410,-0.280]
+
+benign_burst exhaustion: rolling / hpp(r=1) / DE-CuSum
+  constant100 : 0.000 / 0.080 / 0.305
+  constant25  : 0.000 / 0.140 / 0.995
+  geometric25 : 0.000 / 0.065 / 0.195
+  bursty25    : 0.000 / 0.125 / 0.315
+
+frozen criterion: detection interval above 0 vs DE under all four mechanisms: False; exhaustion <= hpp(r=1) + 0.10 under all four: True -> variant NOT included; state the known-horizon requirement

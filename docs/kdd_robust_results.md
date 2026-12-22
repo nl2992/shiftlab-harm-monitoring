@@ -1,0 +1,15 @@
+# Protocol 12 Part A results: unknown-horizon robustness (tracker 5 / P1.2; 2026-12-22)
+Protocol: docs/kdd_robust_protocol.md (amendments 1 and 2, frozen before the runs). misspec2: 40 cells (2 scenarios x 4 delay mechanisms x r in {0.5, 0.75, 1, 1.5, 2}) x 200 reps x {hpp(n_hat = r n), DE-CuSum} = 16,000 paths, seeds 97,000,000 + 1000 * cell + rep, family A, strong harm, budget 10%, SR engine, random delays in reveal order; 0 budget violations; pre-onset alarms 0.0001 (hpp), 0.0005 (DE). misspec3: 1,600 paths of the rolling-horizon variant on the r = 1 seeds. Scripts scripts/analyze_kdd_robust.py, scripts/analyze_kdd_robust_rolling.py; raw output docs/kdd_robust_raw.txt, docs/kdd_robust_rolling_raw.txt; data artifacts/kdd_raw/robust_misspec{2,3}.csv.gz. (The earlier robust_misspec.csv predates the horizon and last_r fixes and is superseded.)
+
+## Result
+HPP needs the horizon to within about +/-25%.
+- Later-episode detection (HPP at r = 0.5 / 0.75 / 1 / 1.5 / 2): constant-25 delay 0.110 / 0.295 / 0.350 / 0.075 / 0.020; constant-100 0.135 / 0.285 / 0.345 / 0.075 / 0.030; geometric 0.125 / 0.260 / 0.440 / 0.090 / 0.045; bursty 0.045 / 0.215 / 0.375 / 0.090 / 0.025. Overestimating the horizon (r >= 1.5) makes HPP ration: remaining budget at onset rises to 0.82-0.89 but detection collapses.
+- Underestimating (r <= 0.75) spends early: benign-burst exhaustion 0.39-0.70 versus 0.07-0.14 at r = 1; remaining budget at onset falls to 0.34-0.43 at r = 0.5; exhaustion before onset up to 0.05. Exhaustion is 0 at r >= 1.5.
+- Advantage over DE-CuSum in later detection (paired interval above 0): constant-25 delay for r in [0.5, 1.5]; constant-100 and bursty for r in [0.75, 1]; geometric only at r = 1. At r = 1.5 and 2.0 under constant-100, geometric and bursty delays HPP is below DE-CuSum (e.g. geometric r = 1.5: -0.125 [-0.190, -0.055]; excess cost +79.9 [+56.3, +104.8] units, restricted mean detection time +72 events). DE-CuSum itself detects little in these cells because it exhausts (benign exhaustion 0.20-0.998).
+- Budget violations: 0 at every r, as the cap is enforced by the engine.
+
+## Rolling-horizon alternative (amendment 2): not included
+The frozen variant (remaining horizon = elapsed time, never reads n; one configuration) never exhausts (0.000 benign exhaustion in all four mechanisms) but over-preserves: later-episode detection 0.020-0.050 (HPP at r = 1: 0.345-0.440), below DE-CuSum by -0.085 to -0.160 under three mechanisms. The frozen criterion (detection interval above 0 versus DE under all four mechanisms) fails. No further variant is tried. Decision: state the known-horizon requirement.
+
+## Consequence for the paper
+HPP is recommended when the monitoring horizon (or the budget period) is known to about +/-25%; with a mis-stated horizon it either rations (over-estimate) or spends early (under-estimate), and past r = 1.5 it loses its advantage over DE-CuSum under non-constant delays. This belongs in the limitations and the regime discussion, not in the headline.
