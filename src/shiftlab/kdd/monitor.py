@@ -290,6 +290,17 @@ class DELinearPace(DECuSumStyle):
         super().observe(disagree, price, queried, ctx)
 
 
+class HorizonPacingOnly(DELinearPace):
+    """P0.1 ablation: hpp's horizon pacing with evidence pausing removed. The rate depends only on remaining budget, remaining horizon and the
+    400-event demand estimate; the DE statistic S is never consulted, so negative evidence cannot turn acquisition off (h and b are inert)."""
+
+    name = "pace_only"
+
+    def rate(self, ctx):
+        d = max(float(np.mean(self.win)), 1e-6)
+        return float(np.clip(self.boost * ctx.remaining / (max(self.nhr * ctx.n - ctx.t, 1) * d), 0.02, 1.0))
+
+
 class DEForecastPace(DECuSumStyle):
     """U11 baseline: forecast-aware pacing. Demand is forecast by a long-window mean (win events, default 2000) blended with the short 400-event mean
     (weight `w_long`), so a jump in disagreement mass is extrapolated less than in hpp. DE ON/OFF pausing as in hpp."""
@@ -834,6 +845,7 @@ POLICIES = {
     "uniform_temporal": UniformTemporal,
     "fixed_reserve": FixedReserve,
     "de_cusum_style": DECuSumStyle,
+    "pace_only": HorizonPacingOnly,
     "full_feedback": FullFeedback,
     "v1_reserve": V1Reserve,
     "v2_two_timescale": V2TwoTimescale,

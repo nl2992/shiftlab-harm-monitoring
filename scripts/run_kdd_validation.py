@@ -11,7 +11,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from shiftlab.kdd.burst import EPS, StreamSpec, make_stream  # noqa: E402
-from shiftlab.kdd.monitor import (DECuSumStyle, DELinearPace, DELinearPaceAccel, DELinearPaceReserveAccel, DEForecastPace, DERiskActive, DEPendCap, DEReserve, FixedGate, FixedReserve, FullFeedback, PacedGate, UniformHT, V1Reserve, V2TwoTimescale, V3EvidenceGrowth, run_monitor)  # noqa: E402
+from shiftlab.kdd.monitor import (DECuSumStyle, DELinearPace, DELinearPaceAccel, DELinearPaceReserveAccel, DEForecastPace, HorizonPacingOnly, DERiskActive, DEPendCap, DEReserve, FixedGate, FixedReserve, FullFeedback, PacedGate, UniformHT, V1Reserve, V2TwoTimescale, V3EvidenceGrowth, run_monitor)  # noqa: E402
 
 SCEN = ("harmful_burst", "benign_burst", "stable_null")
 CONF_SCEN = ("harmful_burst", "silent_deterioration", "transient_harmful_burst", "benign_burst", "stable_null")
@@ -64,7 +64,7 @@ def base_arms():
 
 def build(spec):
     kind, kw = spec
-    return {"fg": FixedGate, "uh": UniformHT, "ff": FullFeedback, "v1": V1Reserve, "v2": V2TwoTimescale, "v3": V3EvidenceGrowth, "paced": PacedGate, "fres": FixedReserve, "de": DECuSumStyle, "delin": DELinearPace, "delina": DELinearPaceAccel, "delinar": DELinearPaceReserveAccel, "dfore": DEForecastPace, "drisk": DERiskActive, "dres": DEReserve, "dpend": DEPendCap, "fg": FixedGate}[kind](**kw)
+    return {"fg": FixedGate, "uh": UniformHT, "ff": FullFeedback, "v1": V1Reserve, "v2": V2TwoTimescale, "v3": V3EvidenceGrowth, "paced": PacedGate, "fres": FixedReserve, "de": DECuSumStyle, "delin": DELinearPace, "dpace": HorizonPacingOnly, "delina": DELinearPaceAccel, "delinar": DELinearPaceReserveAccel, "dfore": DEForecastPace, "drisk": DERiskActive, "dres": DEReserve, "dpend": DEPendCap, "fg": FixedGate}[kind](**kw)
 
 
 def work(a):

@@ -278,3 +278,20 @@ def test_regime_harm_schedule():
     assert (rho[t0 - 500:t0 - 200] == sp.rho1).all() and (rho[t0 - 200:t0] == sp.rho0).all() and (rho[:t0 - 500] == sp.rho0).all()
     assert (rho[t0:t0 + 120] == sp.rho1).all() and (rho[t0 + 120:] == sp.rho0).all()
     assert (e[t0:t0 + 120] > 0.1).all() and (e[t0 + 120:] <= 0.1).all() and (e[:t0] <= 0.1).all()
+
+
+def test_pace_only_ignores_negative_evidence():
+    """P0.1: HorizonPacingOnly never switches acquisition off; hpp (DELinearPace) with huge h does."""
+    from shiftlab.kdd.monitor import Context, DELinearPace, HorizonPacingOnly
+    vd, vp = np.full(500, 0.1), np.ones(500)
+    ctx = Context(t=100, n=1000, remaining=50.0, budget=100.0, log_e=0.0, target=0.1, val_rate=0.1, mean_price=1.0)
+    po, hp = HorizonPacingOnly(h=1e6, b=0.001), DELinearPace(h=1e6, b=0.001)
+    for p in (po, hp):
+        p.reset(vd, vp, 0.1, 1000, 100.0)
+    for _ in range(200):  # strongly negative evidence
+        ctx.last_r = -1.0
+        po.observe(1.0, 1.0, False, ctx); hp.observe(1.0, 1.0, False, ctx)
+    assert hp.S < 0 and hp.rate(ctx) == 0.0  # the old "no-pause" proxy (h=1e6) pauses for ~h/b steps
+    assert po.rate(ctx) > 0.0
+    ctx.last_r = 0.0
+    assert po.rate(ctx) == pytest.approx(HorizonPacingOnly(h=0.03, b=0.002).__class__.rate(po, ctx))
