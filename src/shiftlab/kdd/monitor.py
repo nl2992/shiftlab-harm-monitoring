@@ -119,6 +119,7 @@ class Context:
     reserve_remaining: float = 0.0
     last_r: float = 0.0  # sum of the normalised increments processed this tick (0 if none; several simultaneous reveals add, each counted once)
     pending: int = 0  # purchased labels not yet revealed (past-only; known to the monitor)
+    max_price: float = 1.0  # DECLARED maximum tariff (what the engine enforces the cap with); policies may read it, never the realised prices
     proxy: float = 0.0  # current-event side signal (0 if the stream has none); known before the coin, independent of the label
 
 
@@ -409,18 +410,16 @@ class DELinearPaceReserveAccel(DELinearPaceAccel):
         super().__init__(**kw)
         self.rf = reserve_frac
         self.acc_log = []
-        self.max_price_hint = 1.0
 
     def reset(self, val_disagree, val_price, target, n, budget):
         super().reset(val_disagree, val_price, target, n, budget)
         self.acc_log = []
-        self.max_price_hint = 2.5 if float(np.std(val_price)) > 0 else 1.0  # declared maximum tariff of the generators (unit tariffs, or U[0.5, 2.5])
 
     def rate(self, ctx):
         q = DELinearPace.rate(self, ctx)
         if q > 0.0 and self.rsum / self.aw > self.thr:
             floor = self.rf * ctx.budget * (1.0 - ctx.t / max(ctx.n, 1))
-            if ctx.remaining - self.max_price_hint >= floor:
+            if ctx.remaining - ctx.max_price >= floor:
                 self.acc_log.append((ctx.t, ctx.remaining, floor)); q = min(1.0, q * self.mult)
         return q
 
@@ -729,7 +728,7 @@ def run_monitor(
     rand = delays is not None
     delay = delay or (1 if rand else 0)  # truthy => delayed mode
     stop = n
-    ctx = Context(0, n, budget, budget, 0.0, target, float(np.mean(stream.val_disagree)), mean_price)
+    ctx = Context(0, n, budget, budget, 0.0, target, float(np.mean(stream.val_disagree)), mean_price, max_price=max_price)
 
     def _push(t, v, b, f):
         """Queue the factor of event t and return the factors revealed by clock t (reveal order)."""

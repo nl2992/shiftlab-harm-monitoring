@@ -264,7 +264,7 @@ def test_reserve_accel_never_spends_below_reserve():
         pol = DELinearPaceReserveAccel(h=0.03, b=0.002, on_boost=1.0, win=300, thr=0.003, mult=4.0, reserve_frac=0.5)
         r = run_monitor(st, pol, 0.10, engine="sr", delay=25, drain=True)
         assert r.spent <= r.budget + 1e-9
-        for t, rem, floor in pol.acc_log: assert rem - pol.max_price_hint >= floor - 1e-9
+        for t, rem, floor in pol.acc_log: assert rem - st.max_price >= floor - 1e-9  # declared max tariff, not inferred
         n_acc += len(pol.acc_log)
     assert n_acc > 0
 
