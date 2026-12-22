@@ -135,3 +135,6 @@ H-R1: de_cusum@mix loses more (delay 0 -> 100) than v2@sr in 4 of 4 informative 
 ## Uninformative controls (full feedback never alarms at delay 0): any capped-arm alarms
 
 0 alarms in 18000 runs over 8 tasks.
+
+## Correction check (2026-12-22): horizon-fix re-run, tracker 5 / P0.3
+Re-ran all 58,719 paths (seeds 85,000,000+, same tasks and arms). Alarm, spend, exhaustion and violation columns are identical in every row; only the `pending` column (labels unrevealed at stop) differs, in 31 rows. The analysis output is byte-identical to the one above, so no number in this document or in the manuscript changes. Archive replaced for the `pending` column.
