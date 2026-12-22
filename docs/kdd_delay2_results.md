@@ -109,3 +109,10 @@ Raw data: artifacts/kdd_raw/ablate_confirm.csv.gz.
 
 ## Post-hoc note on Gate 2 (2026-12-19, added after the result)
 H-A (detection superiority over delay-unaware DE-CuSum) was frozen as written and is NOT MET; that record is unchanged. The data do support a different, weaker claim that was not a frozen hypothesis: detection **non-inferiority** with a benign-burst exhaustion **advantage**. V2 - de = -0.004 [-0.013, +0.004], which lies inside a +/-0.02 band; V2 - de on benign exhaustion is -0.273 [-0.289, -0.258] at 10% budget. This reframing is post hoc, chosen after seeing the result, and the +/-0.02 margin was not pre-registered. It should be confirmed on a fresh seed block with a frozen non-inferiority margin before being stated as a confirmed result. Gate 2 stays as the roadmap's decision rule; it was not too strict, since the superiority claim it targets is the one the data reject.
+
+## Correction (2026-12-22): re-run with the horizon fix (U02), tracker 5 / P0.3
+Same protocol, panel and seeds (83,000,000+); 374,400 arm-paths, 0 budget violations, 0/4,800 stable-null false alarms per arm. Exhaustion and delay-0 results are unchanged; detection at delays 25-200 falls (late reveals no longer count after the horizon). The hypothesis verdicts are unchanged (H-A not met; H-C met; H-E met) but the text above is pre-correction. Corrected values:
+- H-A: V2 minus DE-CuSum pooled **-0.013 [-0.021, -0.004]** (was -0.004 [-0.013, +0.004]); 10% budget **-0.021 [-0.036, -0.007]**, 20% -0.004 [-0.010, +0.002]. The 10%-only lower bound is below -0.03; the pooled bound is within it. V2 minus de_pa +0.171 (10%), -0.106 (20%).
+- H-E: trigger removal +0.002 [-0.003, +0.006] on detection (was +0.001).
+- Pooled detection / benign exhaustion: de 0.466 / 0.253; v2 0.453 / 0.104; v2_noburst 0.455 / 0.102; v2_nopause 0.416 / 0.544; de_pa 0.421 / 0.833; v2_pa 0.423 / 0.541; fixed_reserve 0.531 / 0.787; paced_gate 0.322 / 0.203; full feedback 0.730.
+Full regenerated output: docs/kdd_delay2_results_corrected.md. Data: artifacts/kdd_raw/ablate_confirm.csv.gz (replaced; the pre-fix archive is in git history).

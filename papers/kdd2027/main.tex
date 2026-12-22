@@ -172,21 +172,21 @@ HPP keeps $39$ points more of its budget at the prefix end ($53$ points at a 5\%
 \caption{Confirmatory ablation, SR engine, pooled over delays 25/100/200, budgets 10\%/20\% and three onsets. Detection: strong harmful burst; exhausted: share of benign bursts on which the whole budget is spent.}\label{tab:abl}
 \begin{tabular}{lrr}\toprule
 arm & detection & benign burst exhausted\\\midrule
-DE-CuSum-style & 0.469 & 0.253\\
-V2 & 0.465 & 0.104\\
-V2 without burst trigger & 0.466 & 0.102\\
-V2 without pausing & 0.442 & 0.544\\
+DE-CuSum-style & 0.466 & 0.253\\
+V2 & 0.453 & 0.104\\
+V2 without burst trigger & 0.455 & 0.102\\
+V2 without pausing & 0.416 & 0.544\\
 DE-CuSum, defer-pause & 0.421 & 0.833\\
-V2, defer-pause & 0.449 & 0.541\\
-calendar reserve & 0.536 & 0.787\\
-paced gating & 0.324 & 0.203\\
+V2, defer-pause & 0.423 & 0.541\\
+calendar reserve & 0.531 & 0.787\\
+paced gating & 0.322 & 0.203\\
 full feedback (uncapped) & 0.730 & 0.000\\\bottomrule
 \end{tabular}
 \end{table}
 \begin{figure*}[t]\centering\includegraphics[width=\textwidth]{fig_delay.pdf}
 \caption{Confirmatory ablation (SR engine, strong harmful burst; 95\% normal intervals over paths): detection and benign-burst budget exhaustion against label delay. The delay-unaware DE-CuSum and V2 detect equally; V2 exhausts the budget less; the calendar reserve detects most at 20\% but exhausts on nearly every benign burst.}\label{fig:delay}
 \end{figure*}
-\textbf{Findings.} (1) \emph{No detection advantage.} V2 minus delay-unaware DE-CuSum is $-0.004$ ($[-0.013,+0.004]$) pooled, $-0.006$ at 10\% and $-0.003$ at 20\% budget. The pre-registered detection hypothesis is not met; against the defer-pause variant V2 gains $+0.19$ at 10\% and loses $0.10$ at 20\%, so that comparator is not a meaningful delay-adapted baseline. (2) \emph{A budget-preservation advantage.} On benign bursts V2 exhausts the budget less often than DE-CuSum by $0.273$ ($[-0.289,-0.258]$) at a 10\% budget and delays 25--200, and by $0.024$ at 20\%; at delay 0 the gap is $0.068$. V2 thus matches DE-CuSum on detection, within the $0.03$ margin, and lowers benign exhaustion at delay. (3) \emph{The disagreement-burst trigger is inert.} Removing it changes detection by $+0.001$ ($[-0.003,+0.005]$) and exhaustion by $-0.002$; the behaviour comes from horizon-preserving pacing together with pausing (without pausing exhaustion rises to 0.544). (4) \emph{Defer-pause degenerates.} Once $d\ge1/(q\rho)$ some label is almost always pending, so the rule never pauses; it matches V2 without pausing and exhausts on 83\% of benign bursts. We could not find a pending-aware rule that beats V2 and did not pursue one further. (5) At delay 0, V2's detection is within 0.012 of DE-CuSum. (6) The calendar reserve detects the most among capped arms (0.536; 0.65--0.76 at a 20\% budget) but exhausts on 79\% of benign bursts; full feedback reaches 0.73, so a large information-to-practice gap remains. In the development screen no capped arm exceeded 0.11 at a 5\% budget with delay (5\% was not part of the confirmatory panel).
+\textbf{Findings.} (1) \emph{No detection advantage.} V2 minus delay-unaware DE-CuSum is $-0.013$ ($[-0.021,-0.004]$) pooled, $-0.021$ ($[-0.036,-0.007]$) at 10\% and $-0.004$ at 20\% budget. The pre-registered detection hypothesis is not met; against the defer-pause variant V2 gains $+0.17$ at 10\% and loses $0.11$ at 20\%, so that comparator is not a meaningful delay-adapted baseline. (2) \emph{A budget-preservation advantage.} On benign bursts V2 exhausts the budget less often than DE-CuSum by $0.273$ ($[-0.289,-0.258]$) at a 10\% budget and delays 25--200, and by $0.024$ at 20\%; at delay 0 the gap is $0.068$. V2 thus stays within the $0.03$ margin of DE-CuSum on pooled detection (at the 10\% budget alone the lower bound is $-0.036$) and lowers benign exhaustion at delay. (3) \emph{The disagreement-burst trigger is inert.} Removing it changes detection by $+0.002$ ($[-0.003,+0.006]$) and exhaustion by $-0.002$; the behaviour comes from horizon-preserving pacing together with pausing (without pausing exhaustion rises to 0.544). (4) \emph{Defer-pause degenerates.} Once $d\ge1/(q\rho)$ some label is almost always pending, so the rule never pauses; it matches V2 without pausing and exhausts on 83\% of benign bursts. We could not find a pending-aware rule that beats V2 and did not pursue one further. (5) At delay 0, V2's detection is within 0.012 of DE-CuSum. (6) The calendar reserve detects the most among capped arms (0.531; 0.63--0.76 at a 20\% budget) but exhausts on 79\% of benign bursts; full feedback reaches 0.73, so a large information-to-practice gap remains. In the development screen no capped arm exceeded 0.11 at a 5\% budget with delay (5\% was not part of the confirmatory panel).
 
 \textbf{Engine effect.} In our first confirmatory run DE-CuSum on the \emph{mix} engine fell from 0.43 detection at delay 0 to 0.10 at delay 100 (legacy convention; 0.16 after draining on development seeds), while V2 on the SR engine did not: part of the apparent delay robustness of V2 is the engine, which an engine-matched comparison removes.
 
