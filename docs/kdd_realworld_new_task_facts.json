@@ -1,0 +1,56 @@
+{
+  "bank:YES": {
+    "events": 36169,
+    "disagreements": 2773,
+    "rate": 0.0767,
+    "task_index": 0
+  },
+  "bank:NO": {
+    "events": 36169,
+    "disagreements": 233,
+    "rate": 0.0064,
+    "task_index": 1
+  },
+  "creditcard:FRAUD": {
+    "events": 160000,
+    "disagreements": 241,
+    "rate": 0.0015,
+    "task_index": 2
+  },
+  "creditcard:LEGIT": {
+    "events": 160000,
+    "disagreements": 96,
+    "rate": 0.0006,
+    "task_index": 3
+  },
+  "kdd99:NORMAL": {
+    "events": 160000,
+    "disagreements": 3155,
+    "rate": 0.0197,
+    "task_index": 4
+  },
+  "kdd99:SMURF": {
+    "events": 160000,
+    "disagreements": 100,
+    "rate": 0.0006,
+    "task_index": 5
+  },
+  "kdd99:NEPTUNE": {
+    "events": 160000,
+    "disagreements": 35,
+    "rate": 0.0002,
+    "task_index": 6
+  },
+  "eeg:C1": {
+    "events": 11984,
+    "disagreements": 2006,
+    "rate": 0.1674,
+    "task_index": 7
+  },
+  "eeg:C2": {
+    "events": 11984,
+    "disagreements": 259,
+    "rate": 0.0216,
+    "task_index": 8
+  }
+}
