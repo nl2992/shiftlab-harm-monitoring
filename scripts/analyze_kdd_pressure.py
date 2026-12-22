@@ -47,6 +47,8 @@ for sc, tar, bud in cells:
         spent = float(np.sum(st.price[:t0][r.queried[:t0]])); Rt0.append(1 - spent / r.budget)
         q = np.asarray(r.q); floor_share.append(float(np.mean(np.isclose(q[:t0][q[:t0] > 0], QMIN))) if (q[:t0] > 0).any() else 0.0)
     K = np.array(Ks); pre = K[:, :onset]; v = pre[~np.isnan(pre)]
+    if v.size == 0:  # every pre-onset step is clipped at q = 1 (spends no more than the unclipped formula): (P) holds vacuously
+        P(f"{sc:26s} {tar:8s} {bud:.2f} | all steps clipped at q=1 | R(t0)/B mean {np.mean(Rt0):.3f} q05 {np.quantile(Rt0, .05):.3f}"); continue
     env = np.nan_to_num(np.nanpercentile(np.where(np.isnan(K), -np.inf, K)[:, :], 99, axis=0), nan=1.0, neginf=1.0, posinf=1.0)
     env = np.clip(np.maximum(env, 0.0), 0.0, None); env_pad = np.maximum(env, 0.05)
     pimax = 1.0 if tar == "unit" else 2.5; B = bud * n * (1.0 if tar == "unit" else 1.5)
