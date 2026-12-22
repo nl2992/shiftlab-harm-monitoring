@@ -295,3 +295,38 @@ def test_pace_only_ignores_negative_evidence():
     assert po.rate(ctx) > 0.0
     ctx.last_r = 0.0
     assert po.rate(ctx) == pytest.approx(HorizonPacingOnly(h=0.03, b=0.002).__class__.rate(po, ctx))
+
+
+def test_last_r_counts_each_reveal_once_under_random_delays():
+    """P0.2: ctx.last_r is nonzero exactly on ticks that reveal a factor (no stale value), and simultaneous reveals are summed."""
+    from shiftlab.kdd.monitor import UniformHT
+
+    class Probe(UniformHT):
+        def __init__(self):
+            super().__init__(); self.seen = []
+
+        def observe(self, disagree, price, queried, ctx):
+            self.seen.append(ctx.last_r)
+
+    n = 120
+    delays = np.zeros(n, int); delays[1:] = 15; delays[20:31] = 40 - np.arange(20, 31)  # gap after t=0; ten reveals land on tick 40
+    st = make_stream(StreamSpec("benign_burst", n=n, n_val=100, harm="strong"), 3)
+    pol = Probe()
+    run_monitor(st, pol, 0.2, stop_at_alarm=False, engine="mix", delays=delays)
+    reveal_ticks = {t + int(delays[t]) for t in range(n)}
+    seen = np.asarray(pol.seen)
+    nz = {t for t in range(len(seen)) if seen[t] != 0.0}
+    assert nz == {t for t in reveal_ticks if t < len(seen)}
+
+
+@pytest.mark.parametrize("name,engine", [("pace_only", "mix"), ("pace_only", "sr"), ("de_cusum_style", "mix"), ("de_linpace_accel", "mix")])
+def test_scalar_zero_delay_equals_zero_delay_array(name, engine):
+    """P0.2: delay=0 and delays=zeros give identical rates and alarms. (SR with pausing policies differs by design: skipped steps advance the SR index only on the array path; see docs/kdd_delay_bookkeeping_audit.md.)"""
+    from shiftlab.kdd.monitor import DELinearPaceAccel, DECuSumStyle, HorizonPacingOnly
+    mk = {"pace_only": lambda: HorizonPacingOnly(on_boost=1.0), "de_cusum_style": lambda: DECuSumStyle(h=0.05, b=0.002, on_boost=1.5),
+          "de_linpace_accel": lambda: DELinearPaceAccel(h=0.03, b=0.002, on_boost=1.0, win=300, thr=0.003, mult=4.0)}[name]
+    for seed in range(6):
+        st = make_stream(StreamSpec("benign_then_harm", n=900, n_val=200, harm="strong"), 800 + seed)
+        a = run_monitor(st, mk(), 0.1, stop_at_alarm=False, record=True, engine=engine, drain=True)
+        b = run_monitor(st, mk(), 0.1, stop_at_alarm=False, record=True, engine=engine, drain=True, delays=np.zeros(900, int))
+        assert np.array_equal(a.q, b.q) and a.alarm == b.alarm

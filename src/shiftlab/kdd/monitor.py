@@ -117,7 +117,7 @@ class Context:
     val_rate: float  # validation disagreement rate
     mean_price: float
     reserve_remaining: float = 0.0
-    last_r: float = 0.0  # normalised increment of the previous event (past-only for policies)
+    last_r: float = 0.0  # sum of the normalised increments processed this tick (0 if none; several simultaneous reveals add, each counted once)
     pending: int = 0  # purchased labels not yet revealed (past-only; known to the monitor)
     proxy: float = 0.0  # current-event side signal (0 if the stream has none); known before the coin, independent of the label
 
@@ -762,6 +762,7 @@ def run_monitor(
                             break
             break
         ctx.t, ctx.remaining, ctx.log_e = t, remaining, log_e
+        ctx.last_r = 0.0  # P0.2: policies see only increments processed THIS tick (no stale value on ticks without a reveal)
         ctx.pending = n_req - n_rel
         ctx.proxy = float(stream.proxy[t]) if stream.proxy is not None else 0.0
         ctx.reserve_remaining = policy.reserve(ctx)
@@ -781,7 +782,7 @@ def run_monitor(
                     if f0:
                         t_final = t
                     log_e = proc.update(v0, bound=b0)
-                    ctx.last_r = v0 / b0
+                    ctx.last_r += v0 / b0
             else:
                 log_e = proc.log_e_value
             if record:
@@ -805,7 +806,7 @@ def run_monitor(
                 if f0:
                     t_final = t
                 log_e = proc.update(v0, bound=b0)
-                ctx.last_r = v0 / b0
+                ctx.last_r += v0 / b0
         else:
             log_e = proc.update(value, bound=bound)
             ctx.last_r = value / bound
