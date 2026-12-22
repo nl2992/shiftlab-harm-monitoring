@@ -84,3 +84,16 @@ de_linpace cfg6 - v2 cfg8: late -0.014 [-0.034,+0.005] (n=2700)  exhaustion -0.0
 paced_gate - v2 cfg8: late +0.002 [-0.017,+0.021] (n=2700)  exhaustion +0.304 [+0.270,+0.339] (n=900)
 fixed_reserve cfg10 - v2 cfg1: late +0.121 [+0.101,+0.140] (n=2700)  exhaustion +0.759 [+0.730,+0.786] (n=900)
 ```
+
+## Correction (2026-12-22): horizon-boundary re-run (tracker 5, P0.3)
+Tuning (seeds 89.1M, 20,400 rows) and held-out evaluation (89.2M, 50,400 rows) were re-run with the horizon fix in force; 0 budget violations. The frozen selection rule picked the same configurations for seven of eight families; V2's picks changed from cfgs {1, 8} to {0, 1} (old picks: docs/kdd_baselines_picks_prefix.json). Exhaustion is unchanged everywhere; later-episode detection falls by 0-3 points.
+| point | previous late / exh | corrected |
+|---|---|---|
+| HPP (DE + horizon pacing, cfg 3) | 0.543 / 0.104 | 0.516 / 0.104 |
+| HPP cfg 6 | 0.385 / 0.040 | 0.367 / 0.040 |
+| V2 cfg 1 | 0.470 / 0.241 | 0.441 / 0.241 |
+| V2 best-J | cfg 8: 0.399 / 0.072 | cfg 0: 0.386 / 0.072 |
+| DE tuned (cfg 4) | 0.333 / 0.228 | 0.329 / 0.228 |
+| paced gating | 0.401 / 0.377 | 0.397 / 0.377 |
+| calendar reserve (cfg 10) | 0.590 / 1.000 | 0.588 / 1.000 |
+Paired comparisons (docs/kdd_baselines_ci_raw.txt): HPP cfg 3 minus V2 max-late +0.074 [+0.056, +0.093] late, -0.137 exhaustion (previously +0.073 / -0.137); HPP cfg 3 minus V2 best-J +0.130 late; v2_noburst minus V2 cfg 0 -0.009 [-0.019, +0.003] late. H-B1 (no point 0.03-better on both axes), H-B2 (4 of 7 families dominated) and H-B3 (trigger equivalent within 0.03) are unchanged. Data: artifacts/kdd_raw/baselines_{tune,eval}.csv.gz (replaced). Figures not yet regenerated (P2.5).

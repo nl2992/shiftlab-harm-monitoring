@@ -46,7 +46,7 @@ P0 -> P1.1 -> P1.5 -> P1.4 / acceleration -> P1.2/1.3 (real data) -> P2 -> P3. T
 - [ ] P3.5 Open PR kdd-2027-eup -> main with ccd_pr tools; merge only after CI and user go-ahead.
 
 ## Headline numbers to keep consistent (from the roadmap review; verify against archives before citing)
-HPP vs DE-CuSum: later detection +11.6 pp A / +10.4 pp C ([10.5,12.8] / [9.0,11.8]); first-episode -0.9 / -2.3 pp; 0 violations. Operational: within 800 events +6.7 / +4.4 pp; RMST -17.1 / -16.5 events; excess cost -6.1 / -8.6. Held-out frontier: HPP 54.3% det / 10.4% exh; V2 47.0 / 24.1; tuned DE-CuSum 33.3 / 22.8; paced gating 40.1 / 37.7; calendar reserve 59.0 / 100.0 (some rows predate the horizon fix). Electricity UP: HPP under-acquires vs DE-CuSum 96.3%. Acceleration (Protocol 8): later -0.8 / -1.1 pp, benign exhaustion +4.3 / +5.8 pp.
+HPP vs DE-CuSum: later detection +11.6 pp A / +10.4 pp C ([10.5,12.8] / [9.0,11.8]); first-episode -0.9 / -2.3 pp; 0 violations. Operational: within 800 events +6.7 / +4.4 pp; RMST -17.1 / -16.5 events; excess cost -6.1 / -8.6. Held-out frontier (horizon-corrected 2026-12-22): HPP 51.6% det / 10.4% exh; V2 44.1 / 24.1; tuned DE-CuSum 32.9 / 22.8; paced gating 39.7 / 37.7; calendar reserve 58.8 / 100.0. Electricity UP: HPP under-acquires vs DE-CuSum 96.3%. Acceleration (Protocol 8): later -0.8 / -1.1 pp, benign exhaustion +4.3 / +5.8 pp.
 
 ## Log
 (append one line per tick: date, item, evidence)
@@ -57,3 +57,4 @@ HPP vs DE-CuSum: later detection +11.6 pp A / +10.4 pp C ([10.5,12.8] / [9.0,11.
 2026-12-22 P0.3: noninf re-run analysed; V2-DE detection A -0.0062, C +0.0067 (was +0.0008/+0.0142); main.tex line 94 and results doc updated; remaining: held-out baselines, realprefix2, figures
 2026-12-22 P0.3: launched held-out baselines tune re-run (run_kdd_baselines.py tune -> artifacts/dev/baselines_tune_fixed.csv, seeds 89.1M, 8 workers, log scratchpad/btune.log); next: select (record whether picks change), eval to baselines_eval_fixed.csv (89.2M), analyse, update Table 3/Sec 6.2
 2026-12-22 P0.3: baselines tune re-run done (20,400 rows); frozen selection rule on corrected data: all families unchanged EXCEPT v2 picks [1,8] -> [0,1] (old picks kept in docs/kdd_baselines_picks_prefix.json); eval launched on new picks (89.2M, artifacts/dev/baselines_eval_fixed.csv, log scratchpad/beval.log)
+2026-12-22 P0.3: held-out baselines eval re-run and analysed; HPP 0.543->0.516 late (exh 0.104 same); main.tex Table 3 + Sec 6.2 updated; archives replaced; remaining: realprefix2, figures

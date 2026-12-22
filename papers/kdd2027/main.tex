@@ -100,21 +100,21 @@ We tuned eight acquisition families with up to twelve configurations each on dev
 \caption{Held-out frontier points: later-episode detection (pooled over three late scenarios and delays 25/100/200) and benign-burst exhaustion at a 10\% budget.}\label{tab:front}
 \begin{tabular}{lrr}\toprule
 family (configuration) & late detection & exhaustion\\\midrule
-DE with horizon pacing (3) & 0.543 & 0.104\\
-DE with horizon pacing (6) & 0.385 & 0.040\\
-V2 (1) & 0.470 & 0.241\\
-V2 (8) & 0.399 & 0.072\\
-V2 without trigger (0) & 0.402 & 0.082\\
-V2 without trigger (1) & 0.467 & 0.239\\
-DE (tuned, 4) & 0.333 & 0.228\\
+DE with horizon pacing (3) & 0.516 & 0.104\\
+DE with horizon pacing (6) & 0.367 & 0.040\\
+V2 (1) & 0.441 & 0.241\\
+V2 (0) & 0.386 & 0.072\\
+V2 without trigger (0) & 0.377 & 0.082\\
+V2 without trigger (1) & 0.439 & 0.239\\
+DE (tuned, 4) & 0.329 & 0.228\\
 DE with pending cap & 0.347 & 0.138\\
-DE with reserve (10) & 0.329 & 0.208\\
-paced gating & 0.401 & 0.377\\
-calendar reserve (10) & 0.590 & 1.000\\\bottomrule
+DE with reserve (10) & 0.319 & 0.208\\
+paced gating & 0.397 & 0.377\\
+calendar reserve (10) & 0.588 & 1.000\\\bottomrule
 \end{tabular}
 \end{table}
 \begin{figure}[t]\centering\includegraphics[width=0.9\columnwidth]{fig_frontier.pdf}\caption{Held-out frontier (Table~\ref{tab:front}): each point is one selected configuration. Up and to the left is better.}\label{fig:front}\end{figure}
-Horizon pacing is the active ingredient (Table~\ref{tab:front}, Fig.~\ref{fig:front}). DE with horizon pacing at its development-selected configuration reaches $0.543$ later-episode detection at $0.104$ exhaustion; against V2's most sensitive point it is $+7.3$ points ($[+5.4,+9.2]$) in detection and $13.7$ points lower in exhaustion. Tuning DE alone does not close the gap ($0.333$ at $0.228$). No selected point of another family is $0.03$-better than V2 on both axes, V2 improves on four of seven other families, and removing the burst trigger changes detection by $+0.003$ ($[-0.008,+0.014]$) and exhaustion by $+0.010$: the trigger is dropped, and HPP is the simplest algorithm that carries the benefit.
+Horizon pacing is the active ingredient (Table~\ref{tab:front}, Fig.~\ref{fig:front}). DE with horizon pacing at its development-selected configuration reaches $0.516$ later-episode detection at $0.104$ exhaustion; against V2's most sensitive point it is $+7.4$ points ($[+5.6,+9.3]$) in detection and $13.7$ points lower in exhaustion. Tuning DE alone does not close the gap ($0.329$ at $0.228$). No selected point of another family is $0.03$-better than V2 on both axes, V2 improves on four of seven other families, and removing the burst trigger changes detection by $-0.009$ ($[-0.019,+0.003]$) and exhaustion by $+0.010$: the trigger is dropped, and HPP is the simplest algorithm that carries the benefit.
 
 \subsection{Confirmation of horizon-paced pausing}\label{sec:hpp}
 Protocol 4 confirmed HPP on fresh seeds (89.4M): 240 cells, 200 replications on family A and 100 on family C, five arms, 180{,}000 arm-paths, zero budget violations. A label that would be revealed at or after the horizon is not released, so no detection comes from outside the monitored window (the first version of the run released them; the corrected run uses the same streams and lowers later-episode detection by about one point).
