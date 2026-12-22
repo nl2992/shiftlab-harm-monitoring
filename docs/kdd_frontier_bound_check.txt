@@ -1,0 +1,4 @@
+kl(0.9,0.05) = 2.3762 nats; kappa = 0.01851
+information-theoretic necessary labels, one episode  : kl/kappa   = 128.4  -> 129
+information-theoretic necessary labels, both episodes: 2kl/kappa  = 256.7  -> 257
+fixed equal-allocation oracle benchmark (exact randomised tests, docs/kdd_frontier_raw.txt): 240 labels per episode for ~0.90 power -> 480 total

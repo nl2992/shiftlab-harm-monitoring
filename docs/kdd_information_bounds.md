@@ -48,3 +48,6 @@ Bound requires kl(power, alpha_actual) <= N kappa for ANY level-alpha test.
 | 300 | 0.042 | 0.490 | 0.880 | 1.443 | yes |
 | 500 | 0.042 | 0.676 | 1.527 | 2.404 | yes |
 | 1000 | 0.043 | 0.913 | 2.578 | 4.808 | yes |
+
+## Note (2026-12-22, P0.4): which number is a bound
+At rho 0.41, strong harm (kappa 0.01851), alpha 0.05, power 0.9: one episode needs at least kl/kappa = 128 labels (table above) and two episodes at once need at least 2kl/kappa = 257 labels (`scripts/check_frontier_bound.py`). These are information-theoretic necessary bounds. The 240 labels per episode (480 for both) are the cost of a fixed-sample exact randomised test at equal allocation (docs/kdd_frontier_raw.txt): an oracle benchmark, not a bound, and not binding on adaptive acquisition.
