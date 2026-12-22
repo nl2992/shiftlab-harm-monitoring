@@ -74,15 +74,15 @@ We calibrated at the least-favourable null (excess exactly $\eps$ with a disagre
 \begin{tabular}{llrrr}\toprule
 family & delay mechanism & DE-CuSum (mix) & paced (SR) & V2 (SR)\\\midrule
 C & constant & .002/.004 & .002/.006 & .005/.010\\
-C & geometric & .005/.007 & .003/.010 & .008/.015\\
-C & bursty congestion & .006/.005 & .002/.007 & .006/.010\\
-C & tariff-dependent & .002/.005 & .002/.006 & .006/.010\\
-C & \textbf{outcome-dependent} & \textbf{.040}/.035 & .003/.009 & .006/.025\\
-A & outcome-dependent (20\%) & \textbf{.049} & .016 & .027\\
+C & geometric & .005/.010 & .003/.010 & .009/.013\\
+C & bursty congestion & .006/.006 & .002/.007 & .005/.012\\
+C & tariff-dependent & .002/.006 & .002/.006 & .008/.012\\
+C & \textbf{outcome-dependent} & \textbf{.040}/.036 & .003/.009 & .007/.027\\
+A & outcome-dependent (20\%) & \textbf{.052} & .016 & .028\\
 B (null violated) & constant & \textbf{.085}/\textbf{.085} & .037/\textbf{.080} & .026/\textbf{.055}\\\bottomrule
 \end{tabular}
 \end{table}
-Table~\ref{tab:valid} shows that every arm passes (largest simultaneous upper bound 2.05\%) under constant, geometric, bursty and tariff-dependent delays on family C and geometric delays on family A, as the reveal-order proposition predicts. Family B, with identical clustering but a violated conditional null, reaches 2.6--8.5\% ever-alarm depending on arm and budget (upper bounds up to 9.8\%; above 5\% for DE-CuSum and, at a 20\% budget, for paced gating and V2), so the earlier failure on clustered arrivals is caused by the violated null, not by temporal dependence. Outcome-dependent delays (costly outcomes revealed early) inflate false alarms by 6--20$\times$ for DE-CuSum (to 4.9\% on family A, upper bound 5.9\%) and about 1.7-fold for V2: validity is not claimed for informative delays.
+Table~\ref{tab:valid} shows that every arm passes (largest simultaneous upper bound 2.47\%) under constant, geometric, bursty and tariff-dependent delays on family C and geometric delays on family A, as the reveal-order proposition predicts. Family B, with identical clustering but a violated conditional null, reaches 2.6--8.5\% ever-alarm depending on arm and budget (upper bounds up to 9.8\%; above 5\% for DE-CuSum and, at a 20\% budget, for paced gating and V2), so the earlier failure on clustered arrivals is caused by the violated null, not by temporal dependence. Outcome-dependent delays (costly outcomes revealed early) inflate false alarms by 4--20$\times$ for DE-CuSum (to 5.2\% on family A, upper bound 6.2\%) and up to 2-fold for V2: validity is not claimed for informative delays.
 
 
 \section{Controlled Experiments}\label{sec:exp}
