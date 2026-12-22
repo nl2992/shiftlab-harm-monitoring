@@ -27,8 +27,14 @@ def work(a):
     return rows
 if __name__ == "__main__":
     out = sys.argv[1]; first = True; n = 0
+    todo = list(enumerate(CELLS))
+    if os.path.exists(out):  # resume: skip cells already complete in OUT (REPS x arms rows); each cell is appended as one chunk
+        d = pd.read_csv(out); key = ["scenario", "harm", "onset", "delay", "budget", "family"]
+        done = {tuple(k) for k, g in d.groupby(key) if len(g) == REPS * len(KEEP)}
+        todo = [(i, c) for i, c in todo if tuple(c[k] for k in key) not in done]; first = False; n = len(d)
+        print(f"resume: {len(CELLS) - len(todo)} cells done, {len(todo)} to run", flush=True)
     with Pool(int(sys.argv[2]) if len(sys.argv) > 2 else 8) as p:
-        for k, ch in enumerate(p.imap_unordered(work, list(enumerate(CELLS)))):
+        for k, ch in enumerate(p.imap_unordered(work, todo)):
             pd.DataFrame(ch).to_csv(out, mode="w" if first else "a", header=first, index=False); first = False; n += len(ch)
             print(f"cell {k+1}/{len(CELLS)} rows {n}", flush=True)
     print("DONE", n, flush=True)
