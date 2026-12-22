@@ -1,0 +1,39 @@
+## Held-out frontier points (SR engine, family A, 10% budget, strong harm; 300 reps per cell)
+       family  cfg   late    exh  viol    pre                                                                             params       J
+           de    4 0.3148 0.2356     0 0.0000                                           {"h": 0.05, "b": 0.001, "on_boost": 1.5}  0.0793
+           de    0 0.3922 0.4756     0 0.0000                                           {"h": 0.03, "b": 0.001, "on_boost": 1.5} -0.0833
+   de_linpace    6 0.3596 0.0300     0 0.0000                                           {"h": 0.05, "b": 0.001, "on_boost": 1.0}  0.3296
+   de_linpace    0 0.4481 0.0444     0 0.0000                                           {"h": 0.03, "b": 0.001, "on_boost": 1.0}  0.4037
+   de_linpace    3 0.5185 0.0944     0 0.0000                                           {"h": 0.03, "b": 0.002, "on_boost": 1.0}  0.4241
+   de_reserve   10 0.3256 0.2178     0 0.0000 {"reserve_frac": 0.5, "release_frac": 0.7, "h": 0.05, "b": 0.001, "on_boost": 1.5}  0.1078
+   de_reserve    8 0.3489 0.2356     0 0.0000 {"reserve_frac": 0.5, "release_frac": 0.5, "h": 0.05, "b": 0.001, "on_boost": 1.5}  0.1133
+   de_reserve   11 0.4130 0.5622     0 0.0000 {"reserve_frac": 0.5, "release_frac": 0.7, "h": 0.05, "b": 0.002, "on_boost": 1.5} -0.1493
+fixed_reserve   11 0.4322 0.9967     0 0.0004                                         {"reserve_frac": 0.7, "release_frac": 0.8} -0.5644
+forecast_pace    1 0.4356 0.0922     0 0.0000               {"win": 1000, "w_long": 0.5, "h": 0.05, "b": 0.002, "on_boost": 1.0}  0.3433
+forecast_pace    0 0.5048 0.1300     0 0.0000               {"win": 1000, "w_long": 0.5, "h": 0.03, "b": 0.002, "on_boost": 1.0}  0.3748
+ pace_nopause    0 0.3907 0.9011     0 0.0000                                                                  {"on_boost": 1.0} -0.5104
+   paced_gate    0 0.3948 0.3956     0 0.0000                                                                                 {} -0.0007
+  risk_active    0 0.0411 1.0000     0 0.0004                             {"gamma": 0.5, "h": 0.05, "b": 0.002, "on_boost": 1.0} -0.9589
+
+budget violations over all points: 0; pre-onset alarms: max 0.0004
+
+## HPP reference = de_linpace cfg 3 (best J 0.424: late 0.519, exh 0.094)
+arm point minus HPP: later detection [95% CI], exhaustion [95% CI]
+  de             cfg  0: late -0.126 [-0.148,-0.105]   exh +0.381 [+0.343,+0.419]
+  de             cfg  4: late -0.204 [-0.226,-0.183]   exh +0.141 [+0.109,+0.176]
+  de_linpace     cfg  0: late -0.070 [-0.089,-0.050]   exh -0.050 [-0.071,-0.029]
+  de_linpace     cfg  6: late -0.159 [-0.179,-0.139]   exh -0.064 [-0.086,-0.043]
+  de_reserve     cfg  8: late -0.170 [-0.190,-0.148]   exh +0.141 [+0.108,+0.172]
+  de_reserve     cfg 10: late -0.193 [-0.215,-0.171]   exh +0.123 [+0.092,+0.154]
+  de_reserve     cfg 11: late -0.106 [-0.127,-0.084]   exh +0.468 [+0.431,+0.504]
+  fixed_reserve  cfg 11: late -0.086 [-0.108,-0.066]   exh +0.902 [+0.882,+0.921]
+  forecast_pace  cfg  0: late -0.014 [-0.030,+0.002]   exh +0.036 [+0.014,+0.057]
+  forecast_pace  cfg  1: late -0.083 [-0.103,-0.064]   exh -0.002 [-0.027,+0.022]
+  pace_nopause   cfg  0: late -0.128 [-0.146,-0.110]   exh +0.807 [+0.781,+0.832]
+  paced_gate     cfg  0: late -0.124 [-0.142,-0.106]   exh +0.301 [+0.264,+0.340]
+  risk_active    cfg  0: late -0.477 [-0.497,-0.459]   exh +0.906 [+0.886,+0.924]
+
+## Decision tree (roadmap P1.1; margin 0.03)
+  pace_nopause: strictly better than HPP on both axes: none; within 0.03 of HPP on both axes: none
+  forecast_pace: strictly better than HPP on both axes: none; within 0.03 of HPP on both axes: none
+  risk_active: strictly better than HPP on both axes: none; within 0.03 of HPP on both axes: none
