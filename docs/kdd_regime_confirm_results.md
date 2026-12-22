@@ -1,0 +1,15 @@
+# Protocol 14 results: regime-map confirmation (tracker 5 / P1.5; 2026-12-22)
+32 representative cells (rule fixed in docs/kdd_regime_confirm_protocol.md), 300 replications each, 4 arms, seeds 98,500,000+, 38,400 rows, 0 budget violations, 0 pre-onset alarms. Per-cell output docs/kdd_regime_confirm_cells.csv, docs/kdd_regime_confirm_raw.txt; archive artifacts/kdd_raw/regime_confirm.csv.gz; scripts scripts/run_kdd_regime_confirm.py, scripts/analyze_kdd_regime_confirm.py.
+
+| regime (cells) | confirmed cells | pooled hpp - de detection [95% CI] | outcome |
+|---|---|---|---|
+| R1 severe benign demand, then 1,200-event harm (6) | 5 / 6 | +0.232 [+0.208, +0.255] | CONFIRMED: DE-CuSum exhausts before onset in 88% (5% budget) and 34% (10%) of delay-25 paths with 0.01 and 0.05 of the budget left at onset (hpp 0.75, 0.73); hpp detects 0.117 / 0.407 against 0.000 / 0.000; at 20% no depletion and hpp is ahead by +0.14 to +0.24 |
+| R2 short 240-event harm, little earlier demand (8) | 1 / 8 | +0.000 [-0.007, +0.007] | NOT confirmed as a regime of difference: seven cells are unresolvable (every arm below 0.05) and one equal; the Protocol 10 labels in this region (hpp under-acquires, hpp ahead) were 40-replication noise |
+| R3 long persistent regression, no depletion (8) | 4 / 8 | +0.065 [+0.044, +0.087] | CONFIRMED as hpp ahead with no depletion (6 of 8 cells hpp ahead, one equal, one under-acquires at 10% / delay 100 with demand 0.25: -0.040 [-0.110, +0.027]); gain +0.08 to +0.13 at delay 25 |
+| R4 rationing zone, 600-event harm (6) | 3 / 6 | -0.039 [-0.059, -0.021] | CONFIRMED only for the 10% budget: hpp under-acquires (-0.147 [-0.197, -0.100] at delay 25, -0.193 [-0.243, -0.143] at delay 100) and the simple acceleration arm restores detection (0.277, 0.240 against 0.227, 0.247 for DE-CuSum); at 20% hpp is ahead (+0.063, +0.073) and at 5% every arm is near 0 |
+| R5 2.5% budget (4) | 4 / 4 | +0.007 [+0.001, +0.014] | CONFIRMED: unresolvable for every arm (detection at most 0.017) |
+
+Statements the data support: preservation matters where benign demand is about twice the budget (R1); HPP is ahead on long persistent regressions without depletion (R3, +0.065 pooled); HPP rations at the 10% budget when the harm lasts about a quarter of the horizon and demand is low (R4, -0.15 to -0.19 against DE-CuSum), and acceleration fixes it; short harms (240 events) and a 2.5% budget are out of reach for every arm at these delays (R2, R5). The Protocol 10 cell-level labels outside these statements are not reliable at 40 replications and should not be quoted individually.
+
+## Real-stream panel of Protocol 13 (descriptive; the decision in docs/kdd_reserve_confirm_results.md stands)
+25,760 rows, 0 budget violations, 15 informative tasks: natural detection reserve arm - hpp +0.0421 [0.0000, +0.1221] (c5b +0.148, eia +0.006, gas 0), remaining budget equal (0.934); reserve arm - DE-CuSum +0.0671 [-0.0004, +0.1342]; hpp - DE-CuSum +0.0250 [-0.1225, +0.1325]; false alarms 0 / 5,520 per arm, sign-flipped nulls 1 / 920 (hpp), 0 elsewhere. The real panel agrees with H-A5; the decision rests on the synthetic H-A3 failure on family C.

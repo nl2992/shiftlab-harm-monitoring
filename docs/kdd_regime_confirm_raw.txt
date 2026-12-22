@@ -1,0 +1,42 @@
+rows 38400; budget violations 0; pre-onset alarms 0
+
+## Per cell (hpp - de detection with paired CI; Protocol 10 label vs new label)
+R1 b=0.05  dem=2.0  harm=1200  d=100 | de 0.007 hpp 0.130 acc 0.113 res 0.037 | hpp-de +0.123 [+0.087,+0.163] | de exh 0.25 rem 0.25/0.79 | old: equal | new: hpp ahead, no depletion | not confirmed
+R1 b=0.05  dem=2.0  harm=1200  d=25  | de 0.000 hpp 0.117 acc 0.090 res 0.040 | hpp-de +0.117 [+0.080,+0.153] | de exh 0.88 rem 0.01/0.75 | old: hpp preserves | new: hpp preserves | CONFIRMED
+R1 b=0.1   dem=2.0  harm=1200  d=25  | de 0.000 hpp 0.407 acc 0.340 res 0.247 | hpp-de +0.407 [+0.353,+0.463] | de exh 0.34 rem 0.05/0.73 | old: hpp preserves | new: hpp preserves | CONFIRMED
+R1 b=0.1   dem=2.0  harm=1200  d=100 | de 0.050 hpp 0.413 acc 0.350 res 0.230 | hpp-de +0.363 [+0.303,+0.423] | de exh 0.13 rem 0.28/0.72 | old: hpp ahead, no depletion | new: hpp ahead, no depletion | CONFIRMED
+R1 b=0.2   dem=2.0  harm=1200  d=25  | de 0.520 hpp 0.757 acc 0.757 res 0.627 | hpp-de +0.237 [+0.173,+0.300] | de exh 0.00 rem 0.50/0.74 | old: hpp ahead, no depletion | new: hpp ahead, no depletion | CONFIRMED
+R1 b=0.2   dem=2.0  harm=1200  d=100 | de 0.510 hpp 0.653 acc 0.677 res 0.610 | hpp-de +0.143 [+0.077,+0.210] | de exh 0.00 rem 0.62/0.72 | old: hpp ahead, no depletion | new: hpp ahead, no depletion | CONFIRMED
+R2 b=0.1   dem=0.0  harm=240   d=100 | de 0.023 hpp 0.027 acc 0.050 res 0.007 | hpp-de +0.003 [-0.020,+0.027] | de exh 0.00 rem 0.87/0.88 | old: hpp under-acquires, acceleration does not fix | new: equal | not confirmed
+R2 b=0.1   dem=0.0  harm=240   d=25  | de 0.017 hpp 0.003 acc 0.020 res 0.003 | hpp-de -0.013 [-0.030,+0.000] | de exh 0.00 rem 0.78/0.86 | old: equal | new: unresolvable | not confirmed
+R2 b=0.1   dem=0.25 harm=240   d=100 | de 0.017 hpp 0.003 acc 0.013 res 0.003 | hpp-de -0.013 [-0.030,+0.003] | de exh 0.00 rem 0.81/0.82 | old: unresolvable | new: unresolvable | CONFIRMED
+R2 b=0.1   dem=0.25 harm=240   d=25  | de 0.027 hpp 0.003 acc 0.037 res 0.000 | hpp-de -0.023 [-0.043,-0.003] | de exh 0.00 rem 0.67/0.79 | old: equal | new: unresolvable | not confirmed
+R2 b=0.2   dem=0.0  harm=240   d=25  | de 0.013 hpp 0.040 acc 0.040 res 0.010 | hpp-de +0.027 [+0.003,+0.053] | de exh 0.00 rem 0.89/0.93 | old: equal | new: unresolvable | not confirmed
+R2 b=0.2   dem=0.0  harm=240   d=100 | de 0.020 hpp 0.023 acc 0.023 res 0.010 | hpp-de +0.003 [-0.013,+0.020] | de exh 0.00 rem 0.94/0.94 | old: hpp ahead, no depletion | new: unresolvable | not confirmed
+R3 b=0.1   dem=0.0  harm=1200  d=100 | de 0.457 hpp 0.460 acc 0.520 res 0.373 | hpp-de +0.003 [-0.063,+0.067] | de exh 0.00 rem 0.87/0.88 | old: hpp ahead, no depletion | new: equal | not confirmed
+R3 b=0.1   dem=0.0  harm=1200  d=25  | de 0.347 hpp 0.463 acc 0.457 res 0.393 | hpp-de +0.117 [+0.053,+0.183] | de exh 0.00 rem 0.79/0.86 | old: hpp ahead, no depletion | new: hpp ahead, no depletion | CONFIRMED
+R2 b=0.2   dem=0.25 harm=240   d=100 | de 0.010 hpp 0.020 acc 0.020 res 0.010 | hpp-de +0.010 [-0.003,+0.027] | de exh 0.00 rem 0.86/0.86 | old: hpp under-acquires, acceleration does not fix | new: unresolvable | not confirmed
+R2 b=0.2   dem=0.25 harm=240   d=25  | de 0.027 hpp 0.033 acc 0.033 res 0.013 | hpp-de +0.007 [-0.017,+0.030] | de exh 0.00 rem 0.78/0.85 | old: hpp ahead, no depletion | new: unresolvable | not confirmed
+R3 b=0.2   dem=0.0  harm=1200  d=25  | de 0.743 hpp 0.820 acc 0.827 res 0.900 | hpp-de +0.077 [+0.027,+0.127] | de exh 0.00 rem 0.89/0.93 | old: hpp ahead, no depletion | new: hpp ahead, no depletion | CONFIRMED
+R3 b=0.1   dem=0.25 harm=1200  d=25  | de 0.320 hpp 0.420 acc 0.407 res 0.317 | hpp-de +0.100 [+0.030,+0.170] | de exh 0.00 rem 0.67/0.80 | old: hpp ahead, no depletion | new: hpp ahead, no depletion | CONFIRMED
+R3 b=0.1   dem=0.25 harm=1200  d=100 | de 0.423 hpp 0.383 acc 0.450 res 0.263 | hpp-de -0.040 [-0.110,+0.027] | de exh 0.00 rem 0.81/0.83 | old: hpp ahead, no depletion | new: hpp under-acquires, acceleration fixes | not confirmed
+R3 b=0.2   dem=0.0  harm=1200  d=100 | de 0.643 hpp 0.740 acc 0.733 res 0.857 | hpp-de +0.097 [+0.037,+0.157] | de exh 0.00 rem 0.93/0.94 | old: hpp ahead, no depletion | new: hpp ahead, no depletion | CONFIRMED
+R3 b=0.2   dem=0.25 harm=1200  d=25  | de 0.703 hpp 0.830 acc 0.820 res 0.827 | hpp-de +0.127 [+0.077,+0.177] | de exh 0.00 rem 0.78/0.84 | old: equal | new: hpp ahead, no depletion | not confirmed
+R3 b=0.2   dem=0.25 harm=1200  d=100 | de 0.643 hpp 0.687 acc 0.683 res 0.787 | hpp-de +0.043 [-0.017,+0.100] | de exh 0.00 rem 0.86/0.86 | old: hpp ahead, no depletion | new: hpp ahead, no depletion | not confirmed
+R4 b=0.05  dem=0.25 harm=600   d=100 | de 0.033 hpp 0.013 acc 0.037 res 0.027 | hpp-de -0.020 [-0.043,+0.003] | de exh 0.00 rem 0.69/0.81 | old: hpp under-acquires, acceleration fixes | new: unresolvable | not confirmed
+R4 b=0.05  dem=0.25 harm=600   d=25  | de 0.013 hpp 0.000 acc 0.040 res 0.053 | hpp-de -0.013 [-0.027,-0.003] | de exh 0.00 rem 0.50/0.77 | old: equal | new: equal | CONFIRMED
+R4 b=0.1   dem=0.25 harm=600   d=100 | de 0.247 hpp 0.053 acc 0.240 res 0.217 | hpp-de -0.193 [-0.243,-0.143] | de exh 0.00 rem 0.81/0.83 | old: hpp under-acquires, acceleration fixes | new: hpp under-acquires, acceleration fixes | CONFIRMED
+R4 b=0.1   dem=0.25 harm=600   d=25  | de 0.227 hpp 0.080 acc 0.277 res 0.230 | hpp-de -0.147 [-0.197,-0.100] | de exh 0.00 rem 0.67/0.80 | old: hpp under-acquires, acceleration fixes | new: hpp under-acquires, acceleration fixes | CONFIRMED
+R4 b=0.2   dem=0.25 harm=600   d=25  | de 0.300 hpp 0.363 acc 0.393 res 0.380 | hpp-de +0.063 [+0.007,+0.120] | de exh 0.00 rem 0.78/0.84 | old: equal | new: hpp ahead, no depletion | not confirmed
+R4 b=0.2   dem=0.25 harm=600   d=100 | de 0.210 hpp 0.283 acc 0.323 res 0.353 | hpp-de +0.073 [+0.013,+0.130] | de exh 0.00 rem 0.86/0.86 | old: hpp under-acquires, acceleration fixes | new: hpp ahead, no depletion | not confirmed
+R5 b=0.025 dem=0.0  harm=1200  d=100 | de 0.007 hpp 0.017 acc 0.017 res 0.003 | hpp-de +0.010 [-0.007,+0.027] | de exh 0.00 rem 0.76/0.83 | old: unresolvable | new: unresolvable | CONFIRMED
+R5 b=0.025 dem=0.0  harm=1200  d=25  | de 0.000 hpp 0.007 acc 0.007 res 0.007 | hpp-de +0.007 [+0.000,+0.017] | de exh 0.00 rem 0.58/0.79 | old: unresolvable | new: unresolvable | CONFIRMED
+R5 b=0.025 dem=1.0  harm=1200  d=100 | de 0.007 hpp 0.013 acc 0.013 res 0.000 | hpp-de +0.007 [-0.010,+0.023] | de exh 0.02 rem 0.65/0.83 | old: unresolvable | new: unresolvable | CONFIRMED
+R5 b=0.025 dem=1.0  harm=1200  d=25  | de 0.000 hpp 0.007 acc 0.010 res 0.000 | hpp-de +0.007 [+0.000,+0.017] | de exh 0.03 rem 0.38/0.75 | old: unresolvable | new: unresolvable | CONFIRMED
+
+## Regime summary
+R1: 5/6 cells confirmed (CONFIRMED regime); pooled hpp - de detection +0.232 [+0.208,+0.255]; new labels: hpp ahead, no depletion 4; hpp preserves 2
+R2: 1/8 cells confirmed (NOT confirmed); pooled hpp - de detection +0.000 [-0.007,+0.007]; new labels: unresolvable 7; equal 1
+R3: 4/8 cells confirmed (CONFIRMED regime); pooled hpp - de detection +0.065 [+0.044,+0.087]; new labels: hpp ahead, no depletion 6; equal 1; hpp under-acquires, acceleration fixes 1
+R4: 3/6 cells confirmed (CONFIRMED regime); pooled hpp - de detection -0.039 [-0.059,-0.021]; new labels: hpp under-acquires, acceleration fixes 2; hpp ahead, no depletion 2; unresolvable 1; equal 1
+R5: 4/4 cells confirmed (CONFIRMED regime); pooled hpp - de detection +0.007 [+0.001,+0.014]; new labels: unresolvable 4

@@ -1,0 +1,18 @@
+informative tasks 15; rows 25760; budget violations 0
+H-A5 natural detection accel - hpp: +0.0421 [+0.0000,+0.1221]  lower>-0.03: True
+H-A5 remaining budget at prefix end accel - hpp: +0.0000 [+0.0000,+0.0000]  lower>-0.05: True
+H-A6 (real) natural detection accel - de_cusum: +0.0671 [-0.0004,+0.1342]  lower>0: False
+   (hpp - de_cusum for reference: +0.0250 [-0.1225,+0.1325])
+desc budget 0.05: accel-hpp detection +0.0392 [+0.0000,+0.1092]; remaining +0.0000 [+0.0000,+0.0000]
+desc budget 0.1: accel-hpp detection +0.0450 [+0.0000,+0.1350]; remaining +0.0000 [+0.0000,+0.0000]
+per-domain accel - hpp detection: c5b +0.1484, eia +0.0063, gas +0.0000
+desc mean detection by arm: de_cusum@sr 0.781, fixed_reserve@sr 0.800, hpp@sr 0.806, hpp_accel@sr 0.848
+H-A4 validity
+  prefix false alarms de_cusum@sr: 0/5520 CP upper 0.0007
+  prefix false alarms fixed_reserve@sr: 0/5520 CP upper 0.0007
+  prefix false alarms hpp@sr: 0/5520 CP upper 0.0007
+  prefix false alarms hpp_accel@sr: 0/5520 CP upper 0.0007
+  sign-flipped null alarms de_cusum@sr: 0/920 CP upper 0.0040
+  sign-flipped null alarms fixed_reserve@sr: 0/920 CP upper 0.0040
+  sign-flipped null alarms hpp@sr: 1/920 CP upper 0.0060
+  sign-flipped null alarms hpp_accel@sr: 0/920 CP upper 0.0040
