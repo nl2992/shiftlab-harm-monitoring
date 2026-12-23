@@ -75,6 +75,8 @@ held at onset, guaranteed by Prop.~\ref{prop:budget} (pressure envelope) & $27$ 
 held at onset by HPP, measured (mean / 5th pct) & $173$ / $131$ & second-episode power $0.80$ / $0.70$\\\bottomrule
 \end{tabular}
 \end{table}
+\emph{Against evidence-only pausing (stylised).} DE-CuSum-style pausing buys at rate $q_{\mathrm{on}}$ whenever its statistic is on, whatever budget remains. If the statistic is on for a fraction $f$ of a benign burst of $M_b$ disagreements, it buys $fq_{\mathrm{on}}M_b$ labels in expectation and exhausts a cap $N_{\max}$ once $fq_{\mathrm{on}}M_b\ge(1+\delta)N_{\max}$ (Chernoff for a Poisson-binomial sum, failure probability at most $e^{-\delta^2N_{\max}/4}$ for $\delta\le1$). HPP's per-step spend is at most $K_tR_t/(n-t)$, so under the envelope of Prop.~\ref{prop:budget} its remaining budget decays geometrically and cannot reach zero at a rate that depends on $M_b$. In the benchmark ($n=2400$, benign burst of $588$ disagreements, cap $240$, delay 25) DE-CuSum buys $0.41$ of the burst's disagreements ($240$ labels, the whole cap, in $100\%$ of 100 paths) against $0.41=N_{\max}/M_b$ needed, and HPP buys $0.32$ ($189$ labels) and exhausts in $12\%$.
+
 \textbf{Two-episode frontier.} For label-oblivious schedules with cap $N$, let $m$ be the expected purchases in an early window. The alarm probabilities $p_E,p_L$ for a harmful early and a harmful late episode satisfy $\mathrm{kl}(p_E,\alpha)\le\kappa m$ and $\mathrm{kl}(p_L,\alpha)\le\kappa(N-m)$, since purchases in the late window are at most $N$ minus those in the early window. Both episodes at power $q$ therefore need $N\ge2\,\mathrm{kl}(q,\alpha)/\kappa$. At the benchmark ($q=0.9$, $\alpha=0.05$, $\kappa=0.01851$) this necessary bound is $257$ labels. The fixed equal-allocation oracle benchmark is separate: an exact test on each episode needs 240 labels for power $0.9$, so $480$ labels in total. That figure is the fixed-sample equal-allocation benchmark. At $N=240$ the equal split of 120 labels each reaches $0.67$ on both, and all 240 on the early episode reaches $0.90$ against $0.05$ on the late one. Holding back $R$ labels moves the ceiling on the early episode from $g(\kappa N)$ to $g(\kappa(N-R))$. Adaptive acquisition can spend more in the early window once evidence appears.
 
 \section{Validity under Random Delays}\label{sec:valid}
@@ -223,36 +225,7 @@ full feedback (uncapped) & 0.730 & 0.000\\\bottomrule
 V2 (horizon pacing, burst trigger, pausing) was confirmed on 368{,}000 paths against DE under a non-inferiority margin of $0.03$. Single-episode detection is within $1$ point of DE ($-0.006$ [$-0.011,-0.001$] on family A, $+0.007$ [$+0.001,+0.013$] on family C; $+0.006$ and $+0.027$ at delay 0), benign-burst exhaustion at a 10\% budget falls by $27.7$ points (A) and $33.7$ points (C), and no null path alarms (0/4{,}800 and 0/3{,}200). In multi-episode streams (470{,}400 paths) V2 detects the later episode $4.7$ points more often on family A ($[+4.2,+5.3]$) and $5.4$ points on family C, at $1.5$ points lower first-episode detection on family A ($[-2.0,-1.1]$) and $0.103$ ($0.131$ on C) more budget at onset; the advantage correlates $+0.74$ with the budget gain across 48 cells. The cost of preservation is latency: restricted mean detection time rises by $66.9$ events ($7\%$; $[+60.6,+73.5]$) while detection by the end of the horizon is equal ($-0.004$).
 
 
-\section{Design space explored}\label{sec:app-neg}
-\textbf{Designs.} V1 releases a protected reserve when a fast disagreement estimate exceeds $\kappa$ times a slow one; V3 maximises expected log-evidence growth minus a priced spend (in the stake-limited regime expected growth is almost linear in $q$, so the unconstrained rule is bang--bang and drains the budget early). V2, the two-timescale design, is the direct predecessor of HPP. Table~\ref{tab:conf} and Fig.~\ref{fig:conf} give a confirmatory regime map of these designs against the baselines on untouched seeds: pausing is strongest on transient bursts and low budgets, the calendar reserve on persistent bursts at a 20\% budget (0.91--0.94, with exhaustion on 86\% of benign bursts), SR-gated pacing on silent drift (0.98), and V1 and V2 have the lowest benign exhaustion among the capped arms with detection. HPP is the single design that carries the preservation benefit with the best detection (main text).\\
-\begin{table*}[t]\centering\small
-\caption{Confirmatory run (untouched seeds, 300 paired replications per cell, two families, budgets 5/10/20\%; entries are means over the six family--budget cells). Benign-burst budget exhaustion is the share of paths that spend the whole budget before the horizon. Full feedback is uncapped.}\label{tab:conf}
-\begin{tabular}{lrrrr}\toprule
-arm & detection, harmful burst & budget exhausted, benign burst & detection, silent drift & detection, transient burst\\\midrule
-V2 (candidate; SR) & 0.387 & 0.106 & 0.801 & 0.037\\
-V1 (SR) & 0.253 & 0.011 & 0.966 & 0.047\\
-V3 (SR) & 0.342 & 0.363 & 0.972 & 0.039\\
-DE-CuSum-style (mix) & 0.477 & 0.062 & 0.661 & 0.143\\
-DE-CuSum-style (SR) & 0.403 & 0.159 & 0.773 & 0.059\\
-calendar reserve (SR) & 0.498 & 0.862 & 0.981 & 0.117\\
-paced gating (SR) & 0.297 & 0.426 & 0.976 & 0.031\\
-paced gating (mix) & 0.034 & 0.424 & 0.708 & 0.000\\
-fixed gating (mix) & 0.111 & 0.988 & 0.673 & 0.008\\
-uniform HT (mix) & 0.039 & 0.516 & 0.094 & 0.002\\
-full feedback (mix, uncapped) & 0.582 & 0.000 & 0.817 & 0.021\\\bottomrule
-\end{tabular}
-\end{table*}
-\textbf{Reading the map.} The numbers in Table~\ref{tab:conf} show which regime each mechanism serves: coverage $0.998$ and zero budget violations for V2; pooled harmful-burst detection $0.387$ (V2) against $0.477$ (DE-CuSum on mix) and $0.403$ (DE-CuSum on SR); full feedback reaches $0.582$ on strong bursts, in line with the information gap of the information section.
-\begin{figure}[t]\centering
-\includegraphics[width=\columnwidth]{fig_confirm.pdf}
-\caption{Confirmatory regime map (pooled over families). Left: detection under a strong harmful burst; centre: budget exhausted on benign bursts (lower is better); right: detection of silent deterioration. No arm is best in all three.}\label{fig:conf}
-\end{figure}
-
-\textbf{Further stress (exploratory).} Descriptive runs on fresh seeds (200 replications per cell, 12{,}000 paths per part): a benign burst followed by a harmful one, and a harmful burst, recovery and a second burst, rank the calendar reserve first at a 20\% budget (0.70 and 0.46) but not at 10\% (0.09 against 0.32 for DE-CuSum in the first scenario); truncating, thinning or duplicating the warm-up disagreement sample changes V2's detection by at most about 0.04 (compared against the confirmatory cells on different seeds, so within sampling noise).
-
-\subsection*{Proxy-weighted acquisition (V4): a validity condition}
-A cheap per-event proxy correlated with the label can steer purchases. We multiplied V2's rate by a standardised current proxy and used it to test the validity condition. The bound $B_t=c/q_t+\eps$ that normalises the bet depends on the current $q_t$, which depends on the proxy, so the normalisation correlates with the label and violates the past-measurability requirement of the validity proposition: at excess exactly $\eps$ and proxy correlation 0.5 the ever-alarm rate was 33\% (upper bound 35\%) at a 10\% budget and 21\% at 20\%, against 0.2--0.6\% with an uninformative proxy. Normalising with a past-measurable floor of $q_t$ restores validity (0--1 alarms in 3{,}000 paths in every tested setting) and a narrower clip frozen in advance keeps it, which confirms that past-measurable normalisation is the operative condition. Detection with proxy-weighted acquisition (harmful burst 0.04--0.05 with the floor) is below V2's 0.31--0.35, so HPP does not use a proxy.
-
+\section{Calibration of the earlier design and cost per event}\label{sec:app-neg}
 \subsection*{Calibration (family A, fixed delays)}
 At the least-favourable null (excess exactly $\eps$) and on stable and benign-burst nulls, 5{,}000 full-horizon paths per arm-configuration (35 configurations including fixed delays of 25 and 100 events and variable tariffs; i.i.d. family) gave ever-alarm rates of at most 1.98\% (largest simultaneous Clopper--Pearson upper bound 2.64\% at confidence $1-0.05/35$) and zero budget violations for the five arms tested (V2, DE-CuSum, calendar reserve, paced gating, uniform HT). On \emph{clustered} arrivals the theory's assumption fails: after a disagreement the conditional excess is far above $\eps$ even if the marginal excess equals it, e-process means rose to 4.1 and the ever-alarm rate reached 4.35\% (upper bound 5.03\%) for front-loaded gating. Marginal-null calibration is therefore not evidence of validity. Random delays are covered separately in Sec.~\ref{sec:valid}; missing-not-at-random labels are not covered.
 
