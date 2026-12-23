@@ -436,6 +436,41 @@ class DELinearPaceFreeze(DELinearPace):
         return float(np.clip(self.boost * ctx.remaining / (max(self.nhr * ctx.n - ctx.t, 1) * d), self.q_floor, 1.0))
 
 
+class CertifiedHPP(DELinearPace):
+    """Protocol 26: HPP with a certified demand estimate. The pacing rate divides by m_tilde, the empirical-Bernstein (Maurer-Pontil) upper confidence bound of the demand
+    X = disagreement x price over the last `w_s` events (union bound over the horizon at level `delta_b`), so that, whenever the last w_s events are drawn from one demand level,
+    the pacing pressure K_t = mu_t / m_tilde <= 1 with probability 1 - delta_b (Prop. certified envelope). Evidence pausing and rate clip as HPP."""
+
+    name = "hpp_certified"
+
+    def __init__(self, w_s: int = 100, delta_b: float = 0.05, **kw):
+        super().__init__(**kw)
+        self.ws, self.db = w_s, delta_b
+
+    def reset(self, val_disagree, val_price, target, n, budget):
+        super().reset(val_disagree, val_price, target, n, budget)
+        self.xs = deque((np.asarray(val_disagree) * np.asarray(val_price))[-self.ws:], maxlen=self.ws)
+        self.lnn = float(np.log(2.0 * max(n, 2) / self.db))
+
+    def m_tilde(self, pimax):
+        x = np.asarray(self.xs, float); w = len(x)
+        if w < 2:
+            return pimax
+        v = float(np.var(x, ddof=1))
+        return min(pimax, float(x.mean()) + float(np.sqrt(2.0 * v * self.lnn / w)) + 7.0 * pimax * self.lnn / (3.0 * (w - 1)))
+
+    def rate(self, ctx):
+        if self.S < 0:
+            return 0.0
+        pimax = float(getattr(ctx, "max_price", 1.0) or 1.0)
+        m = max(self.m_tilde(pimax), 1e-6)
+        return float(np.clip(self.boost * ctx.remaining / (max(self.nhr * ctx.n - ctx.t, 1) * m), self.q_floor, 1.0))
+
+    def observe(self, disagree, price, queried, ctx):
+        self.xs.append(float(disagree) * price)
+        super().observe(disagree, price, queried, ctx)
+
+
 class DEForecastPace(DECuSumStyle):
     """U11 baseline: forecast-aware pacing. Demand is forecast by a long-window mean (win events, default 2000) blended with the short 400-event mean
     (weight `w_long`), so a jump in disagreement mass is extrapolated less than in hpp. DE ON/OFF pausing as in hpp."""
