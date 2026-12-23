@@ -1,0 +1,38 @@
+rows 20384 tasks 200 campaigns 40 natural reps [np.int64(0), np.int64(1), np.int64(2), np.int64(3)] null reps [np.int64(0), np.int64(1), np.int64(2), np.int64(3)]
+budget violations 0
+
+H-K1 remaining budget at prefix end, hpp - de_cusum (campaign-cluster bootstrap, 10,000 resamples)
+  fixed  budget 0.05: +0.0374 [+0.0323,+0.0472] (campaigns 40, pairs 474); mean left hpp 0.974 de 0.937 reserve 0.723 accel 0.974
+  fixed  budget 0.10: +0.0185 [+0.0171,+0.0217] (campaigns 40, pairs 474); mean left hpp 0.974 de 0.955 reserve 0.751 accel 0.974
+  actual budget 0.05: +0.0374 [+0.0325,+0.0473] (campaigns 40, pairs 474); mean left hpp 0.974 de 0.937 reserve 0.723 accel 0.974
+  actual budget 0.10: +0.0185 [+0.0171,+0.0217] (campaigns 40, pairs 474); mean left hpp 0.974 de 0.955 reserve 0.751 accel 0.974
+
+H-K3 prefix false alarms (pre_alarm) and null-stream alarms per arm
+  hpp            natural prefix     0/1896  CP upper 0.0019
+  hpp            sign-flipped null  0/3200  CP upper 0.0012
+  de_cusum       natural prefix     0/1896  CP upper 0.0019
+  de_cusum       sign-flipped null  0/3200  CP upper 0.0012
+  fixed_reserve  natural prefix     0/1896  CP upper 0.0019
+  fixed_reserve  sign-flipped null  0/3200  CP upper 0.0012
+  hpp_accel      natural prefix     0/1896  CP upper 0.0019
+  hpp_accel      sign-flipped null  0/3200  CP upper 0.0012
+
+Natural-stream alarm rate after the prefix per arm (descriptive; full-feedback zero-delay alarms on 0/200 tasks)
+timing  arm          
+actual  de_cusum         0.1129
+        fixed_reserve    0.0274
+        hpp              0.1044
+        hpp_accel        0.1181
+fixed   de_cusum         0.0000
+        fixed_reserve    0.0000
+        hpp              0.0000
+        hpp_accel        0.0000
+
+By variant (fixed timing, budget 0.10): hpp - de_cusum remaining budget
+variant
+dropfeat    0.0242
+dropmost    0.0174
+random     -0.0017
+retrain     0.0295
+stale       0.0227
+prefix exhaustion rate per arm (fixed, 0.10): {'de_cusum': 0.0, 'fixed_reserve': 0.0, 'hpp': 0.0, 'hpp_accel': 0.0}
