@@ -1,0 +1,19 @@
+rows 4800 tasks 200 campaigns 40 violations 0 pre-onset alarms {'de_cusum': 0, 'fixed_reserve': 0, 'hpp': 0}
+H-P1 budget pooled: detection hpp - de_cusum: -0.0844 [-0.1381,-0.0375]
+H-P1 budget pooled: detection hpp - fixed_reserve: +0.2044 [+0.1344,+0.2825]
+H-P1 budget 0.05: detection hpp - de_cusum: -0.1375 [-0.2050,-0.0737]
+H-P1 budget 0.05: detection hpp - fixed_reserve: +0.1775 [+0.1075,+0.2538]
+H-P1 budget 0.1: detection hpp - de_cusum: -0.0312 [-0.0775,+0.0088]
+H-P1 budget 0.1: detection hpp - fixed_reserve: +0.2313 [+0.1537,+0.3162]
+
+H-P3 detection by arm and budget:
+budget  arm          
+0.05    de_cusum         0.404
+        fixed_reserve    0.089
+        hpp              0.266
+0.10    de_cusum         0.472
+        fixed_reserve    0.210
+        hpp              0.441
+
+remaining budget at prefix end by arm: {'de_cusum': {0.05: 0.934, 0.1: 0.954}, 'fixed_reserve': {0.05: 0.712, 0.1: 0.743}, 'hpp': {0.05: 0.974, 0.1: 0.974}}
+exhausted by arm: {(0.05, 'de_cusum'): 0.905, (0.05, 'fixed_reserve'): 0.576, (0.05, 'hpp'): 0.461, (0.1, 'de_cusum'): 0.755, (0.1, 'fixed_reserve'): 0.344, (0.1, 'hpp'): 0.26}
