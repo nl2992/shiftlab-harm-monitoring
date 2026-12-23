@@ -24,7 +24,7 @@ A policy change can itself make disagreements frequent. At a 10\% budget and a d
 \textbf{This paper} treats the label budget as capacity that must last across episodes. A monitor that preserves capacity through benign bursts detects later regressions, at a first-episode cost of at most $2.3$ points under constant delays and $3.1$ under random delays in event order.
 
 \begin{itemize}
-\item \textbf{Method.} Horizon-paced pausing (Sec.~\ref{sec:method}) combines a pacing rate, the remaining budget over the remaining horizon scaled by recent disagreement mass, with DE-CuSum-style evidence pausing. Together the two mechanisms carry the benefit among the designs tested (Sec.~\ref{sec:frontier}).
+\item \textbf{Method.} Horizon-paced pausing (Sec.~\ref{sec:method}) combines a pacing rate, the remaining budget over the remaining horizon scaled by recent disagreement mass, with DE-CuSum-style evidence pausing. Each mechanism contributes: removing evidence pausing or demand scaling lowers later-episode detection by $0.18$--$0.23$ and raises benign-burst exhaustion by $0.34$--$0.65$ (Appendix~\ref{sec:ablation}) (Sec.~\ref{sec:frontier}).
 \item \textbf{Theory.} Validity under past-measurable acquisition with non-informative delays in event order; a delay-independent high-probability bound on the budget left at onset; and a separation: after a benign burst greedy acquisition has second-episode power at most $\alpha$, and the preserved labels carry oracle power (Sec.~\ref{sec:theory}).
 \item \textbf{Evidence.} On fresh seeds with two generator families HPP detects later regressions $11.6$ and $10.4$ points more often than DE-CuSum-style pausing (Table~\ref{tab:hpp}), no tuned comparator in a held-out matched-baseline frontier is better on both axes, and on real streams HPP keeps $39$ points more budget (Sec.~\ref{sec:real}).
 \end{itemize}
@@ -194,29 +194,20 @@ Gas Sensor, UNSW and the EIA archive are public benchmarks used by other monitor
 \bibliography{refs}
 
 \appendix
-\section{Component ablation}\label{sec:ablation}
-\textbf{Implementation convention.} All arms run on the same SR engine and release purchased labels that are still pending when the budget is spent (``drain''); engine-matched comparisons are used throughout.
-
-\textbf{Confirmatory ablation.} Protocol and panel were frozen after a 120{,}000-path screen on development seeds and before the run; the run comprised 104 cells $\times$ 400 replications $\times$ 9 arms $=374{,}400$ arm-paths on fresh seeds, all on the SR engine, with zero budget violations and no false alarm in 4{,}800 stable-null paths per arm. Table~\ref{tab:abl} and Fig.~\ref{fig:delay} give pooled results (strong harm, delays 25/100/200, budgets 10\% and 20\%, onsets 25/50/75\%).
-\begin{table}[t]\centering\small
-\caption{Confirmatory ablation, SR engine, pooled over delays 25/100/200, budgets 10\%/20\% and three onsets. Detection: strong harmful burst; exhausted: share of benign bursts on which the whole budget is spent.}\label{tab:abl}
-\begin{tabular}{lrr}\toprule
-arm & detection & benign burst exhausted\\\midrule
-DE-CuSum-style & 0.466 & 0.253\\
-V2 & 0.453 & 0.104\\
-V2 without burst trigger & 0.455 & 0.102\\
-V2 without pausing & 0.416 & 0.544\\
-DE-CuSum, defer-pause & 0.421 & 0.833\\
-V2, defer-pause & 0.423 & 0.541\\
-calendar reserve & 0.531 & 0.787\\
-paced gating & 0.322 & 0.203\\
-full feedback (uncapped) & 0.730 & 0.000\\\bottomrule
+\section{Component ablation of HPP}\label{sec:ablation}
+Protocol 20 removes one component of HPP at a time on fresh seeds (24{,}000 paths; families A and C; constant delays 25 and 100, geometric and tariff-dependent delays in event order; budgets 10\% and 20\%; paired bootstrap, 95\% intervals). Removing evidence pausing (horizon pacing only) lowers later-episode detection by $0.228$ [$0.195,0.260$] on family A and $0.196$ on family C and raises benign-burst exhaustion at a 10\% budget by $0.647$ and $0.573$. Fixing the demand estimate at its validation value (no running mean) lowers later-episode detection by $0.184$ and $0.234$ and raises exhaustion by $0.343$ and $0.432$. The rate floor is never active in these regimes (identical paths), and the budget is never violated.
+\begin{table}[h]\centering\small
+\caption{HPP ablation: later-episode detection / benign exhaustion (10\% budget) / single-episode detection.}\label{tab:ablhpp}
+\begin{tabular}{lcc}\toprule
+arm & family A & family C\\\midrule
+HPP & .509 / .248 / .602 & .644 / .285 / .712\\
+no pausing & .281 / .895 / .491 & .448 / .858 / .584\\
+fixed demand estimate & .325 / .590 / .614 & .410 / .718 / .736\\
+no rate floor & .509 / .248 / .602 & .644 / .285 / .712\\
+DE-CuSum-style pausing & .302 / .825 / .580 & .428 / .735 / .699\\\bottomrule
 \end{tabular}
 \end{table}
-\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{fig_delay.pdf}
-\caption{Confirmatory ablation (SR engine, strong harmful burst; 95\% normal intervals over paths): detection and benign-burst budget exhaustion against label delay. The delay-unaware DE-CuSum and V2 detect equally; V2 exhausts the budget less; the calendar reserve detects most at 20\% but exhausts on nearly every benign burst.}\label{fig:delay}
-\end{figure*}
-\textbf{Findings.} (1) \emph{Detection.} V2 minus delay-unaware DE-CuSum is $-0.013$ ($[-0.021,-0.004]$) pooled, $-0.021$ ($[-0.036,-0.007]$) at 10\% and $-0.004$ at 20\% budget, within the $0.03$ margin on pooled detection. (2) \emph{Budget preservation.} On benign bursts V2 exhausts the budget less often than DE-CuSum by $0.273$ ($[-0.289,-0.258]$) at a 10\% budget and delays 25--200, and by $0.024$ at 20\%; at delay 0 the gap is $0.068$. (3) \emph{Mechanism.} Removing the disagreement-burst trigger changes detection by $+0.002$ ($[-0.003,+0.006]$) and exhaustion by $-0.002$; the behaviour comes from horizon-preserving pacing together with pausing (without pausing exhaustion is 0.544), which is the design carried into HPP. (4) The defer-pause variant, which pauses while any label is pending, matches V2 without pausing once $d\ge1/(q\rho)$ and exhausts on 83\% of benign bursts. (5) At delay 0, V2's detection is within 0.012 of DE-CuSum. (6) Reference points: the calendar reserve detects 0.531 (0.63--0.76 at a 20\% budget) and exhausts on 79\% of benign bursts; full feedback reaches 0.73.
+\textbf{Implementation convention.} All arms run on the same SR engine and release purchased labels that are still pending when the budget is spent (``drain''); engine-matched comparisons are used throughout.
 
 \textbf{Engine matching.} DE-CuSum on the \emph{mix} engine and V2 on the SR engine react differently to delay (0.43 to 0.10 detection from delay 0 to 100 for DE-CuSum on mix); all comparisons in this paper put both arms on the same engine.
 

@@ -1,0 +1,17 @@
+rows 24000 violations 0 pre-onset alarms {'de': 0, 'fixed_demand': 0, 'hpp': 0, 'no_floor': 0, 'no_pause': 0}
+
+family A
+  no_pause      - hpp: later det -0.228 [-0.260,-0.195] | exh10 +0.647 [+0.600,+0.693] | single -0.111 [-0.144,-0.079]
+  fixed_demand  - hpp: later det -0.184 [-0.217,-0.150] | exh10 +0.343 [+0.292,+0.393] | single +0.011 [-0.015,+0.037]
+  no_floor      - hpp: later det +0.000 [+0.000,+0.000] | exh10 +0.000 [+0.000,+0.000] | single +0.000 [+0.000,+0.000]
+  de            - hpp: later det -0.206 [-0.242,-0.172] | exh10 +0.578 [+0.525,+0.627] | single -0.022 [-0.058,+0.013]
+  levels (later / exh10 / single): {'hpp': (np.float64(0.509), np.float64(0.248), np.float64(0.602)), 'no_pause': (np.float64(0.281), np.float64(0.895), np.float64(0.491)), 'fixed_demand': (np.float64(0.325), np.float64(0.59), np.float64(0.614)), 'no_floor': (np.float64(0.509), np.float64(0.248), np.float64(0.602)), 'de': (np.float64(0.302), np.float64(0.825), np.float64(0.58))}
+
+family C
+  no_pause      - hpp: later det -0.196 [-0.228,-0.165] | exh10 +0.573 [+0.522,+0.623] | single -0.129 [-0.159,-0.100]
+  fixed_demand  - hpp: later det -0.234 [-0.269,-0.198] | exh10 +0.432 [+0.383,+0.482] | single +0.024 [-0.003,+0.051]
+  no_floor      - hpp: later det +0.000 [+0.000,+0.000] | exh10 +0.000 [+0.000,+0.000] | single +0.000 [+0.000,+0.000]
+  de            - hpp: later det -0.216 [-0.251,-0.180] | exh10 +0.450 [+0.398,+0.502] | single -0.014 [-0.048,+0.020]
+  levels (later / exh10 / single): {'hpp': (np.float64(0.644), np.float64(0.285), np.float64(0.712)), 'no_pause': (np.float64(0.448), np.float64(0.858), np.float64(0.584)), 'fixed_demand': (np.float64(0.41), np.float64(0.718), np.float64(0.736)), 'no_floor': (np.float64(0.644), np.float64(0.285), np.float64(0.712)), 'de': (np.float64(0.428), np.float64(0.735), np.float64(0.699))}
+
+H-B1 (no_pause - hpp exhaustion lower bound >= 0.30) and H-B2 (hpp - fixed_demand later detection >= 0.03, lower bound > 0) as printed above (hpp - fixed_demand = minus the fixed_demand row).
