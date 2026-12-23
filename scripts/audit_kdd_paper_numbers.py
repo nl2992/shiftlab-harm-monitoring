@@ -32,6 +32,19 @@ o = pd.read_csv(R + "ofam.csv.gz"); print("ofam rows", len(o), "viol", int(o.vio
 c = pd.read_csv(R + "criteo_w7.csv.gz"); chk("criteo 20,384 paths", "20{,}384"); chk("criteo violations 0", "", int(c.viol.sum()) == 0)
 nat = c[c["null"] == 0]; p = nat[nat.budget == 0.05].pivot_table(index=["task", "rep", "timing"], columns="arm", values="rem_at_prefix_end"); print("criteo hpp left (5%)", round(p.hpp.mean(), 3), "de", round(p.de_cusum.mean(), 3)); chk("criteo 0.974", "0.974"); chk("criteo 0.937", "0.937")
 b3 = pd.read_csv(R + "baselines3_eval.csv.gz"); chk("PID eval violations 0", "", int(b3.viol.sum()) == 0)
+# Protocols 18-24
+rd = pd.read_csv(R + "randdelay.csv.gz"); chk("randdelay 57,600 paths", "57{,}600", len(rd) == 57600); chk("randdelay violations 0", "", int(rd.viol.sum()) == 0)
+cp = pd.read_csv(R + "criteo_plant.csv.gz"); chk("criteo plant violations 0", "", int(cp.viol.sum()) == 0)
+ab = pd.read_csv(R + "hppablate.csv.gz"); chk("hppablate 24,000 paths", "24{,}000", len(ab) == 24000); chk("hppablate violations 0", "", int(ab.viol.sum()) == 0)
+g = ab[ab.scenario == "benign_then_harm"]
+for fam, want in (("A", 0.509), ("C", 0.644)): chk(f"ablation HPP later detection {fam}", f"{g[(g.family == fam) & (g.arm == 'hpp')].detected.mean():.3f}".lstrip("0"))
+for fam in "AC":
+    q = g[g.family == fam].pivot_table(index=["mech", "mean", "budget", "rep"], columns="arm", values="detected"); chk(f"ablation no-pause later-det diff {fam}", f"{(q.no_pause - q.hpp).mean():.3f}".replace("-0.", "").replace("0.", ""))
+p21 = pd.concat([pd.read_csv(R + "p21.csv.gz"), pd.read_csv(R + "p23.csv.gz")]); chk("p21+p23 2,880 runs", "", len(p21) == 2880); chk("p21+p23 violations 0", "", int(p21.viol.sum()) == 0)
+q = p21.pivot_table(index=["task", "delay", "budget", "rep"], columns="arm", values="rem_at_prefix_end"); per = (q["hpp@sr"] - q["de_cusum@sr"]).groupby(level="task").mean(); chk("natural-update task-weighted budget +0.349", f"{per.mean():.3f}")
+pa = p21.groupby("arm").pre_alarm.sum(); chk("benign-update alarms DE 139 / HPP 33 / reserve 48", "", (pa["de_cusum@sr"], pa["hpp@sr"], pa["fixed_reserve@sr"]) == (139, 33, 48))
+hz = pd.read_csv(R + "horizon.csv.gz"); chk("horizon violations 0", "", int(hz.viol.sum()) == 0)
+pe = pd.read_csv(R + "probe_elec.csv.gz"); chk("probe elec detection 0.592", f"{pe[pe.arm == 'hpp_probe'].nat_alarm.mean():.3f}"); ps = pd.read_csv(R + "probe_synth.csv.gz"); chk("probe violations 0", "", int(pe.viol.sum() + ps.viol.sum()) == 0)
 # zero violations in all archives
 tot = 0
 for f in sorted(glob.glob(R + "*.csv.gz")):

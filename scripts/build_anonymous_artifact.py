@@ -11,7 +11,7 @@ def cp(src, dst, text=False):
     else: shutil.copy(src, os.path.join(out, dst))
 cp("src/shiftlab/dive/eprocess.py", "src/hppkit/dive/eprocess.py", True); open(os.path.join(out, "src/hppkit/dive/__init__.py"), "w").write("")
 for f in glob.glob("src/shiftlab/kdd/*.py"): cp(f, "src/hppkit/" + os.path.basename(f), True)
-for pat in ("scripts/*kdd*.py", "scripts/*criteo*.py", "scripts/build_openml_p15.py", "scripts/prep_criteo.py", "scripts/make_confirm_figure.py"):
+for pat in ("scripts/*kdd*.py", "scripts/*criteo*.py", "scripts/build_openml_p15.py", "scripts/build_p21_benign.py", "scripts/build_p23_gas.py", "scripts/build_openml_streams.py", "scripts/build_gas_sensor.py", "scripts/prep_criteo.py", "scripts/make_confirm_figure.py"):
     for f in glob.glob(pat):
         if "anonymous_artifact" not in f: cp(f, f, True)
 cp("tests/test_kdd_monitor.py", "tests/test_kdd_monitor.py", True)
