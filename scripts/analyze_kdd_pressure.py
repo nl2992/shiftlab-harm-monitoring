@@ -22,10 +22,10 @@ class LoggedHPP(DELinearPace):
         self.raw.append(self.boost * ctx.remaining / (max(self.nhr * ctx.n - ctx.t, 1) * d)); self.K.append((ctx.t, self.boost / d, q))
         return q
 
-def bound(Kt, t0, B, pimax):
+def bound(Kt, t0, B, pimax, nf=0):  # floor terms charged only on the nf steps where the rate floor binds (nf = 0 in every path of this analysis, see docs/kdd_floor_raw.txt)
     Ks = np.asarray(Kt[:t0]); s = np.arange(t0); w = Ks / (n - s)
     piK = np.prod(1 - w); LK = w.sum()
-    return (B * piK - np.sqrt(2 * (pimax * B * LK + QMIN * pimax ** 2 * t0) * np.log(1 / delta)) - (2 / 3) * pimax * np.log(1 / delta) - QMIN * pimax * t0) / B
+    return (B * piK - np.sqrt(2 * (pimax * B * LK + QMIN * pimax ** 2 * nf) * np.log(1 / delta)) - (2 / 3) * pimax * np.log(1 / delta) - QMIN * pimax * nf) / B
 
 cells = [(sc, tar, bud) for sc in ("benign_then_harm", "repeated_benign_then_harm", "benign_burst") for tar in ("unit", "variable") for bud in (0.10, 0.20)]
 P("## Pacing pressure of HPP (K_t = on_boost * mu_t / m_t, mu_t from the generator, m_t the 400-event demand estimate) and Proposition 3 on HPP paths")

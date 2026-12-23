@@ -1,0 +1,28 @@
+                            protocol family                             delays  budget  paths  HPP exhaustion
+               P4 (HPP confirmation)      A                        constant 25     0.1    600           0.070
+               P4 (HPP confirmation)      A                       constant 100     0.1    600           0.075
+               P4 (HPP confirmation)      A                       constant 200     0.1    600           0.063
+               P4 (HPP confirmation)      C                        constant 25     0.1    300           0.073
+               P4 (HPP confirmation)      C                       constant 100     0.1    300           0.067
+               P4 (HPP confirmation)      C                       constant 200     0.1    300           0.087
+    P18 (random delays, event order)      A                             bursty     0.1    200           0.545
+    P18 (random delays, event order)      A                          geometric     0.1    200           0.770
+    P18 (random delays, event order)      A                             tariff     0.1    200           0.090
+    P18 (random delays, event order)      C                             bursty     0.1    200           0.535
+    P18 (random delays, event order)      C                          geometric     0.1    200           0.740
+    P18 (random delays, event order)      C                             tariff     0.1    200           0.370
+P20 (ablation, 4 delay specs pooled)      A constant 25/100, geometric, tariff     0.1    400           0.248
+                      P20 (ablation)      A                        constant 25     0.1    100           0.120
+                      P20 (ablation)      A                       constant 100     0.1    100           0.080
+                      P20 (ablation)      A                       geometric 25     0.1    100           0.710
+                      P20 (ablation)      A                          tariff 25     0.1    100           0.080
+P20 (ablation, 4 delay specs pooled)      C constant 25/100, geometric, tariff     0.1    400           0.285
+                      P20 (ablation)      C                        constant 25     0.1    100           0.090
+                      P20 (ablation)      C                       constant 100     0.1    100           0.100
+                      P20 (ablation)      C                       geometric 25     0.1    100           0.690
+                      P20 (ablation)      C                          tariff 25     0.1    100           0.260
+        P26 (certified envelope run)      A          constant 25, unit tariffs     0.1    100           0.110
+        P26 (certified envelope run)      A      constant 25, variable tariffs     0.1    100           0.130
+
+Mean HPP exhaustion by delay at 10% (P4 + P20 constant): 
+{'constant 100': 0.08, 'constant 200': 0.075, 'constant 25': 0.088, 'constant 25, unit tariffs': 0.11, 'constant 25, variable tariffs': 0.13, 'constant 25/100, geometric, tariff': 0.266}

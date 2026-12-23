@@ -1,0 +1,9 @@
+floor-binding steps before onset (q == 0.02 while ON), 100 paths per cell, seeds 99,900,000+1000*cell(as Protocol 26)+rep
+benign_then_harm unit 0.1 {'hpp': (np.float64(0.0), 0), 'cert': (np.float64(0.0), 0)}
+benign_then_harm unit 0.2 {'hpp': (np.float64(0.0), 0), 'cert': (np.float64(0.0), 0)}
+benign_then_harm variable 0.1 {'hpp': (np.float64(0.0), 0), 'cert': (np.float64(0.0), 0)}
+benign_then_harm variable 0.2 {'hpp': (np.float64(0.0), 0), 'cert': (np.float64(0.0), 0)}
+repeated_benign_then_harm unit 0.1 {'hpp': (np.float64(0.0), 0), 'cert': (np.float64(0.0), 0)}
+repeated_benign_then_harm unit 0.2 {'hpp': (np.float64(0.0), 0), 'cert': (np.float64(0.0), 0)}
+repeated_benign_then_harm variable 0.1 {'hpp': (np.float64(0.0), 0), 'cert': (np.float64(0.0), 0)}
+repeated_benign_then_harm variable 0.2 {'hpp': (np.float64(0.0), 0), 'cert': (np.float64(0.0), 0)}
