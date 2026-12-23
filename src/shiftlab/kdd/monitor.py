@@ -291,6 +291,35 @@ class DELinearPace(DECuSumStyle):
         super().observe(disagree, price, queried, ctx)
 
 
+class PIDPacer(DECuSumStyle):
+    """Protocol 17 comparator: feedback budget pacer in the style of advertising PID throttling. q_t = clip(q0 (1 + kp e_t + ki I_t), 0.02, 1) with
+    q0 = (B / n) / m0 (the spend rate that exhausts B at the horizon under the validation demand m0), e_t = (R_t - B (1 - t / n)) / B the fraction of the budget
+    ahead of the linear schedule and I_t = (1/100) sum_{s<=t} e_s. With pause=True the DE-CuSum ON/OFF statistic switches acquisition off as in HPP."""
+
+    name = "pid_pace"
+
+    def __init__(self, kp: float = 30.0, ki: float = 0.0, pause: bool = False, **kw):
+        super().__init__(**kw)
+        self.kp, self.ki, self.pause = kp, ki, pause
+
+    def reset(self, val_disagree, val_price, target, n, budget):
+        super().reset(val_disagree, val_price, target, n, budget)
+        m0 = max(float(np.mean(np.asarray(val_disagree) * np.asarray(val_price))), 1e-6)
+        self.q0 = (budget / max(n, 1)) / m0
+        self.I = 0.0
+
+    def rate(self, ctx):
+        if self.pause and self.S < 0:
+            return 0.0
+        e = (ctx.remaining - ctx.budget * (1.0 - ctx.t / max(ctx.n, 1))) / max(ctx.budget, 1e-12)
+        self.I += e / 100.0
+        return float(np.clip(self.q0 * (1.0 + self.kp * e + self.ki * self.I), 0.02, 1.0))
+
+    def observe(self, disagree, price, queried, ctx):
+        if self.pause:
+            super().observe(disagree, price, queried, ctx)
+
+
 class HorizonPacingOnly(DELinearPace):
     """P0.1 ablation: hpp's horizon pacing with evidence pausing removed. The rate depends only on remaining budget, remaining horizon and the
     400-event demand estimate; the DE statistic S is never consulted, so negative evidence cannot turn acquisition off (h and b are inert)."""
@@ -863,6 +892,7 @@ POLICIES = {
     "fixed_reserve": FixedReserve,
     "de_cusum_style": DECuSumStyle,
     "pace_only": HorizonPacingOnly,
+    "pid_pace": PIDPacer,
     "hpp_rolling": RollingHorizonHPP,
     "full_feedback": FullFeedback,
     "v1_reserve": V1Reserve,

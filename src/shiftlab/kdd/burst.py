@@ -177,7 +177,10 @@ def make_stream(spec: StreamSpec, seed: int, tariffs: str = "unit") -> Stream:
     nv = spec.n_val
     rho_v = np.full(nv, spec.rho0)
     val_a = _arrivals(rng, rho_v, spec.family, spec.phi)
-    if tariffs == "variable" or spec.family in ("B", "C"):
+    if tariffs == "heavy":  # Protocol 16 (out-of-family): heavy-tailed tariffs, lognormal clipped to [0.25, 8]
+        price = np.clip(rng.lognormal(0.0, 0.8, spec.n), 0.25, 8.0)
+        val_price = np.clip(rng.lognormal(0.0, 0.8, nv), 0.25, 8.0)
+    elif tariffs == "variable" or spec.family in ("B", "C"):
         price = rng.uniform(0.5, 2.5, spec.n)
         val_price = rng.uniform(0.5, 2.5, nv)
     else:
@@ -186,5 +189,5 @@ def make_stream(spec: StreamSpec, seed: int, tariffs: str = "unit") -> Stream:
     return Stream(
         spec, a, cost, price, rng.random(spec.n), val_a, val_price, rho, e,
         int(harm_idx[0]) if len(harm_idx) else None,
-        max_price=2.5 if (tariffs == "variable" or spec.family in ("B", "C")) else 1.0,
+        max_price=8.0 if tariffs == "heavy" else (2.5 if (tariffs == "variable" or spec.family in ("B", "C")) else 1.0),
     )

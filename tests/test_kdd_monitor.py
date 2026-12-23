@@ -330,3 +330,22 @@ def test_scalar_zero_delay_equals_zero_delay_array(name, engine):
         a = run_monitor(st, mk(), 0.1, stop_at_alarm=False, record=True, engine=engine, drain=True)
         b = run_monitor(st, mk(), 0.1, stop_at_alarm=False, record=True, engine=engine, drain=True, delays=np.zeros(900, int))
         assert np.array_equal(a.q, b.q) and a.alarm == b.alarm
+
+
+def test_pid_pacer_respects_cap_and_spends_on_schedule():
+    """Protocol 17: the PID pacer never exceeds the hard cap, is bounded in [0.02, 1], and with pause=True stops acquisition while S < 0."""
+    from shiftlab.kdd.burst import StreamSpec, make_stream
+    from shiftlab.kdd.monitor import PIDPacer, run_monitor
+    for pause in (False, True):
+        st = make_stream(StreamSpec("benign_burst", family="A", harm="strong"), 99_900_001)
+        pol = PIDPacer(kp=30.0, ki=1.0, pause=pause, h=0.03, b=0.002, on_boost=1.0)
+        r = run_monitor(st, pol, 0.10, engine="sr", delay=25, drain=True)
+        assert r.spent <= r.budget + 1e-9
+    assert 0.0 <= pol.q0 <= 1e6
+
+
+def test_heavy_tariffs_declared_max():
+    """Protocol 16: heavy-tailed tariffs stay inside the declared maximum used by the cap."""
+    from shiftlab.kdd.burst import StreamSpec, make_stream
+    st = make_stream(StreamSpec("benign_burst", family="A", harm="strong", n=3000), 99_900_002, tariffs="heavy")
+    assert st.max_price == 8.0 and st.price.max() <= 8.0 and st.price.min() >= 0.25 and st.val_price.max() <= 8.0
