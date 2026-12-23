@@ -1,0 +1,31 @@
+rows 19200 violations 0 pre-onset alarms by arm: {'de': 7, 'hpp': 0, 'hpp_pending': 3}
+benign-burst exhaustion:
+arm                              de    hpp  hpp_pending
+family mech      mean order                            
+A      bursty    25   prefix  1.000  0.440        0.090
+                      reveal  0.320  0.115        0.100
+                 100  prefix  1.000  0.650        0.065
+                      reveal  0.535  0.130        0.035
+       geometric 25   prefix  1.000  0.695        0.070
+                      reveal  0.195  0.095        0.065
+                 100  prefix  1.000  0.820        0.015
+                      reveal  0.275  0.120        0.030
+C      bursty    25   prefix  0.955  0.390        0.060
+                      reveal  0.435  0.155        0.050
+                 100  prefix  1.000  0.660        0.030
+                      reveal  0.600  0.150        0.050
+       geometric 25   prefix  0.995  0.625        0.005
+                      reveal  0.195  0.140        0.070
+                 100  prefix  1.000  0.765        0.045
+                      reveal  0.235  0.070        0.040
+H-C1 (event order = prefix, geometric, mean 100):
+arm      de    hpp  hpp_pending
+family                         
+A       1.0  0.820        0.015
+C       1.0  0.765        0.045
+later-episode detection pooled over geometric/bursty cells, event order:
+ family A: means {'de': 0.0, 'hpp': 0.111, 'hpp_pending': 0.23} | hpp_pending - hpp +0.119 [+0.091,+0.147] | hpp_pending - de +0.230 [+0.200,+0.260]
+ family C: means {'de': 0.004, 'hpp': 0.168, 'hpp_pending': 0.32} | hpp_pending - hpp +0.152 [+0.122,+0.184] | hpp_pending - de +0.316 [+0.284,+0.347]
+reveal order:
+ family A: means {'de': 0.175, 'hpp': 0.349, 'hpp_pending': 0.382} | pending - hpp +0.034 [+0.000,+0.069]
+ family C: means {'de': 0.232, 'hpp': 0.516, 'hpp_pending': 0.596} | pending - hpp +0.080 [+0.045,+0.115]

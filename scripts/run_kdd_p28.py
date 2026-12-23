@@ -34,8 +34,19 @@ def wp(i):
             x = run_monitor(st, pol, 0.10, engine="sr", delays=dl, drain=True, order=c["order"]); al = x.alarm
             out.append(dict(**c, rep=rep, arm=nm, detected=int(al is not None and on is not None and al >= on), pre_alarm=int(al is not None and (on is None or al < on)), exhausted=int(x.exhausted), viol=int(x.spent > x.budget + 1e-9)))
     return out
+EC = [dict(scenario=sc, family=f, mech=m, mean=d) for sc, f, (m, d) in itertools.product(("harmful_burst", "harm_recover_harm", "benign_then_harm", "benign_burst"), "AC", (("constant", 25), ("constant", 100), ("geometric", 25), ("geometric", 100), ("bursty", 25), ("bursty", 100)))]
+def we(i):
+    c = EC[i]; out = []
+    for rep in range(200):
+        seed = 99_960_000 + 1000 * i + rep; spec = StreamSpec(c["scenario"], family=c["family"], harm="strong"); st = make_stream(spec, seed); on = st.onset
+        dl, d = (None, c["mean"]) if c["mech"] == "constant" else (make_delays(c["mech"], st, c["mean"], seed), 0)
+        for nm, pol in (("hpp", DELinearPace(**HPP)), ("hpp_pending", DELinearPacePending(**HPP)), ("de", DECuSumStyle(h=0.05, b=0.002, on_boost=1.5))):
+            x = run_monitor(st, pol, 0.10, engine="sr", delay=d, delays=dl, drain=True, order="prefix"); al = x.alarm
+            ep1 = int(al is not None and on is not None and on <= al < on + spec.duration) if c["scenario"] == "harm_recover_harm" else -1
+            out.append(dict(**c, rep=rep, arm=nm, detected=int(al is not None and on is not None and al >= on), ep1=ep1, pre_alarm=int(al is not None and (on is None or al < on)), exhausted=int(x.exhausted), viol=int(x.spent > x.budget + 1e-9)))
+    return out
 if __name__ == "__main__":
-    mode, out = sys.argv[1], sys.argv[2]; f, N = (wh, len(HC)) if mode == "horizon" else (wp, len(PC)); first = True
+    mode, out = sys.argv[1], sys.argv[2]; f, N = {"horizon": (wh, len(HC)), "pending": (wp, len(PC)), "extend": (we, len(EC))}[mode]; first = True
     with Pool(int(sys.argv[3]) if len(sys.argv) > 3 else 3) as p:
         for k, ch in enumerate(p.imap_unordered(f, range(N))):
             pd.DataFrame(ch).to_csv(out, mode="w" if first else "a", header=first, index=False); first = False; print(f"cell {k+1}/{N}", flush=True)
