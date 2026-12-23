@@ -12,7 +12,7 @@
 \title{Preserving Audit Capacity for Sequential Model Regression Detection under Delayed Feedback}
 \author{Anonymous Author(s)}
 \begin{abstract}
-When a new decision policy is monitored for harm, labels are costly, delayed and capped by a hard budget, and a burst of benign disagreements can spend the whole budget and leave a later regression unmonitored. We treat the budget as capacity that must last across episodes and propose horizon-paced pausing (HPP): pace purchases to the remaining budget over the remaining horizon and pause on benign evidence. We prove validity in event order (reveal order is calibrated empirically, largest simultaneous upper bound $2.5\%$), a delay-independent bound on the budget left at a future onset, and a separation after benign bursts. On fresh seeds (180{,}000 arm-paths, two generator families) HPP detects a later regression $11.6$ points (95\% CI $[10.5,12.8]$) and $10.4$ points more often than DE-CuSum-style pausing on the two families, exhausts the budget on benign bursts $41$ and $45$ points less often, and matches or exceeds it on single episodes ($+4.2$ and $+1.9$ points), with no budget violation. It keeps $0.72$ of its budget on average at a future onset in simulation and $39$ points more budget through an injected benign prefix on real streams. Protocols were frozen before each run; raw outputs are released.
+When a new decision policy is monitored for harm, labels are costly, delayed and capped by a hard budget, and a burst of benign disagreements can spend the whole budget and leave a later regression unmonitored. We treat the budget as capacity that must last across episodes and propose horizon-paced pausing (HPP): pace purchases to the remaining budget over the remaining horizon and pause on benign evidence. We prove validity in event order (reveal order is calibrated empirically, largest simultaneous upper bound $2.5\%$), a delay-independent bound on the budget left at a future onset, and a separation after benign bursts. On fresh seeds (180{,}000 arm-paths, two generator families) HPP detects a later regression $11.6$ points (95\% CI $[10.5,12.8]$) and $10.4$ points more often than DE-CuSum-style pausing on the two families, exhausts the budget on benign bursts $41$ and $45$ points less often, raises single-episode detection by $4.2$ points on family A and leaves it level on family C ($+1.9$, interval $[-0.3,+4.2]$), at a first-episode cost of $0.9$ and $2.3$ points, with no budget violation. It keeps $0.72$ of its budget on average at a future onset in simulation and $39$ points more budget through an injected benign prefix on real streams. Protocols were frozen before each run; raw outputs are released.
 \end{abstract}
 \maketitle
 
@@ -21,7 +21,7 @@ Deploying a new decision policy raises a monitoring question: is it harming outc
 
 A policy change can itself make disagreements frequent. At a 10\% budget and a disagreement rate that rises from $8\%$ to $41\%$, fixed gating, a calendar reserve and uniform pacing exhaust the cap in 96--100\% of paths, and a regression that begins after the burst finds no labels left (Fig.~\ref{fig:depl}). Delay compounds this: a monitor that pauses when revealed evidence looks benign \cite{banerjee2012decusum} acts on stale information, so the budget it protects depends on how it accounts for labels it has bought but not yet seen.
 
-\textbf{This paper} treats the label budget as capacity that must last across episodes. A monitor that preserves capacity through benign bursts detects later regressions, at a first-episode cost of one to two points.
+\textbf{This paper} treats the label budget as capacity that must last across episodes. A monitor that preserves capacity through benign bursts detects later regressions, at a first-episode cost of at most $2.3$ points.
 
 \begin{itemize}
 \item \textbf{Method.} Horizon-paced pausing (Sec.~\ref{sec:method}) combines a pacing rate, the remaining budget over the remaining horizon scaled by recent disagreement mass, with DE-CuSum-style evidence pausing. Together the two mechanisms carry the benefit among the designs tested (Sec.~\ref{sec:frontier}).
@@ -29,7 +29,7 @@ A policy change can itself make disagreements frequent. At a 10\% budget and a d
 \item \textbf{Evidence.} On fresh seeds with two generator families HPP detects later regressions $11.6$ and $10.4$ points more often than DE-CuSum-style pausing (Table~\ref{tab:hpp}), no tuned comparator in a held-out matched-baseline frontier is better on both axes, and on real streams HPP keeps $39$ points more budget (Sec.~\ref{sec:real}).
 \end{itemize}
 \begin{figure}[t]\centering\includegraphics[width=\columnwidth]{fig_depletion.pdf}
-\caption{Remaining budget at the onset of a regression that follows a benign burst (delay 25, budget 10\%, 200 paths). HPP keeps a mean $0.73$ of the budget (10th percentile $0.60$); DE-CuSum-style pausing keeps $0.23$ ($0.03$); the calendar reserve holds $0.50$ by construction.}\label{fig:depl}
+\caption{Remaining budget at the onset of a regression that follows a benign burst (delay 25, budget 10\%, 200 fresh paths; the $0.72$ of the abstract averages the pressure study's cells). HPP keeps a mean $0.73$ of the budget (10th percentile $0.60$); DE-CuSum-style pausing keeps $0.23$ ($0.03$); the calendar reserve holds $0.50$ by construction.}\label{fig:depl}
 \end{figure}
 
 \section{Problem and Related Work}
@@ -92,7 +92,7 @@ A & outcome-dependent (20\%) & \textbf{.052} & .016 & .028\\
 B (null violated) & constant & \textbf{.085}/\textbf{.085} & .037/\textbf{.080} & .026/\textbf{.055}\\\bottomrule
 \end{tabular}
 \end{table}
-Table~\ref{tab:valid} shows that every arm passes (largest simultaneous upper bound 2.47\%) under constant, geometric, bursty and tariff-dependent delays on family C and geometric delays on family A, consistent with the reveal-order remark after Proposition~\ref{prop:valid}, which is empirical. HPP shows the same calibration (56{,}000 paths, 14 configurations, both processing orders): largest simultaneous upper bound $2.54\%$ over the covered delay mechanisms. Under random delays HPP detects a later episode $0.164$ ($[0.144,0.185]$) more often than DE-CuSum and is level on a single episode ($+0.014$, $[-0.007,+0.034]$); event order, the configuration the theorem covers, retains most of this power (reveal order detects $0.11$--$0.13$ more). \emph{Scope of the validity claim.} The guarantee covers non-informative delays. As stress tests outside it, Table~\ref{tab:valid} reports a family with a violated conditional null (family B: $2.6$--$8.5\%$ ever-alarm depending on arm and budget) and outcome-dependent delays (costly outcomes revealed early: $5.2\%$ for DE-CuSum on family A, $4.6\%$ for HPP in reveal order and $1.5\%$ in event order).
+Table~\ref{tab:valid} shows that every arm passes (largest simultaneous upper bound 2.47\%) under constant, geometric, bursty and tariff-dependent delays on family C and geometric delays on family A, consistent with the reveal-order remark after Proposition~\ref{prop:valid}, which is empirical. HPP shows the same calibration (56{,}000 paths, 14 configurations, both processing orders; Table~\ref{tab:hppvalid}): largest simultaneous upper bound $2.54\%$ over the covered delay mechanisms. Under random delays HPP detects a later episode $0.164$ ($[0.144,0.185]$) more often than DE-CuSum and is level on a single episode ($+0.014$, $[-0.007,+0.034]$); event order, the configuration the theorem covers, retains most of this power (reveal order detects $0.11$--$0.13$ more). \emph{Scope of the validity claim.} The guarantee covers non-informative delays. As stress tests outside it, Table~\ref{tab:valid} reports a family with a violated conditional null (family B: $2.6$--$8.5\%$ ever-alarm depending on arm and budget) and outcome-dependent delays (costly outcomes revealed early: $5.2\%$ for DE-CuSum on family A, $4.6\%$ for HPP in reveal order and $1.5\%$ in event order).
 
 
 \section{Controlled Experiments}\label{sec:exp}
@@ -127,7 +127,7 @@ Horizon pacing together with evidence pausing is the active ingredient (Table~\r
 
 \textbf{Horizon knowledge.} HPP paces to a horizon it is given. With the assumed horizon at $r\,n$ (200 paths per cell, four delay mechanisms), later-episode detection under constant delay 25 is $0.110,0.295,0.350,0.075,0.020$ for $r=0.5,0.75,1,1.5,2$, with the best operating point at the true horizon; remaining budget at onset moves from $0.34$--$0.43$ ($r=0.5$) to $0.82$--$0.89$ ($r\ge1.5$) and benign-burst exhaustion from $0.39$--$0.70$ ($r\le0.75$) to $0.07$--$0.14$ at $r=1$. The advantage over DE-CuSum is retained for $r\in[0.75,1]$ under constant-100 and bursty delays and at $r=1$ under geometric delays. The method is therefore meant for settings where the monitoring horizon or budget period is known, as in a fixed audit window; the tested range is $r\in\{0.5,0.75,1,1.5,2\}$ and the advantage is retained for $r\in[0.75,1]$.
 
-\textbf{Regime map.} Confirming the regimes on 32 pre-specified cells with 300 replications per cell and seeds disjoint from the exploration: when benign demand is about twice the budget, DE-CuSum exhausts the budget before onset in $34$--$88\%$ of paths at 5--10\% budgets while HPP keeps $0.72$--$0.75$ of it (pooled detection $+0.232$, $[+0.208,+0.255]$); on long persistent regressions without depletion HPP is ahead by $+0.065$ ($[+0.044,+0.087]$); at a 10\% budget with a 600-event harm HPP rations ($-0.147$ and $-0.193$ against DE-CuSum) and evidence-triggered acceleration restores detection; 240-event harms and a 2.5\% budget lie below the detection floor of every arm.
+\textbf{Regime map.} Confirming the regimes on 32 pre-specified cells with 300 replications per cell and seeds disjoint from the exploration: when benign demand is about twice the budget, DE-CuSum exhausts the budget before onset in $34$--$88\%$ of paths at 5--10\% budgets while HPP keeps $0.72$--$0.75$ of it (pooled detection $+0.232$, $[+0.208,+0.255]$); on long persistent regressions without depletion HPP is ahead by $+0.065$ ($[+0.044,+0.087]$); at a 10\% budget with a 600-event harm HPP rations ($-0.147$ and $-0.193$ against DE-CuSum) and evidence-triggered acceleration restores detection ($0.277$ and $0.240$ at delays 25 and 100 against $0.227$ and $0.247$ for DE-CuSum); 240-event harms and a 2.5\% budget lie below the detection floor of every arm.
 
 \subsection{Confirmation of horizon-paced pausing}\label{sec:hpp}
 Protocol 4 confirmed HPP on fresh seeds (89.4M): 240 cells, 200 replications on family A and 100 on family C, five arms, 180{,}000 arm-paths, zero budget violations. Delays in this benchmark are constant, so reveal order and event order coincide and the validity theorem covers every run in Table~\ref{tab:hpp}; under random delays in event order the later-episode gain is $+0.164$ $[0.144,0.185]$ (Sec.~\ref{sec:valid}). A label that would be revealed at or after the horizon is not released, so no detection comes from outside the monitored window (all reported numbers apply this rule).
@@ -141,7 +141,7 @@ single-episode detection & $+.042$ [$+.025,+.059$] & $+.019$ [$-.003,+.042$]\\
 benign exhaustion (10\%) & $-.411$ [$-.436,-.387$] & $-.449$ [$-.483,-.414$]\\
 first-episode detection & $-.009$ [$-.018,+.000$] & $-.023$ [$-.037,-.008$]\\
 budget at onset & $+.192$ [$+.187,+.198$] & $+.198$ [$+.190,+.206$]\\
-detection time, harmful burst (events) & $+34.2$ & $+65.0$\\\bottomrule
+detection time, harmful burst (events) & $+34.2$ [$+23.1,+45.8$] & $+65.0$ [$+47.7,+81.7$]\\\bottomrule
 \end{tabular}}
 \end{table}
 \begin{figure}[t]\centering\includegraphics[width=0.9\columnwidth]{fig_hpp.pdf}\caption{Fresh-seed confirmation, 10\% budget: later-episode detection (left) and benign-burst exhaustion (right) against label delay, families A (solid) and C (dashed).}\label{fig:hpp}\end{figure}
@@ -169,7 +169,7 @@ false alarms before the natural change (prefix, chronological) & 0/5{,}120, 0/14
 \begin{figure}[t]\centering\includegraphics[width=0.9\columnwidth]{fig_real.pdf}\caption{Budget-scaled prefix on real streams (17 informative tasks). Left: mean budget left at the prefix end. Right: HPP minus DE-CuSum detection after the prefix, by domain family (tasks in brackets); the dotted line is the family-weighted mean.}\label{fig:real}\end{figure}
 HPP keeps $39$ points more of its budget at the prefix end (all 32 tasks: $+.389$ [$+.387,+.392$]) and its detection after the prefix is consistent with DE's and higher in direction: the family-weighted difference is $+0.111$ with a lower bound above the $-0.03$ non-inferiority margin (Table~\ref{tab:real}), the mean detection rate is $0.441$ against $0.413$ for DE and $0.418$ for the calendar reserve, and DE exhausts its budget at some point in $8.1\%$ of runs against $0$ for HPP. In chronological order, where no prefix is injected, HPP matches DE ($+0.002$, per-family sensor $+0.027$, energy $-0.018$) while no arm raises a false alarm before the natural change in 14{,}400 runs each. On advertising streams with recorded conversion timing (Criteo attribution data, 200 campaign-variant tasks, 7-day maturity) HPP keeps $0.974$ of its budget through the benign prefix against $0.937$ (5\% budget) and $0.955$ (10\%) for DE and about $0.73$ for the calendar reserve, with no budget violation in 20{,}384 paths and no alarm in 1{,}896 prefix and 3{,}200 sign-flipped null paths per arm; the budget gain is the same under fixed and recorded timing ($+0.037$ [$+0.032,+0.047$] at 5\%, $+0.019$ [$+0.017,+0.022$] at 10\%).
 
-Gas Sensor, UNSW and the EIA archive are also evaluation data of concurrent sibling studies; Electricity and Forest cover are not.
+Gas Sensor, UNSW and the EIA archive are public benchmarks used by other monitoring studies; no result here is pooled with any other study.
 
 \section{Limitations and Conclusion}
 \textbf{Scope.} HPP targets monitors with a known horizon or budget period and repeated benign changes (the advantage was tested for assumed horizons $r\in[0.75,1]$). The controlled benchmarks use synthetic generators with constant delays; validity is proved for non-informative delays in event order and calibrated in reveal order; the budget bound holds under a pacing-pressure envelope estimated on the generators; the real-stream study uses an injected prefix and imposed delays on 17 informative tasks.
@@ -286,6 +286,29 @@ finance & p15:creditcard:FRAUD & no & 0.00 & 0.00 & 0.96 & 0.57\\
 finance & p15:creditcard:LEGIT & no & 0.00 & 0.00 & 0.96 & 0.57\\
 \bottomrule\end{tabular}
 \end{table*}
+
+\section{HPP calibration under random delays}\label{sec:app-hppvalid}
+Ever-alarm rate (\%) of HPP at the least-favourable null (excess exactly $\eps$ with a disagreement burst), 2{,}000 paths per row and order; ``covered'' rows satisfy non-informative delays on a family whose conditional null holds, ``stress'' rows violate one of them (Sec.~\ref{sec:valid}).
+\begin{table}[h]\centering\small
+\caption{HPP ever-alarm rate under the least-favourable null, event order and reveal order.}\label{tab:hppvalid}
+\begin{tabular}{llrrrl}\toprule
+family & delays & budget & event (\%) & reveal (\%) & rows\\\midrule
+A & geometric & 20\% & 1.25 & 1.85 & covered\\
+C & bursty & 10\% & 0.40 & 0.60 & covered\\
+C & bursty & 20\% & 0.70 & 1.30 & covered\\
+C & constant & 10\% & 0.50 & 0.50 & covered\\
+C & constant & 20\% & 1.20 & 1.20 & covered\\
+C & geometric & 10\% & 0.10 & 0.75 & covered\\
+C & geometric & 20\% & 0.45 & 1.25 & covered\\
+C & tariff-dependent & 10\% & 0.40 & 0.65 & covered\\
+C & tariff-dependent & 20\% & 0.95 & 1.15 & covered\\
+A & outcome-dependent & 20\% & 1.80 & 3.05 & stress\\
+B & constant & 10\% & 4.20 & 4.20 & stress\\
+B & constant & 20\% & 5.00 & 5.00 & stress\\
+C & outcome-dependent & 10\% & 0.80 & 1.15 & stress\\
+C & outcome-dependent & 20\% & 1.45 & 4.60 & stress\\
+\bottomrule\end{tabular}
+\end{table}
 
 \section{Pseudocode of horizon-paced pausing}\label{sec:app-alg}
 \begin{figure}[h]\small\centering\fbox{\parbox{0.94\columnwidth}{%
