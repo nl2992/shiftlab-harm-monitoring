@@ -1,18 +1,18 @@
-"""Figure 1 data and plot: remaining budget over time through a benign burst then a harmful burst (seeds 89,300,000; 200 reps; delay 25; budget 10%)."""
+"""Figure 1 data and plot: remaining budget over time through a benign burst then a harmful burst (seeds 99,400,000; 200 reps; delay 25; budget 10%)."""
 import sys
 import numpy as np
-import matplotlib; matplotlib.use("Agg")
+import matplotlib; matplotlib.use("Agg"); matplotlib.rcParams["pdf.fonttype"] = 42; matplotlib.rcParams["ps.fonttype"] = 42
 import matplotlib.pyplot as plt
 sys.path.insert(0, "scripts")
 import run_kdd_ablate as ab
 from run_kdd_validation import build
 from shiftlab.kdd.burst import StreamSpec, make_stream
 from shiftlab.kdd.monitor import run_monitor
-REPS, N = 200, 2400; ARMS = [("de", "DE-CuSum (SR)", "#d95f02"), ("v2", "V2 (SR)", "#1b9e77")]; curves = {a: [] for a, _, _ in ARMS}
+REPS, N = 200, 2400; ARMS = [("de", "DE-CuSum-style", "#d95f02"), ("hpp", "HPP", "#1b9e77"), ("fixed_reserve", "calendar reserve", "#7570b3")]; curves = {a: [] for a, _, _ in ARMS}
 for rep in range(REPS):
-    st = make_stream(StreamSpec("benign_then_harm", family="A", harm="strong", onset_frac=0.5), 89_300_000 + rep)
+    st = make_stream(StreamSpec("benign_then_harm", family="A", harm="strong", onset_frac=0.5), 99_400_000 + rep)
     for a, _, _ in ARMS:
-        kind, ps = ab.ARMS[a]; r = run_monitor(st, build((kind, ps)), 0.10, engine="sr", delay=25, drain=True, record=True)
+        kind, ps = {"de": ab.ARMS["de"], "hpp": ("delin", dict(h=0.03, b=0.002, on_boost=1.0)), "fixed_reserve": ab.ARMS["fixed_reserve"]}[a]; r = run_monitor(st, build((kind, ps)), 0.10, engine="sr", delay=25, drain=True, record=True)
         q = np.zeros(N, bool); q[: len(r.queried)] = r.queried; spent = np.cumsum(np.where(q, st.price, 0.0)); curves[a].append(1 - spent / r.budget)
 fig, ax = plt.subplots(figsize=(3.4, 2.4))
 for a, lab, c in ARMS:
