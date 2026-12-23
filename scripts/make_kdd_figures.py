@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+matplotlib.rcParams["pdf.fonttype"] = 42; matplotlib.rcParams["ps.fonttype"] = 42
 import pandas as pd
 d = pd.read_csv(sys.argv[1]); out = Path(sys.argv[2])
 V2 = "v2|k=3.0|up=1.5|dn=0.5|lam=0.0|h=0.05|b=0.002@sr"

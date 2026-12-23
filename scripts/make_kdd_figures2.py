@@ -3,6 +3,7 @@ import sys
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+matplotlib.rcParams["pdf.fonttype"] = 42; matplotlib.rcParams["ps.fonttype"] = 42
 sys.path.insert(0, "scripts")
 from kdd_information_bounds import kappa, max_power
 RHO, E1 = 0.41, 0.30

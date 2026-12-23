@@ -38,7 +38,7 @@ P0 -> P1.1 -> P1.5 -> P1.4 / acceleration -> P1.2/1.3 (real data) -> P2 -> P3. T
 - [x] P2.2 DONE as STYLISED scope (price-of-pacing remark under the pressure envelope; spend <= K R_t0 ln((n-t0)/(n-t0-w)); measured implied K 0.65 over 60 paths; no general adaptive theorem, stated as stylised per strict stop) Adaptive price-of-preservation theorem. Strict stop: nontrivial general bound -> include; only stylised two-stage -> state scope; nothing -> keep the corrected frontier. Cap at two ticks; do not delay submission.
 - [x] P2.3 DONE (docs/kdd_overlap_audit2.md extension: no shared claims with sibling manuscripts beyond tools and disclosed data) Overlap check against concurrent IJCAI and TMLR manuscripts (extend `docs/kdd_overlap_audit2.md`).
 - [ ] P2.4 Manuscript restructure to 8 main pages: Intro 0.9, Setting+related 1.0, HPP 0.9, Theory 1.4, Synthetic 1.5, Real 1.3, Regime+limits 0.7, Conclusion 0.3. Title unchanged. Three claims: (1) benign changes consume capacity and reduce later detection; (2) horizon-aware allocation preserves capacity and improves repeated-change detection; (3) information limits and regimes explain when preservation helps or hurts. Elevate operational metrics (800-event detection, RMST, excess cost) and Electricity UP as the rationing failure. Appendix: V1-V4 history, failed burst triggers, grids, calibration, full proofs, acceleration, per-task/per-cell tables, reproduction.
-- [ ] P2.5 Regenerate every figure from corrected archives (`scripts/make_kdd_figures3.py` etc.).
+- [x] P2.5 DONE (all fig_*.pdf in the paper regenerated with Type 42 fonts, 0 Type 3 in main.pdf; Fig.1 for HPP seeds 99.4M; fig_real from Protocol 15 by family; fig_confirm path fixed) Regenerate every figure from corrected archives (`scripts/make_kdd_figures3.py` etc.).
 
 ## P3 submission gate
 - [ ] P3.1 Full unit-test suite passes (`.venv/bin/python -m pytest -q`).
@@ -114,3 +114,4 @@ HPP vs DE-CuSum: later detection +11.6 pp A / +10.4 pp C ([10.5,12.8] / [9.0,11.
 2026-12-22 P2.1 DONE. Next: P2.2 (two-tick cap), P2.3, then P2.4/P2.5.
 2026-12-22 P2.2 closed (stylised remark added after Prop 4 text; Props 2-4 wording items from review remain in P2.4 tightening).
 2026-12-22 P2.3 DONE. Next: P2.4 restructure (+ P2.5 figures).
+2026-12-22 P2.4 progress: V2 subsection moved to appendix (sec:app-v2), Fig. 1 regenerated for HPP, P2.5 done. Body ends p.6 of 9 (limit 8 main pages OK). Remaining P2.4: add HPP row to frontier table text, small table for 257/480/27, label abstract numbers by panel, tighten abstract density, family C single-episode wording, real-stream detection wording, per-task appendix table.

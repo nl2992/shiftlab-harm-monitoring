@@ -1,5 +1,6 @@
 """T22 figures from archived raw data: frontier, later-episode detection by delay, real-stream panel. Output: papers/kdd2027/fig_{frontier,hpp,real}.pdf"""
 import numpy as np, pandas as pd, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+matplotlib.rcParams["pdf.fonttype"] = 42; matplotlib.rcParams["ps.fonttype"] = 42
 R = "artifacts/kdd_raw/"; O = "papers/kdd2027/"; plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.right": False})
 LATE = ["benign_then_harm", "repeated_benign_then_harm", "benign_then_silent"]
 # 1 frontier (held-out)
@@ -18,14 +19,19 @@ for ax, (nm, sc, col_) in zip(axs, (("later-episode detection", LATE, "detected"
             s = h[(h.family == fam) & h.scenario.isin(sc) & h.arm.eq(arm) & h.budget.eq(0.10)]; m = s.groupby("delay")[col_].mean(); ax.plot(m.index, m.values, ls, color=c, marker="o", ms=3, label=f"{'HPP' if arm == 'hpp' else 'DE-CuSum'} ({fam})")
     ax.set_title(nm, fontsize=7); ax.set_xlabel("label delay (events)")
 axs[0].legend(fontsize=5, frameon=False); fig.tight_layout(); fig.savefig(O + "fig_hpp.pdf"); plt.close(fig)
-# 3 real streams: budget kept at prefix end and per-task detection difference
-r = pd.read_csv(R + "realprefix2.csv.gz"); rd = pd.read_csv(R + "realdelay.csv.gz"); ff = rd[(rd.arm == "full_feedback@sr") & (rd.delay == 0) & (rd["null"] == 0)]; inf = set(zip(ff[ff.alarm >= 0].ds, ff[ff.alarm >= 0].task.astype(str)))
-r["task"] = r.task.astype(str); r = r[(r["null"] == 0) & r.delay.isin([25, 100])]; r = r[[(a, b) in inf for a, b in zip(r.ds, r.task)]]
-w = r.pivot_table(index=["ds", "task", "delay", "budget", "rep"], columns="arm", values="nat_alarm"); dd = (w["hpp@sr"] - w["de_cusum@sr"]).groupby(level=["ds", "task"]).mean().sort_values()
+# 3 real streams (Protocol 15 panel, 17 informative tasks): budget kept at prefix end and per-task detection difference
+pre = pd.read_csv(R + "p15_prefix.csv.gz"); chr_ = pd.read_csv(R + "p15_chron.csv.gz")
+for d_ in (pre, chr_): d_["task"] = d_.task.astype(str)
+ff = chr_[(chr_.arm == "full_feedback@sr") & (chr_.delay == 0) & (chr_.alarm >= 0)]; inf = set(zip(ff.ds, ff.task)); fam = pre.drop_duplicates(["ds", "task"]).set_index(["ds", "task"]).family.to_dict()
+r = pre[(pre["null"] == 0) & pre.delay.isin([25, 100])]; r = r[[(a, b) in inf for a, b in zip(r.ds, r.task)]]
+w = r.pivot_table(index=["ds", "task", "delay", "budget", "rep"], columns="arm", values="nat_alarm"); dd = (w["hpp@sr"] - w["de_cusum@sr"]).groupby(level=["ds", "task"]).mean()
+dd = dd.iloc[np.argsort([fam[k] + "%09.3f" % v for k, v in zip(dd.index, dd.values)])] if False else dd.sort_values()
 rem = r.pivot_table(index=["ds", "task", "delay", "budget", "rep"], columns="arm", values="rem_at_prefix_end").groupby(level=["ds", "task"]).mean()
 fig, axs = plt.subplots(1, 2, figsize=(3.4, 2.4), gridspec_kw={"width_ratios": [1, 1.4]})
 axs[0].bar(["DE-CuSum", "HPP"], [rem["de_cusum@sr"].mean(), rem["hpp@sr"].mean()], color=["#b2182b", "#1b7837"]); axs[0].set_ylim(0, 1); axs[0].set_title("budget left at prefix end", fontsize=7)
-cc = {"gas": "#2166ac", "eia": "#1b7837", "c5b": "#b2182b"}; axs[1].barh(range(len(dd)), dd.values, color=[cc[i[0]] for i in dd.index]); axs[1].set_yticks([]); axs[1].axvline(0, color="k", lw=.5); axs[1].set_title("detection difference per task", fontsize=7)
-for k, v in cc.items(): axs[1].barh([], [], color=v, label={"gas": "gas", "eia": "EIA", "c5b": "OpenML"}[k])
-axs[1].legend(fontsize=5.5, frameon=False, loc="center left", bbox_to_anchor=(0.0, 0.25)); fig.tight_layout(); fig.savefig(O + "fig_real.pdf"); plt.close(fig)
-print("ok", len(dd))
+names = {"F1 sensor": "sensor", "F3 energy": "energy", "F4 transport/ecology": "transport", "F5 finance": "finance"}; cc = {"F1 sensor": "#2166ac", "F3 energy": "#1b7837", "F4 transport/ecology": "#e08214", "F5 finance": "#b2182b"}
+fm = dd.groupby([fam[k] for k in dd.index]).agg(["mean", "size"]); order = list(cc.keys()); fm = fm.loc[order]; ys = np.arange(len(fm))
+axs[1].barh(ys, fm["mean"].values, color=[cc[k] for k in fm.index]); axs[1].set_yticks(ys); axs[1].set_yticklabels([f"{names[k]} ({int(n)})" for k, n in zip(fm.index, fm["size"])], fontsize=6); axs[1].invert_yaxis()
+axs[1].axvline(0, color="k", lw=.5); axs[1].axvline(fm["mean"].mean(), color="k", lw=.8, ls=":"); axs[1].set_title("detection difference by family", fontsize=7); axs[1].tick_params(labelsize=6)
+fig.tight_layout(); fig.savefig(O + "fig_real.pdf"); plt.close(fig)
+print("ok", len(dd), sorted(set(fam.values())))

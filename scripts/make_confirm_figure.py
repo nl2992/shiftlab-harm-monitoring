@@ -2,6 +2,7 @@
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+matplotlib.rcParams["pdf.fonttype"] = 42; matplotlib.rcParams["ps.fonttype"] = 42
 import pandas as pd
 
 d = pd.read_csv("docs/fair_comparison_alt_summary.csv")
@@ -24,5 +25,5 @@ ax[1].set_xticks([0.02,0.05,0.1,0.2]); ax[1].set_xticklabels(["0.02","0.05","0.1
 ax[1].axhline(0, color="k", lw=0.6)
 fig.text(0.01, 0.01, "Points without a usable interval (uniform growth near 0) omitted from the left panel.", fontsize=6)
 fig.tight_layout(rect=(0, 0.03, 1, 1))
-fig.savefig("papers/paper1_decision_drift/manuscript/figures/fig_confirm.pdf")
+fig.savefig("papers/kdd2027/fig_confirm.pdf")
 print(d.groupby("regime").size().to_dict())
