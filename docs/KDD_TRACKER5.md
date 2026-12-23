@@ -115,3 +115,4 @@ HPP vs DE-CuSum: later detection +11.6 pp A / +10.4 pp C ([10.5,12.8] / [9.0,11.
 2026-12-22 P2.2 closed (stylised remark added after Prop 4 text; Props 2-4 wording items from review remain in P2.4 tightening).
 2026-12-22 P2.3 DONE. Next: P2.4 restructure (+ P2.5 figures).
 2026-12-22 P2.4 progress: V2 subsection moved to appendix (sec:app-v2), Fig. 1 regenerated for HPP, P2.5 done. Body ends p.6 of 9 (limit 8 main pages OK). Remaining P2.4: add HPP row to frontier table text, small table for 257/480/27, label abstract numbers by panel, tighten abstract density, family C single-episode wording, real-stream detection wording, per-task appendix table.
+2026-12-22 P2.4: frontier table relabelled HPP, abstract single-episode wording, real-stream wording, per-task appendix table (32 tasks) added. Remaining P2.4: 257/480/27 small table, abstract panel labels check, Prop 2-4 wording; then P3.
