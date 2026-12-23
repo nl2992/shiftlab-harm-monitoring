@@ -350,6 +350,33 @@ class RollingHorizonHPP(DELinearPace):
         return float(np.clip(self.boost * ctx.remaining / (max(self.kappa * ctx.t, self.tmin) * d), 0.02, 1.0))
 
 
+class DoublingHorizonHPP(DELinearPace):
+    """Protocol 22: HPP without a known horizon. The assumed horizon starts at h0 and doubles whenever t reaches it; during an epoch only the fraction `share` of
+    the budget remaining at the epoch start is paced over the assumed remaining horizon, the rest is held for later epochs. The policy never reads n."""
+
+    name = "hpp_doubling"
+
+    def __init__(self, h0: int = 600, share: float = 0.5, **kw):
+        super().__init__(**kw)
+        self.h0, self.share = h0, share
+
+    def reset(self, val_disagree, val_price, target, n, budget):
+        super().reset(val_disagree, val_price, target, n, budget)
+        self.H, self.hold, self.started = self.h0, None, False
+
+    def rate(self, ctx):
+        if self.S < 0:
+            return 0.0
+        while ctx.t >= self.H:
+            self.H *= 2
+            self.started = False
+        if not self.started:
+            self.hold, self.started = ctx.remaining * (1.0 - self.share), True
+        d = max(float(np.mean(self.win)), 1e-6)
+        eff = max(ctx.remaining - self.hold, 0.0)
+        return float(np.clip(self.boost * eff / (max(self.H - ctx.t, 1) * d), 0.02, 1.0))
+
+
 class DEForecastPace(DECuSumStyle):
     """U11 baseline: forecast-aware pacing. Demand is forecast by a long-window mean (win events, default 2000) blended with the short 400-event mean
     (weight `w_long`), so a jump in disagreement mass is extrapolated less than in hpp. DE ON/OFF pausing as in hpp."""
