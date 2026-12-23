@@ -1,0 +1,52 @@
+tasks 32; informative 17; informative per family: F1 sensor 6/8, F2 network 0/8, F3 energy 8/8, F4 transport/ecology 2/4, F5 finance 1/4
+prefix rows 19200, chronological rows 49056; budget violations 0 / 0
+
+## INJECTED-PREFIX panel (delays 25, 100): hpp - de_cusum natural-stream detection (alarm at or after the prefix)
+all eligible tasks (n tasks 32, families 5): task-weighted +0.0277 [-0.0555,+0.0911]; family-weighted +0.0347 [-0.0403,+0.0934]
+informative tasks (n tasks 17, families 4): task-weighted +0.0522 [-0.0893,+0.2000]; family-weighted +0.1113 [-0.0213,+0.2188]
+decision (informative, family-weighted): non-inferiority plus budget preservation (lower bound > -0.03)
+per family (informative): F1 sensor +0.086 (6 tasks), F3 energy -0.016 (8 tasks), F4 transport/ecology +0.125 (2 tasks), F5 finance +0.250 (1 tasks)
+  leave out F1 sensor: task-weighted +0.0335, family-weighted +0.1195
+  leave out F3 energy: task-weighted +0.1132, family-weighted +0.1538
+  leave out F4 transport/ecology: task-weighted +0.0425, family-weighted +0.1067
+  leave out F5 finance: task-weighted +0.0398, family-weighted +0.0650
+remaining budget at prefix end, all tasks (n tasks 32, families 5): task-weighted +0.3893 [+0.3873,+0.3914]; family-weighted +0.3898 [+0.3877,+0.3916]
+remaining budget at prefix end, informative (n tasks 17, families 4): task-weighted +0.3890 [+0.3864,+0.3920]; family-weighted +0.3897 [+0.3873,+0.3921]
+prefix budget exhaustion rate (delay 25/100, natural): de_cusum@sr 0.000, fixed_reserve@sr 0.000, hpp@sr 0.000; arm exhausted at any time: de_cusum@sr 0.081, fixed_reserve@sr 0.032, hpp@sr 0.000
+mean detection rate by arm: de_cusum@sr 0.413, fixed_reserve@sr 0.418, hpp@sr 0.441
+
+## CHRONOLOGICAL panel (delays 25, 100): hpp - de_cusum natural-stream detection (alarm at or after the prefix)
+all eligible tasks (n tasks 32, families 5): task-weighted +0.0006 [-0.0574,+0.0474]; family-weighted +0.0005 [-0.0467,+0.0398]
+informative tasks (n tasks 17, families 4): task-weighted +0.0012 [-0.1040,+0.0801]; family-weighted +0.0023 [-0.0610,+0.0520]
+decision (informative, family-weighted): budget preservation only; restrict recommendation
+per family (informative): F1 sensor +0.027 (6 tasks), F3 energy -0.018 (8 tasks), F4 transport/ecology +0.000 (2 tasks), F5 finance +0.000 (1 tasks)
+  leave out F1 sensor: task-weighted -0.0127, family-weighted -0.0058
+  leave out F3 energy: task-weighted +0.0178, family-weighted +0.0089
+  leave out F4 transport/ecology: task-weighted +0.0013, family-weighted +0.0031
+  leave out F5 finance: task-weighted +0.0013, family-weighted +0.0031
+mean detection rate by arm: de_cusum@sr 0.448, fixed_reserve@sr 0.443, hpp@sr 0.449
+
+## CHRONOLOGICAL panel (delay 0): hpp - de_cusum natural-stream detection (alarm at or after the prefix)
+all eligible tasks (n tasks 32, families 5): task-weighted -0.0175 [-0.0679,+0.0000]; family-weighted -0.0140 [-0.0552,+0.0000]
+informative tasks (n tasks 17, families 4): task-weighted -0.0329 [-0.1100,+0.0000]; family-weighted -0.0175 [-0.0679,+0.0000]
+decision (informative, family-weighted): budget preservation only; restrict recommendation
+per family (informative): F1 sensor +0.000 (6 tasks), F3 energy -0.070 (8 tasks), F4 transport/ecology +0.000 (2 tasks), F5 finance +0.000 (1 tasks)
+  leave out F1 sensor: task-weighted -0.0509, family-weighted -0.0233
+  leave out F3 energy: task-weighted +0.0000, family-weighted +0.0000
+  leave out F4 transport/ecology: task-weighted -0.0373, family-weighted -0.0233
+  leave out F5 finance: task-weighted -0.0350, family-weighted -0.0233
+mean detection rate by arm: de_cusum@sr 0.469, fixed_reserve@sr 0.443, hpp@sr 0.451
+
+## Validity
+  prefix: pre-natural false alarms de_cusum@sr: 0/5120 CP upper 0.0007
+  prefix: pre-natural false alarms fixed_reserve@sr: 0/5120 CP upper 0.0007
+  prefix: pre-natural false alarms hpp@sr: 0/5120 CP upper 0.0007
+  prefix: sign-flipped null alarms de_cusum@sr: 0/1280 CP upper 0.0029
+  prefix: sign-flipped null alarms fixed_reserve@sr: 0/1280 CP upper 0.0029
+  prefix: sign-flipped null alarms hpp@sr: 0/1280 CP upper 0.0029
+  chronological: pre-natural false alarms de_cusum@sr: 0/14400 CP upper 0.0003
+  chronological: pre-natural false alarms fixed_reserve@sr: 0/14400 CP upper 0.0003
+  chronological: pre-natural false alarms hpp@sr: 0/14400 CP upper 0.0003
+  chronological: sign-flipped null alarms de_cusum@sr: 1/1920 CP upper 0.0029
+  chronological: sign-flipped null alarms fixed_reserve@sr: 0/1920 CP upper 0.0019
+  chronological: sign-flipped null alarms hpp@sr: 1/1920 CP upper 0.0029
