@@ -13,7 +13,7 @@ BASE = 99_000_000; REPS = 150
 def work(a):
     i, c = a; rows = []
     for rep in range(REPS):
-        spec = StreamSpec(c["scenario"], family="A", n=6000, n_val=1000, rho0=0.03, rho1=0.25, onset_frac=0.6, harm="strong")
+        spec = StreamSpec(c["scenario"], family="A", n=6000, n_val=1000, rho0=0.065, rho1=0.25, onset_frac=0.6, harm="strong")
         st = make_stream(spec, BASE + 1000 * i + rep, tariffs="heavy"); on = st.onset
         for nm, (kind, ps) in ARMS.items():
             r = run_monitor(st, build((kind, ps)), c["budget"], engine="sr", delay=c["delay"], drain=True, record=True); al = r.alarm
