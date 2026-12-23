@@ -1,0 +1,15 @@
+rows 13680 violations 0 task-types 19 tasks 8
+benign-update alarms by update type and arm:
+arm    de_cusum@sr  fixed_reserve@sr  hpp@sr
+utype                                       
+U1             164                58      44
+U2             134                82     100
+U3               0                 0       0
+(runs per arm and type: {'U1': 1920, 'U2': 1440, 'U3': 1200} )
+budget left at the change: hpp - de_cusum@sr: task-weighted +0.240 [+0.124,+0.392], family-weighted +0.288 [+0.107,+0.458]
+   per task: {'bank:YES': np.float64(0.039), 'covertype:CLS2': np.float64(0.212), 'eeg:C1': np.float64(0.315), 'electricity:UP': np.float64(0.71), 'gas:1': np.float64(0.273), 'gas:2': np.float64(0.088), 'gas:4': np.float64(0.159), 'gas:5': np.float64(0.121)}
+budget left at the change: hpp - fixed_reserve@sr: task-weighted +0.219 [+0.171,+0.279], family-weighted +0.231 [+0.156,+0.306]
+detection after the change: hpp - de_cusum@sr: task-weighted +0.069 [-0.090,+0.217], family-weighted -0.004 [-0.137,+0.206]
+   per task: {'bank:YES': np.float64(0.0), 'covertype:CLS2': np.float64(0.233), 'eeg:C1': np.float64(0.425), 'electricity:UP': np.float64(-0.39), 'gas:1': np.float64(0.192), 'gas:2': np.float64(0.0), 'gas:4': np.float64(0.076), 'gas:5': np.float64(0.012)}
+detection after the change: hpp - fixed_reserve@sr: task-weighted +0.054 [-0.130,+0.251], family-weighted -0.007 [-0.189,+0.241]
+per update type, hpp - de:  {'U1': (0.345, 0.163), 'U2': (0.236, 0.047), 'U3': (0.092, 0.05)} (budget, detection)
