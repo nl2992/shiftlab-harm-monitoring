@@ -119,3 +119,6 @@ HPP vs DE-CuSum: later detection +11.6 pp A / +10.4 pp C ([10.5,12.8] / [9.0,11.
 2026-12-23 P2.4 and P3.1 done. Next P3.2 audit (docs/kdd_final_audit.md).
 2026-12-23 P3.2 done. Next P3.3 anonymous PDF, P3.4 artifact, P3.5 PR.
 2026-12-23 P3.3 and P3.4 done. Remaining: P3.5 (needs push: ask user). ARIS round 2 with Codex now allowed after 12:51 AM Dec 23 but needs user OK to send manuscript.
+
+## ARIS Opus loop (started 2026-12-23; user: iterate until 8/10)
+Round 1 (Opus reviewer): 5.5/10. Todos: (1) cost-claim consistency (single-episode vs first-episode), (2) simplify story (drop V1/V3/V4, merge comparator paragraphs incl. PID), (3) EXPERIMENT random-delay confirmation table in main text, (4) EXPERIMENT natural multi-episode real stream (benign refit then drift), (5) EXPERIMENT Criteo planted harm detection, (6) more informative real tasks (>=30), (7) THEORY online-computable pressure bound, (8) EXPERIMENT accelerated-variant confirmation. Also fix unsupported claims: HPP calibration 2.54% table, outcome-dependent 4.6%/1.5% attribution, acceleration numbers, 0.72 vs 0.73 provenance, detection-time CIs, sibling-study sentence.
