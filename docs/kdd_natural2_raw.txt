@@ -1,0 +1,21 @@
+rows 2880 violations 0 tasks 8
+benign-update alarms by task and arm (of 120 runs per cell-arm):
+arm             de_cusum@sr  fixed_reserve@sr  hpp@sr
+task                                                 
+bank:YES                  0                 0       0
+covertype:CLS2           36                 0       9
+eeg:C1                   15                 0       0
+electricity:UP            4                 0       0
+gas:1                    84                48      24
+gas:2                     0                 0       0
+gas:4                     0                 0       0
+gas:5                     0                 0       0
+budget left at the change: hpp - de_cusum@sr: task-weighted +0.349 [+0.197,+0.502], family-weighted +0.351 [+0.172,+0.542]; tasks hpp better 8, worse 0 of 8
+   per task: {'bank:YES': 0.043, 'covertype:CLS2': 0.314, 'eeg:C1': 0.581, 'electricity:UP': 0.702, 'gas:1': 0.511, 'gas:2': 0.126, 'gas:4': 0.36, 'gas:5': 0.151}
+budget left at the change: hpp - fixed_reserve@sr: task-weighted +0.254 [+0.197,+0.313], family-weighted +0.237 [+0.177,+0.336]; tasks hpp better 8, worse 0 of 8
+detection after the change: hpp - de_cusum@sr: task-weighted +0.196 [-0.001,+0.409], family-weighted +0.088 [-0.043,+0.353]; tasks hpp better 4, worse 1 of 8
+   per task: {'bank:YES': 0.0, 'covertype:CLS2': 0.308, 'eeg:C1': 0.7, 'electricity:UP': -0.258, 'gas:1': 0.567, 'gas:2': -0.008, 'gas:4': 0.258, 'gas:5': 0.0}
+detection after the change: hpp - fixed_reserve@sr: task-weighted -0.028 [-0.359,+0.249], family-weighted -0.038 [-0.231,+0.138]; tasks hpp better 2, worse 3 of 8
+exhaustion in benign update: hpp - de_cusum@sr: task-weighted -0.085 [-0.194,-0.006], family-weighted -0.121 [-0.247,-0.003]; tasks hpp better 0, worse 3 of 8
+   per task: {'bank:YES': 0.0, 'covertype:CLS2': 0.0, 'eeg:C1': -0.192, 'electricity:UP': -0.433, 'gas:1': -0.05, 'gas:2': 0.0, 'gas:4': -0.008, 'gas:5': 0.0}
+exhaustion in benign update: hpp - fixed_reserve@sr: task-weighted +0.000 [+0.000,+0.000], family-weighted +0.000 [+0.000,+0.000]; tasks hpp better 0, worse 0 of 8

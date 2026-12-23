@@ -1,0 +1,35 @@
+/Users/nigelli/Desktop/Research/ICML/repos/shiftlab-harm-monitoring-KDD/scripts/diag_kdd_elecup2.py:27: RuntimeWarning: Mean of empty slice
+  a = np.nanmean(np.array(out[nm]), 0); d = np.array(det[nm]); print(f"\n{nm}: detect {np.mean(d >= 0):.2f}, median alarm index {np.median(d[d >= 0]) if (d >= 0).any() else float('nan'):.0f}")
+
+hpp: detect 0.10, median alarm index 5844
+  natural-index window: labels bought | mean q | pause fraction | demand estimate | budget remaining | disagreement rate
+      0- 1500:    0.0 | 0.244 | 0.73 | 0.053 | 4215.5 | 0.000
+   1500- 3000:    0.0 | 0.271 | 0.73 | 0.000 | 4215.5 | 0.000
+   3000- 4500:    7.0 | 0.280 | 0.72 | 0.004 | 4215.3 | 0.017
+   4500- 6000:  241.2 | 0.484 | 0.00 | 0.367 | 4078.6 | 0.420
+   6000- 7500:  179.7 | 0.217 | 0.07 | 0.618 | 3870.5 | 0.649
+   7500- 9000:  181.3 | 0.256 | 0.00 | 0.557 | 3670.8 | 0.547
+   9000-10500:  176.2 | 0.192 | 0.01 | 0.685 | 3466.0 | 0.694
+  10500-12000:  102.9 | 0.096 | 0.44 | 0.844 | 3303.1 | 0.865
+
+hpp_fixed_demand: detect 1.00, median alarm index 5463
+  natural-index window: labels bought | mean q | pause fraction | demand estimate | budget remaining | disagreement rate
+      0- 1500:    0.0 | 0.269 | 0.73 | 0.053 | 3514.4 | 0.000
+   1500- 3000:    0.0 | 0.271 | 0.73 | 0.000 | 3514.4 | 0.000
+   3000- 4500:    7.0 | 0.280 | 0.72 | 0.004 | 3514.2 | 0.017
+   4500- 6000:  303.0 | 1.000 | 0.00 | 0.246 | 3383.7 | 0.420
+   6000- 7500:    0.0 | nan | nan | nan | nan | 0.649
+   7500- 9000:    0.0 | nan | nan | nan | nan | 0.547
+   9000-10500:    0.0 | nan | nan | nan | nan | 0.694
+  10500-12000:    0.0 | nan | nan | nan | nan | 0.865
+
+de: detect 1.00, median alarm index 5552
+  natural-index window: labels bought | mean q | pause fraction | demand estimate | budget remaining | disagreement rate
+      0- 1500:    0.0 | 0.506 | 0.49 | nan | 2634.2 | 0.000
+   1500- 3000:    0.0 | 0.511 | 0.49 | nan | 2634.2 | 0.000
+   3000- 4500:   22.0 | 0.517 | 0.48 | nan | 2632.9 | 0.017
+   4500- 6000:  355.0 | 1.000 | 0.00 | nan | 2471.4 | 0.420
+   6000- 7500:    0.0 | nan | nan | nan | nan | 0.649
+   7500- 9000:    0.0 | nan | nan | nan | nan | 0.547
+   9000-10500:    0.0 | nan | nan | nan | nan | 0.694
+  10500-12000:    0.0 | nan | nan | nan | nan | 0.865

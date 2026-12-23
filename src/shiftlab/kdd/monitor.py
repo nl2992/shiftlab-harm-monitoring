@@ -377,6 +377,38 @@ class DoublingHorizonHPP(DELinearPace):
         return float(np.clip(self.boost * eff / (max(self.H - ctx.t, 1) * d), 0.02, 1.0))
 
 
+class DELinearPaceProbe(DELinearPace):
+    """Protocol 24: HPP with a capped evidence probe. When the pause statistic turns acquisition on after an off period, buy at rate 1 until `probe_share` of the budget
+    remaining at that moment is spent or acquisition turns off; total probe spending is capped at `probe_total` of the initial budget. Otherwise identical to HPP."""
+
+    name = "hpp_probe"
+
+    def __init__(self, probe_share: float = 0.10, probe_total: float = 0.25, **kw):
+        super().__init__(**kw)
+        self.ps, self.pt = probe_share, probe_total
+
+    def reset(self, val_disagree, val_price, target, n, budget):
+        super().reset(val_disagree, val_price, target, n, budget)
+        self.B0, self.was_off, self.probe_left, self.probe_spent = budget, True, 0.0, 0.0
+        self.last_rem = None
+
+    def rate(self, ctx):
+        if self.S < 0:
+            self.was_off, self.probe_left = True, 0.0
+            self.last_rem = ctx.remaining
+            return 0.0
+        if self.last_rem is not None and self.probe_left > 0.0:
+            used = max(self.last_rem - ctx.remaining, 0.0); self.probe_left -= used; self.probe_spent += used
+        self.last_rem = ctx.remaining
+        if self.was_off:
+            self.was_off = False
+            if self.probe_spent < self.pt * self.B0:
+                self.probe_left = min(self.ps * ctx.remaining, self.pt * self.B0 - self.probe_spent)
+        if self.probe_left > 0.0:
+            return 1.0
+        return super().rate(ctx)
+
+
 class DEForecastPace(DECuSumStyle):
     """U11 baseline: forecast-aware pacing. Demand is forecast by a long-window mean (win events, default 2000) blended with the short 400-event mean
     (weight `w_long`), so a jump in disagreement mass is extrapolated less than in hpp. DE ON/OFF pausing as in hpp."""
