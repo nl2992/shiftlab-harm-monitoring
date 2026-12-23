@@ -1,0 +1,9 @@
+violations 0 synthetic pre-onset alarms {'de': 0, 'hpp': 0, 'hpp_freeze': 1} elec pre-alarms {'de': 0, 'hpp': 0, 'hpp_freeze': 0} panel pre-alarms 0
+H-F1 electricity-UP detection: {'de': 0.992, 'hpp': 0.075, 'hpp_freeze': 0.725} by cell: {(25, 0.05): 1.0, (25, 0.1): 1.0, (100, 0.05): 0.07, (100, 0.1): 0.83}
+H-F2 later det freeze - hpp -0.037 [-0.056,-0.020]; freeze - de +0.176 [+0.151,+0.202]; exhaustion(10%) freeze - hpp +0.021 [-0.003,+0.046]; single freeze - hpp +0.009 [-0.008,+0.026]
+   levels later det {'de': 0.369, 'hpp': 0.582, 'hpp_freeze': 0.545} exh {'de': 0.788, 'hpp': 0.262, 'hpp_freeze': 0.284} single {'de': 0.647, 'hpp': 0.671, 'hpp_freeze': 0.68}
+H-F3 panel (17 tasks)
+   detection freeze - de family-weighted +0.129 [+0.028,+0.182] (n=17); freeze - hpp +0.019 [-0.002,+0.074]; budget left freeze - hpp +0.000 [+0.000,+0.000]; freeze - de +0.390 [+0.388,+0.391]
+H-F3 panel (16 tasks excluding electricity-UP)
+   detection freeze - de family-weighted +0.140 [+0.045,+0.191] (n=16); freeze - hpp -0.000 [-0.003,+0.003]; budget left freeze - hpp +0.000 [+0.000,+0.000]; freeze - de +0.390 [+0.388,+0.391]
+panel mean detection by arm: {'de_cusum@sr': 0.777, 'hpp@sr': 0.828, 'hpp_freeze@sr': 0.863}

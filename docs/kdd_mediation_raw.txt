@@ -1,0 +1,14 @@
+26a overall hpp - de later detection 0.111 (paths hpp 14400, de 14397)
+  bin 0.0-0.1: hpp n=0 det nan | de n=1567 det 0.001
+  bin 0.1-0.2: hpp n=5 det 0.000 | de n=557 det 0.115
+  bin 0.2-0.3: hpp n=155 det 0.219 | de n=965 det 0.180
+  bin 0.3-0.4: hpp n=451 det 0.195 | de n=1250 det 0.174
+  bin 0.4-0.5: hpp n=902 det 0.227 | de n=1054 det 0.200
+  bin 0.5-0.6: hpp n=1834 det 0.252 | de n=1421 det 0.296
+  bin 0.6-0.7: hpp n=3002 det 0.353 | de n=2255 det 0.415
+  bin 0.7-0.8: hpp n=3964 det 0.458 | de n=2069 det 0.403
+  bin 0.8-0.9: hpp n=3008 det 0.510 | de n=1963 det 0.400
+  bin 0.9-1.0: hpp n=1079 det 0.529 | de n=1296 det 0.406
+26a within-bin weighted mean difference 0.031 over 8 bins with common support; share explained 0.72; H-M1 NOT MET
+26b runs where DE exhausted: 50 runs over 1 tasks of 32; hpp - de detection 1.000 (run-weighted) / 1.000 (task-weighted) [1.000,1.000]; H-M2 MET
+   per task: {'eeg:C1': 1.0}
