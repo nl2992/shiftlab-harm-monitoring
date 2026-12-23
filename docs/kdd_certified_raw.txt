@@ -1,14 +1,14 @@
 rows 4800 violations 0 pre-onset alarms {'de': 1, 'hpp': 0, 'hpp_certified': 0}
 H-C1 certified bounds (J=2, gamma_max=6, delta=0.05), onset 1200:
-   unit {0.1: np.float64(-0.075), 0.2: np.float64(0.039)} | K=1 reference {0.1: np.float64(0.251), 0.2: np.float64(0.35)}
-   variable {0.1: np.float64(-0.21), 0.2: np.float64(-0.039)} | K=1 reference {0.1: np.float64(0.13), 0.2: np.float64(0.283)}
+   unit {0.1: np.float64(0.031), 0.2: np.float64(0.092)} | K=1 reference {0.1: np.float64(0.36), 0.2: np.float64(0.403)}
+   variable {0.1: np.float64(-0.03), 0.2: np.float64(0.05)} | K=1 reference {0.1: np.float64(0.316), 0.2: np.float64(0.373)}
 H-C2 share of unclipped pre-onset steps (>= w_s after a change point) with realised K_t > 1:
    hpp 0.6724 of 155710 steps; paths with any K>1: 0.498
    hpp_certified 0.0 of 571264 steps; paths with any K>1: 0.0
    R(t0)/B of hpp_certified: mean 0.946, 5th percentile 0.883; hpp: mean 0.822, 5th 0.635
 H-C3 later det cert - hpp -0.090 [-0.124,-0.055]; cert - de +0.159 [+0.120,+0.198]; exhaustion(10%) cert - hpp -0.120 [-0.165,-0.075]; single cert - hpp -0.160 [-0.212,-0.107]
 levels later det {'de': 0.346, 'hpp': 0.595, 'hpp_certified': 0.505} exh10 {'de': 1.0, 'hpp': 0.12, 'hpp_certified': 0.0} single {'de': 0.54, 'hpp': 0.665, 'hpp_certified': 0.505}
-   benign_then_harm unit 0.1: certified bound -0.075; hpp_certified R/B mean 0.910 min 0.767; paths below bound 0.000
-   benign_then_harm unit 0.2: certified bound +0.039; hpp_certified R/B mean 0.911 min 0.785; paths below bound 0.000
-   benign_then_harm variable 0.1: certified bound -0.210; hpp_certified R/B mean 0.935 min 0.791; paths below bound 0.000
-   benign_then_harm variable 0.2: certified bound -0.039; hpp_certified R/B mean 0.926 min 0.821; paths below bound 0.000
+   benign_then_harm unit 0.1: certified bound +0.031; hpp_certified R/B mean 0.910 min 0.767; paths below bound 0.000
+   benign_then_harm unit 0.2: certified bound +0.092; hpp_certified R/B mean 0.911 min 0.785; paths below bound 0.000
+   benign_then_harm variable 0.1: certified bound -0.030; hpp_certified R/B mean 0.935 min 0.791; paths below bound 0.000
+   benign_then_harm variable 0.2: certified bound +0.050; hpp_certified R/B mean 0.926 min 0.821; paths below bound 0.000

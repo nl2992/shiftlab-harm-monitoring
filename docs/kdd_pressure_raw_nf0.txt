@@ -1,0 +1,14 @@
+## Pacing pressure of HPP (K_t = on_boost * mu_t / m_t, mu_t from the generator, m_t the 400-event demand estimate) and Proposition 3 on HPP paths
+cell: scenario, tariffs, budget | pre-onset pressure on unclipped, unpaused steps: median, p99, max, share>1 | share of steps at the floor | R(t0)/B mean, q05 | bound K=1, bound K=Kmax, bound K_t(p99 envelope) | frac paths below each
+benign_then_harm           unit     0.10 | 1.09 3.35 3.81 0.707 | 0.000 | 0.723 0.562 | +0.360 -0.194 +0.222 | 0.000 0.000 0.000
+benign_then_harm           unit     0.20 | 1.03 1.64 1.86 0.632 | 0.000 | 0.767 0.633 | +0.403 +0.144 +0.347 | 0.000 0.000 0.000
+benign_then_harm           variable 0.10 | 1.09 3.33 3.90 0.727 | 0.000 | 0.718 0.546 | +0.316 -0.282 +0.159 | 0.000 0.000 0.000
+benign_then_harm           variable 0.20 | 1.05 1.63 1.86 0.673 | 0.000 | 0.763 0.606 | +0.373 +0.105 +0.311 | 0.000 0.000 0.000
+repeated_benign_then_harm  unit     0.10 | 1.41 3.57 4.00 0.593 | 0.000 | 0.733 0.550 | +0.360 -0.209 +0.235 | 0.000 0.000 0.000
+repeated_benign_then_harm  unit     0.20 | 1.39 1.82 2.02 0.625 | 0.000 | 0.760 0.612 | +0.403 +0.109 +0.377 | 0.000 0.000 0.000
+repeated_benign_then_harm  variable 0.10 | 1.40 3.52 4.07 0.595 | 0.000 | 0.731 0.567 | +0.316 -0.297 +0.179 | 0.000 0.000 0.000
+repeated_benign_then_harm  variable 0.20 | 1.37 1.82 2.01 0.622 | 0.000 | 0.760 0.603 | +0.373 +0.070 +0.342 | 0.000 0.000 0.000
+benign_burst               unit     0.10 | 0.73 0.80 0.80 0.000 | 0.000 | 0.865 0.804 | +0.360 +0.448 +0.376 | 0.000 0.000 0.000
+benign_burst               unit     0.20 | all steps clipped at q=1 | R(t0)/B mean 0.933 q05 0.902
+benign_burst               variable 0.10 | 0.73 0.80 0.80 0.000 | 0.000 | 0.867 0.801 | +0.316 +0.407 +0.331 | 0.000 0.000 0.000
+benign_burst               variable 0.20 | all steps clipped at q=1 | R(t0)/B mean 0.933 q05 0.900

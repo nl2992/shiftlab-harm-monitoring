@@ -2,9 +2,9 @@
 import sys, numpy as np, pandas as pd
 d = pd.read_csv(sys.argv[1]); rng = np.random.default_rng(1); N, DELTA, QMIN, WS, GM, J = 2400, 0.05, 0.02, 100, 6.0, 2
 print("rows", len(d), "violations", int(d.viol.sum()), "pre-onset alarms", d[d.scenario.isin(["benign_then_harm", "repeated_benign_then_harm", "harmful_burst"])].groupby("arm").pre_alarm.sum().to_dict())
-def bound(Kt, t0, B, pimax):
+def bound(Kt, t0, B, pimax, nf=0):  # floor charged only on nf floor-binding steps (nf = 0 in every path, docs/kdd_floor_raw.txt)
     Ks = np.asarray(Kt[:t0]); s = np.arange(t0); w = Ks / (N - s); piK = np.prod(1 - w); LK = w.sum()
-    return (B * piK - np.sqrt(2 * (pimax * B * LK + QMIN * pimax ** 2 * t0) * np.log(1 / DELTA)) - (2 / 3) * pimax * np.log(1 / DELTA) - QMIN * pimax * t0) / B
+    return (B * piK - np.sqrt(2 * (pimax * B * LK + QMIN * pimax ** 2 * nf) * np.log(1 / DELTA)) - (2 / 3) * pimax * np.log(1 / DELTA) - QMIN * pimax * nf) / B
 def cert_bound(t0, bud, tar):
     K = np.ones(N)
     for j in range(J): K[max(t0 - (j + 1) * WS, 0): t0 - j * WS] = GM  # worst case: surges immediately before onset (smallest n - s)
