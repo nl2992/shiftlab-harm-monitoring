@@ -101,29 +101,30 @@ Table~\ref{tab:valid} shows that every arm passes (largest simultaneous upper bo
 \textbf{Arms.} DE-CuSum-style pausing (\textbf{DE}); horizon-paced pausing (\textbf{HPP}); and a calendar reserve. An earlier two-timescale design (V2) appears in the frontier table and in Appendix~\ref{sec:app-v2}. All arms share the engine, the cap and the budget.
 
 \subsection{Matched baselines and the simplest algorithm}\label{sec:frontier}
-We tuned eight acquisition families with up to twelve configurations each on development seeds (89.1M), selected up to three Pareto-efficient configurations per family by a fixed rule, committed the selection, and evaluated on held-out seeds (89.2M; 50{,}400 runs). Families: DE; V2 with and without the burst trigger; DE with horizon pacing; DE with a protected reserve; DE with a pending-label cap; the calendar reserve; paced gating.
+Every comparator was tuned on development seeds with the same budget of configurations, its Pareto-efficient points were selected by a fixed rule, the selection was committed, and the selected points were evaluated on held-out seeds (Protocol~11, 96.5M, 300 paths per cell, 12 cells, SR engine, family A, 10\% budget; the PID pacer is a later block, 99.6M, with HPP and DE re-run on its streams).
 
 \begin{table}[t]\centering\small
-\caption{Held-out frontier points: later-episode detection (pooled over three late scenarios and delays 25/100/200) and benign-burst exhaustion at a 10\% budget.}\label{tab:front}
+\caption{Held-out frontier points: later-episode detection (pooled over three late scenarios and delays 25/100/200) and benign-burst exhaustion at a 10\% budget. Block B has its own seeds and HPP reference.}\label{tab:front}
 \begin{tabular}{lrr}\toprule
-family (configuration) & late detection & exhaustion\\\midrule
-HPP (DE with horizon pacing, 3) & 0.516 & 0.104\\
-HPP (DE with horizon pacing, 6) & 0.367 & 0.040\\
-V2 (1) & 0.441 & 0.241\\
-V2 (0) & 0.386 & 0.072\\
-V2 without trigger (0) & 0.377 & 0.082\\
-V2 without trigger (1) & 0.439 & 0.239\\
-DE (tuned, 4) & 0.329 & 0.228\\
-DE with pending cap & 0.347 & 0.138\\
-DE with reserve (10) & 0.319 & 0.208\\
-paced gating & 0.397 & 0.377\\
-calendar reserve (10) & 0.588 & 1.000\\\bottomrule
+policy & late detection & exhaustion\\\midrule
+\multicolumn{3}{l}{\emph{Block A (seeds 96.5M)}}\\
+HPP & 0.519 & 0.094\\
+forecast-aware pacing & 0.505 & 0.130\\
+horizon pacing without pausing & 0.391 & 0.901\\
+DE-CuSum (tuned) & 0.315 & 0.236\\
+DE with protected reserve & 0.349 & 0.236\\
+paced gating & 0.395 & 0.396\\
+calendar reserve & 0.432 & 0.997\\
+active-risk proxy & 0.041 & 1.000\\\midrule
+\multicolumn{3}{l}{\emph{Block B (seeds 99.6M)}}\\
+HPP & 0.453 & 0.058\\
+PID pacing with evidence pause & 0.434 & 0.359\\
+PID pacing, no pause & 0.408 & 1.000\\
+DE-CuSum (tuned) & 0.317 & 0.229\\\bottomrule
 \end{tabular}
 \end{table}
 \begin{figure}[t]\centering\includegraphics[width=0.9\columnwidth]{fig_frontier.pdf}\caption{Held-out frontier (Table~\ref{tab:front}): each point is one selected configuration. Up and to the left is better.}\label{fig:front}\end{figure}
-Horizon pacing together with evidence pausing is the active ingredient (Table~\ref{tab:front}, Fig.~\ref{fig:front}). DE with horizon pacing at its development-selected configuration reaches $0.516$ later-episode detection at $0.104$ exhaustion, against $0.329$ at $0.228$ for DE tuned alone; relative to V2's most sensitive point it is $+7.4$ points ($[+5.6,+9.3]$) in detection and $13.7$ points lower in exhaustion. No selected point of another family is $0.03$-better than HPP on both axes, and removing the burst trigger of our earlier design changes detection by $-0.009$ ($[-0.019,+0.003]$) and exhaustion by $+0.010$, so HPP uses pacing and pausing alone.
-
-\textbf{Comparators.} A second held-out run (Protocol~11; 96.5M seeds, 50{,}400 paths, same SR engine, same tuning budget, selection committed first) compares HPP ($0.519$ detection, $0.094$ exhaustion) with three further comparators and the reserve policies. Evidence pausing is what keeps the capacity: horizon pacing \emph{without} pausing (acquisition ignores the evidence statistic) detects $0.391$ and exhausts the budget on $0.901$ of benign bursts. Forecast-aware pacing, which blends the 400-event demand with a 1{,}000-event mean, is the nearest comparator ($0.505$ detection, $0.130$ exhaustion; against HPP $-0.014$ [$-0.030,+0.002$] in detection and $+0.036$ [$+0.014,+0.057$] in exhaustion). The calendar reserve exhausts $0.997$ of benign bursts, dynamic-reserve DE detects $0.33$--$0.41$ at $0.22$--$0.56$ exhaustion, and a proxy for active risk monitoring (acquisition proportional to recent versus long-run disagreement mass; not a reimplementation of any published monitor) detects $0.041$. A feedback (PID) pacer from the advertising-pacing literature, tuned on its own seed block (99.3M) and evaluated on 99.6M, reaches HPP's detection when it also uses evidence pausing ($-0.015$ [$-0.034,+0.004$]) but exhausts the budget on $0.36$--$0.42$ of benign bursts against $0.058$ for HPP; without pausing it exhausts all of them. No tuned comparator is better than HPP on both axes, and the result is the same when the DE-derived comparators run on their own fast e-process (exhaustion unchanged; their detection is up to $0.16$ lower). Full feedback (uncapped) reaches $0.730$ and the known-onset exact oracle $0.90$ on a single episode as reference points.
+Evidence pausing is what keeps the capacity: horizon pacing \emph{without} pausing detects $0.391$ and exhausts the budget on $0.901$ of benign bursts, and DE-CuSum pausing without pacing exhausts $0.236$. HPP, which combines them, reaches $0.519$ at $0.094$. The nearest comparator, forecast-aware pacing (demand blended over 400 and 1{,}000 events), differs from HPP by $-0.014$ [$-0.030,+0.002$] in detection and $+0.036$ [$+0.014,+0.057$] in exhaustion. A feedback (PID) pacer from the advertising-pacing literature reaches HPP's detection when it also uses evidence pausing ($-0.015$ [$-0.034,+0.004$]) but exhausts the budget on $0.36$--$0.42$ of benign bursts against $0.058$ for HPP, since feedback acts on spend after it has happened. No selected comparator point is better than HPP on both axes. The active-risk row is a proxy (acquisition proportional to recent versus long-run disagreement mass), not a reimplementation of a published monitor. When the DE-derived comparators run on their own fast e-process the exhaustion is unchanged and their detection is up to $0.16$ lower. Full feedback (uncapped) reaches $0.730$ and the known-onset exact oracle $0.90$ on a single episode as reference points.
 
 \textbf{Horizon knowledge.} HPP paces to a horizon it is given. With the assumed horizon at $r\,n$ (200 paths per cell, four delay mechanisms), later-episode detection under constant delay 25 is $0.110,0.295,0.350,0.075,0.020$ for $r=0.5,0.75,1,1.5,2$, with the best operating point at the true horizon; remaining budget at onset moves from $0.34$--$0.43$ ($r=0.5$) to $0.82$--$0.89$ ($r\ge1.5$) and benign-burst exhaustion from $0.39$--$0.70$ ($r\le0.75$) to $0.07$--$0.14$ at $r=1$. The advantage over DE-CuSum is retained for $r\in[0.75,1]$ under constant-100 and bursty delays and at $r=1$ under geometric delays. The method is therefore meant for settings where the monitoring horizon or budget period is known, as in a fixed audit window; the tested range is $r\in\{0.5,0.75,1,1.5,2\}$ and the advantage is retained for $r\in[0.75,1]$.
 
