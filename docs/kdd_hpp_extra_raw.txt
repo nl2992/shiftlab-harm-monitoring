@@ -1,0 +1,24 @@
+## family A
+ later-episode detection hpp-de delay 25: +0.185 [+0.165,+0.204]
+ later-episode detection hpp-de delay 100: +0.101 [+0.080,+0.122]
+ later-episode detection hpp-de delay 200: +0.062 [+0.043,+0.080]
+ later-episode detection hpp-v2: +0.081 [+0.070,+0.092]
+ later-episode detection hpp-de_tuned: +0.173 [+0.162,+0.185]
+ later-episode detection hpp-fixed_reserve: +0.040 [+0.030,+0.051]
+ benign exhaustion hpp-v2: -0.118 [-0.138,-0.099]
+ benign-burst exhaustion at 10% by delay (de / hpp): 25: 0.705/0.070; 100: 0.355/0.075; 200: 0.382/0.063; pooled 25-200: 0.481/0.069
+ benign-burst exhaustion at 10%, delays 0-200 pooled (de / hpp): 0.397/0.071
+ later: detection within 800 events hpp-de +0.067 [+0.056,+0.079]; restricted mean detection time (cap 800) hpp-de -18.290 [-21.557,-14.799]
+ single: detection within 800 events hpp-de -0.033 [-0.049,-0.018]; restricted mean detection time (cap 800) hpp-de +3.921 [-0.571,+8.395]
+## family C
+ later-episode detection hpp-de delay 25: +0.180 [+0.156,+0.205]
+ later-episode detection hpp-de delay 100: +0.100 [+0.075,+0.125]
+ later-episode detection hpp-de delay 200: +0.032 [+0.010,+0.053]
+ later-episode detection hpp-v2: +0.046 [+0.033,+0.059]
+ later-episode detection hpp-de_tuned: +0.123 [+0.110,+0.138]
+ later-episode detection hpp-fixed_reserve: +0.052 [+0.039,+0.066]
+ benign exhaustion hpp-v2: -0.079 [-0.108,-0.050]
+ benign-burst exhaustion at 10% by delay (de / hpp): 25: 0.737/0.073; 100: 0.413/0.067; 200: 0.423/0.087; pooled 25-200: 0.524/0.076
+ benign-burst exhaustion at 10%, delays 0-200 pooled (de / hpp): 0.432/0.081
+ later: detection within 800 events hpp-de +0.044 [+0.031,+0.057]; restricted mean detection time (cap 800) hpp-de -11.410 [-15.696,-7.180]
+ single: detection within 800 events hpp-de -0.068 [-0.092,-0.043]; restricted mean detection time (cap 800) hpp-de +14.419 [+6.665,+21.926]
