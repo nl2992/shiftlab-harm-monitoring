@@ -36,7 +36,7 @@ P0 -> P1.1 -> P1.5 -> P1.4 / acceleration -> P1.2/1.3 (real data) -> P2 -> P3. T
 ## P2 novelty and presentation
 - [x] P2.1 DONE (docs/kdd_priorart_fulltext.md: 12 papers read in full except Agarwal 2014; DISCERN credited for disagreement-only labeling, Zrnic&Candes for remaining-budget pacing, DE-CuSum for pausing; related-work paragraph rewritten; no overlap on hard cap + delay + multi-episode). TODO: quick manual read of DISCERN Prop.14 (drift appendix) before submission Full-paper prior-art comparison (read full texts, not snippets): horizon pacing, DE-CuSum, active risk monitoring, budgeted active testing.
 - [x] P2.2 DONE as STYLISED scope (price-of-pacing remark under the pressure envelope; spend <= K R_t0 ln((n-t0)/(n-t0-w)); measured implied K 0.65 over 60 paths; no general adaptive theorem, stated as stylised per strict stop) Adaptive price-of-preservation theorem. Strict stop: nontrivial general bound -> include; only stylised two-stage -> state scope; nothing -> keep the corrected frontier. Cap at two ticks; do not delay submission.
-- [ ] P2.3 Overlap check against concurrent IJCAI and TMLR manuscripts (extend `docs/kdd_overlap_audit2.md`).
+- [x] P2.3 DONE (docs/kdd_overlap_audit2.md extension: no shared claims with sibling manuscripts beyond tools and disclosed data) Overlap check against concurrent IJCAI and TMLR manuscripts (extend `docs/kdd_overlap_audit2.md`).
 - [ ] P2.4 Manuscript restructure to 8 main pages: Intro 0.9, Setting+related 1.0, HPP 0.9, Theory 1.4, Synthetic 1.5, Real 1.3, Regime+limits 0.7, Conclusion 0.3. Title unchanged. Three claims: (1) benign changes consume capacity and reduce later detection; (2) horizon-aware allocation preserves capacity and improves repeated-change detection; (3) information limits and regimes explain when preservation helps or hurts. Elevate operational metrics (800-event detection, RMST, excess cost) and Electricity UP as the rationing failure. Appendix: V1-V4 history, failed burst triggers, grids, calibration, full proofs, acceleration, per-task/per-cell tables, reproduction.
 - [ ] P2.5 Regenerate every figure from corrected archives (`scripts/make_kdd_figures3.py` etc.).
 
@@ -113,3 +113,4 @@ HPP vs DE-CuSum: later detection +11.6 pp A / +10.4 pp C ([10.5,12.8] / [9.0,11.
 2026-12-22 P1.7 DONE. Next: P2.x restructure (P2.4 first, with Fig.1/fig_real regeneration P2.5), P2.1-P2.3, then P3.
 2026-12-22 P2.1 DONE. Next: P2.2 (two-tick cap), P2.3, then P2.4/P2.5.
 2026-12-22 P2.2 closed (stylised remark added after Prop 4 text; Props 2-4 wording items from review remain in P2.4 tightening).
+2026-12-22 P2.3 DONE. Next: P2.4 restructure (+ P2.5 figures).

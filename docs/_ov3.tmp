@@ -1,0 +1,9 @@
+| horizon pacing / horizon-paced | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| benign burst | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| audit capacity | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| hard cap | 1 | 0 | 5 | 0 | 0 | 0 | 2 |
+| later/second episode | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| DE-CuSum | 0 | 0 | 16 | 0 | 0 | 0 | 0 |
+| PID | 0 | 0 | 0 | 2 | 2 | 2 | 0 |
+| event order | 0 | 0 | 6 | 2 | 2 | 2 | 2 |
+| calendar reserve | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
