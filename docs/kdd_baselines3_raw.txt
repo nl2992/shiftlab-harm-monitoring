@@ -1,0 +1,23 @@
+## Held-out frontier points (SR engine, family A, 10% budget, strong harm; 300 reps per cell)
+    family  cfg   late    exh  viol  pre                                                                          params       J
+        de    4 0.3167 0.2289     0  0.0                                        {"h": 0.05, "b": 0.001, "on_boost": 1.5}  0.0878
+de_linpace    0 0.4344 0.0456     0  0.0                                        {"h": 0.03, "b": 0.001, "on_boost": 1.0}  0.3889
+de_linpace    9 0.4530 0.0578     0  0.0                                        {"h": 0.05, "b": 0.002, "on_boost": 1.0}  0.3952
+  pid_pace    1 0.4081 1.0000     0  0.0 {"kp": 10.0, "ki": 1.0, "pause": false, "h": 0.03, "b": 0.002, "on_boost": 1.0} -0.5919
+ pid_pause    4 0.4344 0.3589     0  0.0 {"kp": 100.0, "ki": 0.0, "pause": true, "h": 0.03, "b": 0.002, "on_boost": 1.0}  0.0756
+ pid_pause    5 0.4381 0.4222     0  0.0 {"kp": 100.0, "ki": 1.0, "pause": true, "h": 0.03, "b": 0.002, "on_boost": 1.0}  0.0159
+
+budget violations over all points: 0; pre-onset alarms: max 0.0000
+
+## HPP reference = de_linpace cfg 9 (best J 0.395: late 0.453, exh 0.058)
+arm point minus HPP: later detection [95% CI], exhaustion [95% CI]
+  de             cfg  4: late -0.136 [-0.158,-0.114]   exh +0.171 [+0.141,+0.202]
+  de_linpace     cfg  0: late -0.019 [-0.039,+0.001]   exh -0.012 [-0.032,+0.008]
+  pid_pace       cfg  1: late -0.045 [-0.063,-0.026]   exh +0.942 [+0.927,+0.958]
+  pid_pause      cfg  4: late -0.019 [-0.039,+0.001]   exh +0.301 [+0.266,+0.336]
+  pid_pause      cfg  5: late -0.015 [-0.034,+0.004]   exh +0.364 [+0.331,+0.399]
+
+## Decision tree (roadmap P1.1; margin 0.03)
+  pace_nopause: strictly better than HPP on both axes: none; within 0.03 of HPP on both axes: none
+  forecast_pace: strictly better than HPP on both axes: none; within 0.03 of HPP on both axes: none
+  risk_active: strictly better than HPP on both axes: none; within 0.03 of HPP on both axes: none
