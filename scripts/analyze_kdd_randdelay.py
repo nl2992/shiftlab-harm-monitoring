@@ -13,7 +13,7 @@ for order in ("prefix", "reveal"):
         line(f"H-D1 {fam} later-episode detection hpp-de", g[g.scenario == "benign_then_harm"], "detected")
         line(f"H-D2 {fam} single-episode detection hpp-de", g[g.scenario == "harmful_burst"], "detected")
         g1 = g[g.scenario == "harm_recover_harm"].copy(); g1["ep1d"] = g1.ep1; line(f"H-D3 {fam} first-episode detection hpp-de", g1, "ep1d")
-        line(f"H-D4 {fam} benign exhaustion 10% hpp-de", g[(g.scenario == "benign_burst") & (g.budget == 0.10)], "exhausted")
+        line(f"H-D4 {fam} benign exhaustion 10pct hpp-de", g[(g.scenario == "benign_burst") & (g.budget == 0.10)], "exhausted")
         for a in ("hpp", "de", "fixed_reserve"):
             h = g[g.arm == a]; print(f"   {a}: later {h[h.scenario=='benign_then_harm'].detected.mean():.3f} single {h[h.scenario=='harmful_burst'].detected.mean():.3f} exh10 {h[(h.scenario=='benign_burst')&(h.budget==0.10)].exhausted.mean():.3f}")
 print("\nH-D5 pre-onset alarms (later/single scenarios):", d[d.scenario.isin(["benign_then_harm", "harmful_burst", "harm_recover_harm"])].groupby("arm").pre_alarm.sum().to_dict(), "violations", int(d.viol.sum()))
