@@ -1,0 +1,2 @@
+budget left at the change: 8 tasks, task-weighted +0.295 [+0.163,+0.443], family-weighted +0.319 [+0.142,+0.500]; tasks with positive difference 8/8
+detection after the change: 8 tasks, task-weighted +0.133 [-0.044,+0.304], family-weighted +0.047 [-0.081,+0.274]; tasks with positive difference 4/8
