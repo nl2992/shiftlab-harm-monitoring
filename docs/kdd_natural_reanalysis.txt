@@ -1,0 +1,13 @@
+benign-prefix alarms by task and arm (runs per cell = 120):
+arm             de_cusum@sr  fixed_reserve@sr  hpp@sr
+task                                                 
+bank:YES                  0                 0       0
+covertype:CLS2           36                 0       9
+eeg:C1                   15                 0       0
+electricity:UP            4                 0       0
+rem_at_prefix_end task mean 0.41 task-level bootstrap 95%: [0.177, 0.641] leave-one-task-out [0.532, 0.442, 0.353, 0.313]
+nat_alarm task mean 0.188 task-level bootstrap 95%: [-0.129, 0.525] leave-one-task-out [0.25, 0.147, 0.017, 0.336]
+bank:YES pool mean excess 0.008 max 5000-event window mean excess 0.040
+covertype:CLS2 pool mean excess 0.033 max 5000-event window mean excess 0.449
+eeg:C1 pool mean excess -0.764 max 5000-event window mean excess -0.210
+electricity:UP pool mean excess -0.427 max 5000-event window mean excess 0.262
