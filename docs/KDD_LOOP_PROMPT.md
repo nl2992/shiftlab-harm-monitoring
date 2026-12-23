@@ -11,3 +11,5 @@ One tick:
 6. Stop and ask the user (do not proceed) when: a push or merge is needed (dataset downloads are pre-approved: never ask, follow the provenance rules in the tracker), a frozen gate would have to change, or two consecutive ticks failed on the same item (mark it `[!]` with the reason).
 7. When every item is checked or `[!]`, delete the loop (CronDelete) and report a summary.
 Do not spawn subagents unless the item needs wide reading; keep each tick to one item.
+
+Writing rule (user, 2026-12-22): negative results are never a key point of argument or a contribution. Abstract, introduction, contribution list and section openers lead with supported positive claims; failures and exclusions appear only as neutral scope statements in limitations or the appendix.
