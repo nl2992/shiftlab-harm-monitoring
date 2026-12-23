@@ -1,0 +1,9 @@
+rows 4800 violations 0 pre-onset alarms {'de': 0, 'hpp': 0, 'hpp_doubling': 0}
+constant25   later det {'hpp_doubling': np.float64(0.06), 'hpp': np.float64(0.415), 'de': np.float64(0.01)} | exhaustion {'hpp_doubling': np.float64(0.0), 'hpp': np.float64(0.07), 'de': np.float64(1.0)} | rem@onset doubling 0.567 hpp 0.723
+   doubling - DE later det +0.050 [+0.020,+0.085]; doubling - hpp -0.355 [-0.420,-0.290]; exhaustion doubling - DE -1.000 [-1.000,-1.000]
+constant100  later det {'hpp_doubling': np.float64(0.02), 'hpp': np.float64(0.385), 'de': np.float64(0.145)} | exhaustion {'hpp_doubling': np.float64(0.0), 'hpp': np.float64(0.095), 'de': np.float64(0.27)} | rem@onset doubling 0.572 hpp 0.733
+   doubling - DE later det -0.125 [-0.180,-0.070]; doubling - hpp -0.365 [-0.435,-0.295]; exhaustion doubling - DE -0.270 [-0.330,-0.210]
+geometric25  later det {'hpp_doubling': np.float64(0.015), 'hpp': np.float64(0.405), 'de': np.float64(0.255)} | exhaustion {'hpp_doubling': np.float64(0.0), 'hpp': np.float64(0.09), 'de': np.float64(0.19)} | rem@onset doubling 0.573 hpp 0.727
+   doubling - DE later det -0.240 [-0.300,-0.180]; doubling - hpp -0.390 [-0.460,-0.325]; exhaustion doubling - DE -0.190 [-0.245,-0.135]
+bursty25     later det {'hpp_doubling': np.float64(0.02), 'hpp': np.float64(0.335), 'de': np.float64(0.15)} | exhaustion {'hpp_doubling': np.float64(0.0), 'hpp': np.float64(0.14), 'de': np.float64(0.325)} | rem@onset doubling 0.518 hpp 0.690
+   doubling - DE later det -0.130 [-0.185,-0.080]; doubling - hpp -0.315 [-0.380,-0.250]; exhaustion doubling - DE -0.325 [-0.390,-0.260]

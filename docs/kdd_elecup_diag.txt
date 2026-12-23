@@ -1,0 +1,10 @@
+task_index 16
+delay 25 budget 0.05 hpp@sr       natural disagreements 11491 labels bought in natural segment 1162 (rate 0.0322) detect 0.00 median alarm delay nan exhausted 0.00
+delay 25 budget 0.05 de_cusum@sr  natural disagreements 11491 labels bought in natural segment 370 (rate 0.0668) detect 0.85 median alarm delay 5552 exhausted 0.20
+delay 25 budget 0.1 hpp@sr       natural disagreements 11491 labels bought in natural segment 1911 (rate 0.0565) detect 0.10 median alarm delay 5844 exhausted 0.00
+delay 25 budget 0.1 de_cusum@sr  natural disagreements 11491 labels bought in natural segment 377 (rate 0.0679) detect 1.00 median alarm delay 5552 exhausted 0.00
+delay 100 budget 0.05 hpp@sr       natural disagreements 11491 labels bought in natural segment 1059 (rate 0.0294) detect 0.00 median alarm delay nan exhausted 0.00
+delay 100 budget 0.05 de_cusum@sr  natural disagreements 11491 labels bought in natural segment 329 (rate 0.0593) detect 1.00 median alarm delay 5550 exhausted 0.00
+delay 100 budget 0.1 hpp@sr       natural disagreements 11491 labels bought in natural segment 1311 (rate 0.0501) detect 0.40 median alarm delay 5686 exhausted 0.00
+delay 100 budget 0.1 de_cusum@sr  natural disagreements 11491 labels bought in natural segment 329 (rate 0.0593) detect 1.00 median alarm delay 5550 exhausted 0.00
+full feedback alarm (natural index) None natural events 36050

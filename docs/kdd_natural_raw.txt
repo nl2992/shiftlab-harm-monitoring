@@ -1,0 +1,9 @@
+rows 1440 violations 0 benign-prefix false alarms by arm {'de_cusum@sr': 55, 'fixed_reserve@sr': 0, 'hpp@sr': 9} of 480
+budget left at the natural change: hpp - de_cusum@sr: task-weighted +0.410 [+0.392,+0.428] per task {'bank:YES': np.float64(0.043), 'covertype:CLS2': np.float64(0.314), 'eeg:C1': np.float64(0.581), 'electricity:UP': np.float64(0.702)}
+budget left at the natural change: hpp - fixed_reserve@sr: task-weighted +0.257 [+0.251,+0.263] per task {'bank:YES': np.float64(0.117), 'covertype:CLS2': np.float64(0.169), 'eeg:C1': np.float64(0.348), 'electricity:UP': np.float64(0.392)}
+detection after the change: hpp - de_cusum@sr: task-weighted +0.188 [+0.150,+0.225] per task {'bank:YES': np.float64(0.0), 'covertype:CLS2': np.float64(0.308), 'eeg:C1': np.float64(0.7), 'electricity:UP': np.float64(-0.258)}
+detection after the change: hpp - fixed_reserve@sr: task-weighted +0.138 [+0.102,+0.173] per task {'bank:YES': np.float64(0.0), 'covertype:CLS2': np.float64(-0.075), 'eeg:C1': np.float64(0.683), 'electricity:UP': np.float64(-0.058)}
+exhaustion in prefix: hpp - de_cusum@sr: task-weighted -0.156 [-0.185,-0.127] per task {'bank:YES': np.float64(0.0), 'covertype:CLS2': np.float64(0.0), 'eeg:C1': np.float64(-0.192), 'electricity:UP': np.float64(-0.433)}
+exhaustion in prefix: hpp - fixed_reserve@sr: task-weighted +0.000 [+0.000,+0.000] per task {'bank:YES': np.float64(0.0), 'covertype:CLS2': np.float64(0.0), 'eeg:C1': np.float64(0.0), 'electricity:UP': np.float64(0.0)}
+{'hpp@sr': {'nat_alarm': np.float64(0.788), 'rem_at_prefix_end': np.float64(0.881), 'exh_pre': np.float64(0.0)}, 'de_cusum@sr': {'nat_alarm': np.float64(0.6), 'rem_at_prefix_end': np.float64(0.48), 'exh_pre': np.float64(0.156)}, 'fixed_reserve@sr': {'nat_alarm': np.float64(0.65), 'rem_at_prefix_end': np.float64(0.624), 'exh_pre': np.float64(0.0)}}
+Lb per task: {'bank:YES': 145035, 'covertype:CLS2': 109181, 'eeg:C1': 2855, 'electricity:UP': 5419}
