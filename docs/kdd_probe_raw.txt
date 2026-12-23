@@ -1,0 +1,13 @@
+violations 0 pre-onset alarms (synth later-episode): {'de': 0, 'hpp': 0, 'hpp_probe': 0} elec pre-alarms {'de': 0, 'hpp': 0, 'hpp_probe': 0}
+electricity-UP detection levels {'hpp': np.float64(0.075), 'hpp_probe': np.float64(0.592), 'de': np.float64(0.992)} by cell: {(25, 0.05): {'de': 0.97, 'hpp': 0.0, 'hpp_probe': 0.0}, (25, 0.1): {'de': 1.0, 'hpp': 0.03, 'hpp_probe': 1.0}, (100, 0.05): {'de': 1.0, 'hpp': 0.0, 'hpp_probe': 0.37}, (100, 0.1): {'de': 1.0, 'hpp': 0.27, 'hpp_probe': 1.0}}
+H-Q1 probe - de: -0.400 [-0.492,-0.317]; probe - hpp: +0.517 [+0.433,+0.608]
+
+r=1.0: later det levels {'de': 0.16, 'hpp': 0.463, 'hpp_probe': 0.347}; exhaustion levels {'de': 0.508, 'hpp': 0.105, 'hpp_probe': 0.1}
+  probe - hpp later det -0.117 [-0.155,-0.080]; probe - de later det +0.187 [+0.140,+0.233]; exhaustion probe - hpp -0.005 [-0.027,+0.015]; probe - de -0.408 [-0.453,-0.363]
+   family A: later det {'de': 0.147, 'hpp': 0.407, 'hpp_probe': 0.28}; exh {'de': 0.513, 'hpp': 0.08, 'hpp_probe': 0.09}
+   family C: later det {'de': 0.173, 'hpp': 0.52, 'hpp_probe': 0.413}; exh {'de': 0.503, 'hpp': 0.13, 'hpp_probe': 0.11}
+
+r=1.5: later det levels {'de': 0.212, 'hpp': 0.128, 'hpp_probe': 0.06}; exhaustion levels {'de': 0.512, 'hpp': 0.0, 'hpp_probe': 0.0}
+  probe - hpp later det -0.068 [-0.093,-0.043]; probe - de later det -0.152 [-0.188,-0.117]; exhaustion probe - hpp +0.000 [+0.000,+0.000]; probe - de -0.512 [-0.553,-0.472]
+   family A: later det {'de': 0.167, 'hpp': 0.097, 'hpp_probe': 0.037}; exh {'de': 0.503, 'hpp': 0.0, 'hpp_probe': 0.0}
+   family C: later det {'de': 0.257, 'hpp': 0.16, 'hpp_probe': 0.083}; exh {'de': 0.52, 'hpp': 0.0, 'hpp_probe': 0.0}
