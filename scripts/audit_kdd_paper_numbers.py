@@ -45,6 +45,8 @@ q = p21.pivot_table(index=["task", "delay", "budget", "rep"], columns="arm", val
 pa = p21.groupby("arm").pre_alarm.sum(); chk("benign-update alarms DE 139 / HPP 33 / reserve 48", "", (pa["de_cusum@sr"], pa["hpp@sr"], pa["fixed_reserve@sr"]) == (139, 33, 48))
 hz = pd.read_csv(R + "horizon.csv.gz"); chk("horizon violations 0", "", int(hz.viol.sum()) == 0)
 pe = pd.read_csv(R + "probe_elec.csv.gz"); chk("probe elec detection 0.592", f"{pe[pe.arm == 'hpp_probe'].nat_alarm.mean():.3f}"); ps = pd.read_csv(R + "probe_synth.csv.gz"); chk("probe violations 0", "", int(pe.viol.sum() + ps.viol.sum()) == 0)
+ce = pd.read_csv(R + "certified.csv.gz"); chk("certified 4,800 paths, violations 0", "", len(ce) == 4800 and int(ce.viol.sum()) == 0); cc = ce[ce.arm == "hpp_certified"]; chk("certified K>1 steps 0", "", int(cc.k_over1.sum()) == 0); chk("certified R(t0)/B 0.946", f"{cc.rem_at_t0.mean():.3f}")
+fr = pd.read_csv(R + "freeze_elec.csv.gz"); chk("freeze elec 0.725", f"{fr[fr.arm == 'hpp_freeze'].nat_alarm.mean():.3f}")
 # zero violations in all archives
 tot = 0
 for f in sorted(glob.glob(R + "*.csv.gz")):

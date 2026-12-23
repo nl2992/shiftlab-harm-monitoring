@@ -28,7 +28,7 @@ def work(i):
                     t = int(t)
                     if t < t0 and q > 0 and 0.02 < q < 1.0 and since[t] >= WS and rem > 0:
                         k_tot += 1; k_ok += int(q * mu[t] * (N - t) / rem > 1.0 + 1e-9)
-            spent = float(np.sum(st.price[:t0][r.queried[:t0]])); 
+            kk = min(t0, len(r.queried)); spent = float(np.sum(st.price[:kk][np.asarray(r.queried)[:kk]])); 
             rows.append(dict(scenario=sc, tariffs=tar, budget=bud, rep=rep, arm=nm, detected=int(al is not None and on is not None and al >= on), pre_alarm=int(al is not None and (on is None or al < on)), exhausted=int(r2.exhausted),
                              rem_at_t0=1 - spent / r.budget, k_steps=k_tot, k_over1=k_ok, viol=int(r2.spent > r2.budget + 1e-9)))
     return rows
