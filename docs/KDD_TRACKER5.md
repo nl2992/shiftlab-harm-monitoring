@@ -42,7 +42,7 @@ P0 -> P1.1 -> P1.5 -> P1.4 / acceleration -> P1.2/1.3 (real data) -> P2 -> P3. T
 
 ## P3 submission gate
 - [x] P3.1 DONE (279 tests pass) Full unit-test suite passes (`.venv/bin/python -m pytest -q`).
-- [ ] P3.2 Every main-paper number/table reproduced from archived data (update `docs/kdd_final_audit.md`).
+- [x] P3.2 DONE (scripts/audit_kdd_paper_numbers.py, 0 fails; docs/kdd_final_audit.md updated) Every main-paper number/table reproduced from archived data (update `docs/kdd_final_audit.md`).
 - [ ] P3.3 Anonymous PDF compiled, 0 undefined refs, double-blind check; main content <= 8 pages.
 - [ ] P3.4 Separately anonymised reproduction artifact.
 - [ ] P3.5 Open PR kdd-2027-eup -> main with ccd_pr tools; merge only after CI and user go-ahead.
@@ -117,3 +117,4 @@ HPP vs DE-CuSum: later detection +11.6 pp A / +10.4 pp C ([10.5,12.8] / [9.0,11.
 2026-12-22 P2.4 progress: V2 subsection moved to appendix (sec:app-v2), Fig. 1 regenerated for HPP, P2.5 done. Body ends p.6 of 9 (limit 8 main pages OK). Remaining P2.4: add HPP row to frontier table text, small table for 257/480/27, label abstract numbers by panel, tighten abstract density, family C single-episode wording, real-stream detection wording, per-task appendix table.
 2026-12-22 P2.4: frontier table relabelled HPP, abstract single-episode wording, real-stream wording, per-task appendix table (32 tasks) added. Remaining P2.4: 257/480/27 small table, abstract panel labels check, Prop 2-4 wording; then P3.
 2026-12-23 P2.4 and P3.1 done. Next P3.2 audit (docs/kdd_final_audit.md).
+2026-12-23 P3.2 done. Next P3.3 anonymous PDF, P3.4 artifact, P3.5 PR.

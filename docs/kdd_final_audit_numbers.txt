@@ -1,0 +1,31 @@
+hpp rows 180000 violations 0
+PASS hpp arm-paths 180,000: 180{,}000
+PASS late detection A: +.116
+PASS benign exhaustion 10% A: -.411
+PASS single-episode A: +.042
+PASS budget at onset A: +.192
+PASS late detection C: +.104
+PASS benign exhaustion 10% C: -.449
+PASS single-episode C: +.019
+PASS budget at onset C: +.198
+p15 rows 19200 49056 viol 0 0
+PASS p15 prefix runs 19,200: 19{,}200
+PASS p15 chron runs 49,056: 49{,}056
+PASS p15 prefix violations 0: 0
+PASS p15 chron violations 0: 0
+budget at prefix end hpp-de 0.38931829895235837
+PASS budget +.389/.390 in text: +.389
+mean detection by arm {'de_cusum@sr': 0.413, 'fixed_reserve@sr': 0.418, 'hpp@sr': 0.441}
+PASS hpp mean detection 0.441: 0.441
+ofam rows 16200 viol 0
+PASS ofam 16,200 rows: 
+PASS criteo 20,384 paths: 20{,}384
+PASS criteo violations 0: 
+criteo hpp left (5%) 0.974 de 0.937
+PASS criteo 0.974: 0.974
+PASS criteo 0.937: 0.937
+PASS PID eval violations 0: 
+total hard-budget violations over archives with a viol column: 0
+PASS all archives 0 violations: 
+
+FAILS 0

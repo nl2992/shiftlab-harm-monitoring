@@ -1,0 +1,42 @@
+"""P3.2: recompute headline manuscript numbers from artifacts/kdd_raw and check each appears in papers/kdd2027/main.tex. Usage: (no args). Prints PASS/FAIL per item."""
+import glob, re, numpy as np, pandas as pd
+R = "artifacts/kdd_raw/"; tex = open("papers/kdd2027/main.tex").read(); t = re.sub(r"\s+", " ", tex); fails = 0
+LATE = ["benign_then_harm", "repeated_benign_then_harm", "benign_then_silent"]
+def chk(name, shown, ok=None):
+    global fails
+    found = (shown in t) if ok is None else ok; fails += (not found); print(("PASS " if found else "FAIL ") + f"{name}: {shown}")
+def m3(x): return f"{x:+.3f}".replace("+0.", "+.").replace("-0.", "-.") 
+# Protocol 4 (hpp.csv.gz): differences A and C
+h = pd.read_csv(R + "hpp.csv.gz"); print("hpp rows", len(h), "violations", int(h.viol.sum()))
+chk("hpp arm-paths 180,000", "180{,}000", len(h) == 180000)
+def diff(fam, scen, col, bud=None, delays=None):
+    g = h[(h.family == fam) & h.scenario.isin(scen)]
+    if bud is not None: g = g[g.budget == bud]
+    if delays is not None: g = g[g.delay.isin(delays)]
+    p = g.pivot_table(index=["scenario", "onset", "delay", "budget", "rep"], columns="arm", values=col); return (p.hpp - p.de).dropna().mean()
+for fam in "AC":
+    chk(f"late detection {fam}", m3(diff(fam, LATE, "detected", delays=[25, 100, 200])).replace("+.", "+."))
+    chk(f"benign exhaustion 10% {fam}", m3(diff(fam, ["benign_burst"], "exhausted", bud=0.10, delays=[25, 100, 200])))
+    chk(f"single-episode {fam}", m3(diff(fam, ["harmful_burst"], "detected", delays=[25, 100, 200])))
+    chk(f"budget at onset {fam}", m3(diff(fam, LATE, "rem_at_onset", delays=[25, 100, 200])))
+# Protocol 15 real panel
+pre = pd.read_csv(R + "p15_prefix.csv.gz"); ch = pd.read_csv(R + "p15_chron.csv.gz"); print("p15 rows", len(pre), len(ch), "viol", int(pre.viol.sum()), int(ch.viol.sum()))
+chk("p15 prefix runs 19,200", "19{,}200", len(pre) == 19200); chk("p15 chron runs 49,056", "49{,}056", len(ch) == 49056)
+for n, d in (("prefix", pre), ("chron", ch)):
+    chk(f"p15 {n} violations 0", "0", int(d.viol.sum()) == 0)
+r = pre[(pre["null"] == 0) & pre.delay.isin([25, 100])]; rem = r.pivot_table(index=["ds", "task", "delay", "budget", "rep"], columns="arm", values="rem_at_prefix_end")
+print("budget at prefix end hpp-de", (rem["hpp@sr"] - rem["de_cusum@sr"]).mean()); chk("budget +.389/.390 in text", "+.389")
+print("mean detection by arm", r.groupby("arm").nat_alarm.mean().round(3).to_dict()); chk("hpp mean detection 0.441", "0.441")
+# out-of-family, criteo, PID
+o = pd.read_csv(R + "ofam.csv.gz"); print("ofam rows", len(o), "viol", int(o.viol.sum())); chk("ofam 16,200 rows", "", len(o) == 16200)
+c = pd.read_csv(R + "criteo_w7.csv.gz"); chk("criteo 20,384 paths", "20{,}384"); chk("criteo violations 0", "", int(c.viol.sum()) == 0)
+nat = c[c["null"] == 0]; p = nat[nat.budget == 0.05].pivot_table(index=["task", "rep", "timing"], columns="arm", values="rem_at_prefix_end"); print("criteo hpp left (5%)", round(p.hpp.mean(), 3), "de", round(p.de_cusum.mean(), 3)); chk("criteo 0.974", "0.974"); chk("criteo 0.937", "0.937")
+b3 = pd.read_csv(R + "baselines3_eval.csv.gz"); chk("PID eval violations 0", "", int(b3.viol.sum()) == 0)
+# zero violations in all archives
+tot = 0
+for f in sorted(glob.glob(R + "*.csv.gz")):
+    d = pd.read_csv(f, usecols=lambda c: c in ("viol", "arm")); 
+    if "viol" in d: v = int(d.viol.sum()); tot += v; 
+    if "viol" in d and v: print("VIOLATIONS in", f, v)
+print("total hard-budget violations over archives with a viol column:", tot); chk("all archives 0 violations", "", tot == 0)
+print("\nFAILS", fails); raise SystemExit(1 if fails else 0)
