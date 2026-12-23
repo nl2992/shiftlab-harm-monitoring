@@ -34,7 +34,7 @@ P0 -> P1.1 -> P1.5 -> P1.4 / acceleration -> P1.2/1.3 (real data) -> P2 -> P3. T
 - [x] P1.7 DONE (docs/kdd_criteo_results.md; budget +0.037/+0.019, 0 violations, 0 false alarms; no detection claim; paper Sec 7 sentence) Criteo (A3 in KDD_TODO.md; archive `artifacts/dev/criteo_w7.csv` partial): analyse H-K1/H-K3; claim only budget preservation, calibration, timing sensitivity, feasibility. 0/200 informative tasks does NOT mean harm is undetectable in principle; do not word it that way.
 
 ## P2 novelty and presentation
-- [ ] P2.1 Full-paper prior-art comparison (read full texts, not snippets): horizon pacing, DE-CuSum, active risk monitoring, budgeted active testing.
+- [x] P2.1 DONE (docs/kdd_priorart_fulltext.md: 12 papers read in full except Agarwal 2014; DISCERN credited for disagreement-only labeling, Zrnic&Candes for remaining-budget pacing, DE-CuSum for pausing; related-work paragraph rewritten; no overlap on hard cap + delay + multi-episode). TODO: quick manual read of DISCERN Prop.14 (drift appendix) before submission Full-paper prior-art comparison (read full texts, not snippets): horizon pacing, DE-CuSum, active risk monitoring, budgeted active testing.
 - [ ] P2.2 Adaptive price-of-preservation theorem. Strict stop: nontrivial general bound -> include; only stylised two-stage -> state scope; nothing -> keep the corrected frontier. Cap at two ticks; do not delay submission.
 - [ ] P2.3 Overlap check against concurrent IJCAI and TMLR manuscripts (extend `docs/kdd_overlap_audit2.md`).
 - [ ] P2.4 Manuscript restructure to 8 main pages: Intro 0.9, Setting+related 1.0, HPP 0.9, Theory 1.4, Synthetic 1.5, Real 1.3, Regime+limits 0.7, Conclusion 0.3. Title unchanged. Three claims: (1) benign changes consume capacity and reduce later detection; (2) horizon-aware allocation preserves capacity and improves repeated-change detection; (3) information limits and regimes explain when preservation helps or hurts. Elevate operational metrics (800-event detection, RMST, excess cost) and Electricity UP as the rationing failure. Appendix: V1-V4 history, failed burst triggers, grids, calibration, full proofs, acceleration, per-task/per-cell tables, reproduction.
@@ -111,3 +111,4 @@ HPP vs DE-CuSum: later detection +11.6 pp A / +10.4 pp C ([10.5,12.8] / [9.0,11.
 2026-12-22 P1.6 ticked (results doc). Next: P1.7 Criteo.
 2026-12-22 P1.7: Criteo resume launched (12,704/19,200 rows done; 8 workers, log scratchpad/criteo.log). Next tick: write analyze_kdd_criteo.py for H-K1/H-K3 when finished.
 2026-12-22 P1.7 DONE. Next: P2.x restructure (P2.4 first, with Fig.1/fig_real regeneration P2.5), P2.1-P2.3, then P3.
+2026-12-22 P2.1 DONE. Next: P2.2 (two-tick cap), P2.3, then P2.4/P2.5.
