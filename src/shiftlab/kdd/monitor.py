@@ -409,6 +409,27 @@ class DELinearPaceProbe(DELinearPace):
         return super().rate(ctx)
 
 
+class DELinearPacePending(DELinearPace):
+    """Protocol 28: HPP with a pending-aware pause. The pause statistic S is forecast forward by the purchased-but-unrevealed labels at the recent mean increment per
+    revealed label (an exponential average over reveal ticks, alpha 0.05): acquisition is paused when S + scale * pending * mu < 0. Reads only the past, so validity is unchanged."""
+
+    name = "hpp_pending"
+
+    def reset(self, val_disagree, val_price, target, n, budget):
+        super().reset(val_disagree, val_price, target, n, budget)
+        self.mu = 0.0
+
+    def rate(self, ctx):
+        if self.S < 0 or self.S + self.scale * ctx.pending * self.mu < 0:
+            return 0.0
+        return super().rate(ctx)
+
+    def observe(self, disagree, price, queried, ctx):
+        if ctx.last_r != 0.0:
+            self.mu += 0.05 * (ctx.last_r - self.mu)
+        super().observe(disagree, price, queried, ctx)
+
+
 class DELinearPaceFreeze(DELinearPace):
     """Protocol 25: HPP with an evidence-gated demand freeze. While the pause statistic S exceeds `h_up` (evidence is accumulating), the demand estimate used by the pacing
     rate is frozen at its value when S crossed `h_up`; otherwise it is the running mean as in HPP. Reads only the past, so validity is unchanged."""
