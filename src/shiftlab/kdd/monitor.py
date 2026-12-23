@@ -409,6 +409,33 @@ class DELinearPaceProbe(DELinearPace):
         return super().rate(ctx)
 
 
+class DELinearPaceFreeze(DELinearPace):
+    """Protocol 25: HPP with an evidence-gated demand freeze. While the pause statistic S exceeds `h_up` (evidence is accumulating), the demand estimate used by the pacing
+    rate is frozen at its value when S crossed `h_up`; otherwise it is the running mean as in HPP. Reads only the past, so validity is unchanged."""
+
+    name = "hpp_freeze"
+
+    def __init__(self, h_up: float = 0.05, **kw):
+        super().__init__(**kw)
+        self.h_up = h_up
+
+    def reset(self, val_disagree, val_price, target, n, budget):
+        super().reset(val_disagree, val_price, target, n, budget)
+        self.frozen = None
+
+    def rate(self, ctx):
+        if self.S < 0:
+            return 0.0
+        d = max(float(np.mean(self.win)), 1e-6)
+        if self.S > self.h_up:
+            if self.frozen is None:
+                self.frozen = d
+            d = self.frozen
+        else:
+            self.frozen = None
+        return float(np.clip(self.boost * ctx.remaining / (max(self.nhr * ctx.n - ctx.t, 1) * d), self.q_floor, 1.0))
+
+
 class DEForecastPace(DECuSumStyle):
     """U11 baseline: forecast-aware pacing. Demand is forecast by a long-window mean (win events, default 2000) blended with the short 400-event mean
     (weight `w_long`), so a jump in disagreement mass is extrapolated less than in hpp. DE ON/OFF pausing as in hpp."""
