@@ -1,0 +1,9 @@
+## Protocol 29 H: simultaneous-coverage envelope K* = 97.5th percentile of per-path maximum pressure (calibration 400 paths, validation 400 paths)
+benign_then_harm           unit     0.10 | K* 3.73 (95% UCB 3.81) | validation coverage 0.980 (exact lower 0.961) | R/B mean 0.724 | guaranteed fraction: K* -0.187, K*ucb -0.194, per-step p99 envelope +0.221
+benign_then_harm           unit     0.20 | K* 1.78 (95% UCB 1.80) | validation coverage 0.978 (exact lower 0.958) | R/B mean 0.767 | guaranteed fraction: K* +0.162, K*ucb +0.158, per-step p99 envelope +0.348
+benign_then_harm           variable 0.10 | K* 3.75 (95% UCB 3.82) | validation coverage 0.975 (exact lower 0.955) | R/B mean 0.723 | guaranteed fraction: K* -0.269, K*ucb -0.275, per-step p99 envelope +0.174
+benign_then_harm           variable 0.20 | K* 1.80 (95% UCB 1.81) | validation coverage 0.980 (exact lower 0.961) | R/B mean 0.762 | guaranteed fraction: K* +0.120, K*ucb +0.117, per-step p99 envelope +0.312
+repeated_benign_then_harm  unit     0.10 | K* 4.00 (95% UCB 4.00) | validation coverage 0.990 (exact lower 0.975) | R/B mean 0.722 | guaranteed fraction: K* -0.209, K*ucb -0.209, per-step p99 envelope +0.230
+repeated_benign_then_harm  unit     0.20 | K* 1.95 (95% UCB 1.98) | validation coverage 0.963 (exact lower 0.939) | R/B mean 0.762 | guaranteed fraction: K* +0.124, K*ucb +0.119, per-step p99 envelope +0.374
+repeated_benign_then_harm  variable 0.10 | K* 3.96 (95% UCB 4.02) | validation coverage 0.970 (exact lower 0.948) | R/B mean 0.734 | guaranteed fraction: K* -0.287, K*ucb -0.292, per-step p99 envelope +0.178
+repeated_benign_then_harm  variable 0.20 | K* 1.97 (95% UCB 1.99) | validation coverage 0.965 (exact lower 0.942) | R/B mean 0.759 | guaranteed fraction: K* +0.080, K*ucb +0.076, per-step p99 envelope +0.343

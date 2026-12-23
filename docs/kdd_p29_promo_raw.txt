@@ -1,0 +1,13 @@
+rows 12800 violations 0 pre-onset alarms {'hpp': 3, 'hpp_pending': 2}
+later-episode detection family A: hpp 0.364 pending 0.343; pending - hpp pooled over delays -0.022 [-0.048,+0.004]
+    delay 25: +0.006 [-0.029,+0.041]
+    delay 100: -0.050 [-0.087,-0.013]
+later-episode detection family C: hpp 0.534 pending 0.549; pending - hpp pooled over delays +0.014 [-0.012,+0.041]
+    delay 25: +0.029 [-0.006,+0.064]
+    delay 100: +0.000 [-0.037,+0.039]
+benign-burst exhaustion family A: hpp 0.094 pending 0.046; pending - hpp pooled over delays -0.048 [-0.063,-0.033]
+    delay 25: -0.059 [-0.083,-0.035]
+    delay 100: -0.037 [-0.058,-0.019]
+benign-burst exhaustion family C: hpp 0.094 pending 0.036; pending - hpp pooled over delays -0.058 [-0.073,-0.044]
+    delay 25: -0.056 [-0.077,-0.035]
+    delay 100: -0.060 [-0.080,-0.040]
