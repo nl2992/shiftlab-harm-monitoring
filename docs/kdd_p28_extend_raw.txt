@@ -1,0 +1,34 @@
+rows 28800 violations 0 pre-onset alarms: {'de': 2, 'hpp': 0, 'hpp_pending': 0} of 9600 paths per arm
+single-episode family A: all six settings pending - hpp +0.039 [+0.012,+0.066]; hpp 0.263 pending 0.302 de 0.322
+    constant: pending - hpp -0.048 [-0.102,+0.007] | random: +0.083 [+0.051,+0.114]
+    hpp_pending - de (all): -0.020 [-0.053,+0.013]
+single-episode family C: all six settings pending - hpp +0.029 [+0.000,+0.059]; hpp 0.422 pending 0.452 de 0.463
+    constant: pending - hpp -0.003 [-0.052,+0.048] | random: +0.045 [+0.009,+0.080]
+    hpp_pending - de (all): -0.012 [-0.047,+0.022]
+first-episode family A: all six settings pending - hpp +0.006 [-0.003,+0.015]; hpp 0.018 pending 0.023 de 0.054
+    constant: pending - hpp -0.013 [-0.033,+0.007] | random: +0.015 [+0.007,+0.024]
+    hpp_pending - de (all): -0.031 [-0.046,-0.017]
+first-episode family C: all six settings pending - hpp -0.008 [-0.020,+0.003]; hpp 0.036 pending 0.028 de 0.078
+    constant: pending - hpp -0.020 [-0.048,+0.007] | random: -0.003 [-0.015,+0.010]
+    hpp_pending - de (all): -0.051 [-0.067,-0.036]
+later-episode family A: all six settings pending - hpp +0.075 [+0.049,+0.101]; hpp 0.202 pending 0.277 de 0.043
+    constant: pending - hpp +0.003 [-0.045,+0.050] | random: +0.111 [+0.083,+0.139]
+    hpp_pending - de (all): +0.233 [+0.207,+0.260]
+later-episode family C: all six settings pending - hpp +0.122 [+0.096,+0.149]; hpp 0.287 pending 0.409 de 0.051
+    constant: pending - hpp +0.045 [-0.005,+0.095] | random: +0.161 [+0.130,+0.191]
+    hpp_pending - de (all): +0.358 [+0.329,+0.388]
+benign-burst exhaustion:
+arm                       de    hpp  hpp_pending
+family mech      mean                           
+A      bursty    25    0.990  0.380        0.130
+                 100   1.000  0.670        0.030
+       constant  25    1.000  0.065        0.050
+                 100   0.325  0.095        0.045
+       geometric 25    1.000  0.655        0.070
+                 100   1.000  0.820        0.020
+C      bursty    25    0.970  0.420        0.070
+                 100   1.000  0.705        0.045
+       constant  25    0.955  0.090        0.045
+                 100   0.340  0.055        0.030
+       geometric 25    0.995  0.650        0.085
+                 100   1.000  0.800        0.015
