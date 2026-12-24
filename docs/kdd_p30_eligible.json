@@ -1,0 +1,39 @@
+{
+ "tasks": [
+  "eia30:AECI",
+  "eia30:AVA",
+  "eia30:BPAT",
+  "eia30:CHPD",
+  "eia30:CPLE",
+  "eia30:DOPD",
+  "eia30:ERCO",
+  "eia30:HST",
+  "eia30:JEA",
+  "eia30:NWMT",
+  "eia30:PACE",
+  "eia30:PACW",
+  "eia30:SCEG",
+  "eia30:SCL",
+  "eia30:SE",
+  "eia30:SOCO",
+  "eia30:TAL",
+  "eia30:TEN"
+ ],
+ "tasks_rate002": [
+  "eia30:AECI",
+  "eia30:AVA",
+  "eia30:BPAT",
+  "eia30:CHPD",
+  "eia30:CPLE",
+  "eia30:DOPD",
+  "eia30:JEA",
+  "eia30:NWMT",
+  "eia30:PACE",
+  "eia30:PACW",
+  "eia30:SCL",
+  "eia30:SE",
+  "eia30:SOCO",
+  "eia30:TEN"
+ ],
+ "rule": "ff_alarm==1 & win_rate>=0.01 & win_excess<=0.1"
+}
