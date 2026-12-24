@@ -1,0 +1,16 @@
+P30 rows 6480 violations 0 tasks 18 | reused rows 16560 violations 0 tasks 13
+detection after the change
+  18 new EIA tasks: 18 tasks task-weighted +0.053 [+0.014,+0.092], family-weighted +0.053 [+0.014,+0.092]; positive on 12/18
+  pooled (new + 13 from Protocol 29): 31 tasks task-weighted +0.060 [+0.011,+0.108], family-weighted +0.098 [+0.038,+0.171]; positive on 19/31
+  rate >= 0.02 subset of the new tasks: 14 tasks task-weighted +0.056 [+0.010,+0.102], family-weighted +0.056 [+0.010,+0.102]; positive on 10/14
+   per new task: {'AECI': np.float64(0.125), 'AVA': np.float64(0.0), 'BPAT': np.float64(-0.008), 'CHPD': np.float64(0.025), 'CPLE': np.float64(0.05), 'DOPD': np.float64(-0.142), 'ERCO': np.float64(0.108), 'HST': np.float64(0.1), 'JEA': np.float64(0.017), 'NWMT': np.float64(0.15), 'PACE': np.float64(0.083), 'PACW': np.float64(0.183), 'SCEG': np.float64(0.0), 'SCL': np.float64(0.208), 'SE': np.float64(0.017), 'SOCO': np.float64(-0.008), 'TAL': np.float64(-0.033), 'TEN': np.float64(0.083)}
+budget left at the change
+  18 new EIA tasks: 15 tasks task-weighted +0.015 [-0.020,+0.044], family-weighted +0.015 [-0.020,+0.044]; positive on 11/15
+  pooled (new + 13 from Protocol 29): 28 tasks task-weighted +0.090 [+0.040,+0.152], family-weighted +0.124 [+0.084,+0.179]; positive on 24/28
+  rate >= 0.02 subset of the new tasks: 11 tasks task-weighted +0.010 [-0.038,+0.050], family-weighted +0.010 [-0.038,+0.050]; positive on 7/11
+   per new task: {'AECI': np.float64(0.025), 'BPAT': np.float64(-0.184), 'CHPD': np.float64(-0.006), 'CPLE': np.float64(0.027), 'DOPD': np.float64(0.116), 'ERCO': np.float64(0.033), 'HST': np.float64(0.029), 'JEA': np.float64(0.033), 'NWMT': np.float64(-0.038), 'PACE': np.float64(0.063), 'PACW': np.float64(0.011), 'SCEG': np.float64(0.023), 'SCL': np.float64(-0.022), 'SE': np.float64(0.083), 'TAL': np.float64(0.029)}
+benign-window alarm rate per arm (new tasks): {'de_cusum': 0.4912, 'fixed_reserve': 0.4194, 'hpp': 0.4921}
+H30-1 (pooled detection lower bound > 0 and point >= +0.03): MET (point +0.060, lower +0.011)
+H30-2 (new-task budget lower > 0.15): NOT MET (lower -0.020)
+H30-3 (0 violations): MET
+H30-4 HPP benign-window alarm rate <= DE-CuSum: no
