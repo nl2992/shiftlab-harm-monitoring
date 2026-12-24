@@ -1,6 +1,6 @@
-# Protocol 31 scope (draft, not frozen): random-delay head-to-head against the calendar reserve
+# Protocol 31 (FROZEN before any reported run; scoping text retained): random-delay head-to-head against the calendar reserve
 
-Origin: ARIS Opus rounds 16 and 17 (2026-12-24). Event-order random delays are the setting the validity theorem covers and the setting of the title. In the existing random-delay study (Protocol 18, 14,400 paths per family and order) the calendar reserve detects more than HPP in event order, while the pending-aware variant of HPP has no reserve arm in its archive. Nothing here is run or frozen.
+Origin: ARIS Opus rounds 16 and 17 (2026-12-24). Event-order random delays are the setting the validity theorem covers and the setting of the title. In the existing random-delay study (Protocol 18, 14,400 paths per family and order) the calendar reserve detects more than HPP in event order, while the pending-aware variant of HPP has no reserve arm in its archive. Frozen 2026-12-24 after a one-cell, three-replication pilot that checked only that the runner executes (12 rows, not analysed).
 
 ## What the current evidence says (event order, paired, pooled over the 12 delay and budget cells; intervals recomputed from the Protocol 18 archive)
 | comparison | family A | family C |
@@ -19,9 +19,10 @@ Under random delays in event order, does the pending-aware variant (`DELinearPac
 ## Design
 - Same generators, scenarios and delay mechanisms as Protocol 18: families A and C (`harm="strong"`, n = 2400); scenarios benign_then_harm, harm_recover_harm, harmful_burst, benign_burst; delay mechanisms geometric, bursty, tariff-dependent; mean 25 and 100; budgets 10% and 20%; orders event (primary) and reveal (secondary).
 - Arms: hpp, hpp_pending, de_cusum, fixed_reserve (all SR engine, hard cap, drain). No retuning of any arm; constants as in the paper.
-- Fresh seed block: base 99,996,000 + 1000 * cell + rep (Protocol 30 used up to 99,995,000 + 1000 * job + rep).
+- Fresh seed block: base 101,000,000 + 1000 * cell + rep (changed from the scoping draft's 99,996,000 to guarantee no overlap with Protocol 30 jobs; decided before any run). 192 cells.
 - Replications: 300 per cell (as Protocol 18). 4 scenarios x 12 cells x 300 = 14,400 paths per family and order per arm; 4 arms x 2 families x 2 orders = 230,400 arm-paths. Runtime to be timed on a one-cell pilot (pilot output not used in analysis).
-- Script: copy of `scripts/run_kdd_randdelay.py` with the arm list extended; analysis `scripts/analyze_kdd_p31.py` (paired bootstrap, 10,000 resamples, seed 1).
+- Script `scripts/run_kdd_p31.py` (copy of `scripts/run_kdd_randdelay.py` with the pending-aware arm added); analysis `scripts/analyze_kdd_p31.py` (paired bootstrap, 10,000 resamples, seed 1; companion with `--cluster`). Gate computations are in the script and fixed with this commit.
+- Decisions: 300 replications per cell; two-mode framing on a full pass; companion bootstrap in the same freeze.
 
 ## Power
 Per-path standard deviation of the paired detection difference is 0.48 (A) and 0.49 (C) in the Protocol 18 archive. At 300 reps per cell and 12 cells there are 3,600 pairs per family and scenario, so the normal-approximation half-width of the 95% interval is 1.96 * 0.48 / sqrt(3600), about 0.016 (the archive's own intervals are wider because it holds fewer pairs). The extrapolated effect (+0.07 to +0.085) exceeds it by a factor of four, so a true effect of +0.03 would still be excluded from zero with power above 0.9. Cell-level heterogeneity (SD of cell means 0.13 to 0.15) does not change the pooled interval but is reported per cell.
@@ -43,7 +44,3 @@ Interconnection-clustered bootstrap and leave-one-interconnection-out for the Pr
 ## Not in this protocol
 A real-stream study of tasks whose benign window carries at least twice the budget in label demand (the regime in which the budget mechanism applies). Candidate sources and an outcome-free eligibility rule (window demand over budget at least 2, full-feedback alarm at delay 0, no arm outcomes used) belong in a separate Protocol 32 scope; the task pool is the main open question (EIA windows give demand well below budget in Protocol 30).
 
-## Decisions needed before freezing
-1. Replications per cell: 300 (default, as Protocol 18) or 500.
-2. Whether a pass changes the title-setting framing to two modes (default yes, as above).
-3. Run the companion bootstrap in the same freeze (default yes).
