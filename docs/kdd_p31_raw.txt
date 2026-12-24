@@ -1,0 +1,65 @@
+rows 230400 violations 0
+
+=== EVENT order (primary = event)
+A P1 later pending-reserve: -0.0328 [-0.0506,-0.0147]
+A P2 single pending-reserve: -0.1681 [-0.1856,-0.1506]
+A P3 exh10 pending-reserve: -0.9433 [-0.9539,-0.9322]
+A P4 later pending-de: +0.1156 [+0.0983,+0.1328]
+A rep later hpp-reserve: -0.0300 [-0.0456,-0.0150]
+A rep single hpp-reserve: -0.0792 [-0.0942,-0.0642]
+A later hpp-de: +0.1183 [+0.1028,+0.1339]
+A later pending-hpp: -0.0028 [-0.0183,+0.0133]
+A single pending-de: -0.1233 [-0.1417,-0.1047]
+   A arm means: hpp later 0.371 single 0.486 exh10 0.462; hpp_pending later 0.368 single 0.398 exh10 0.057; de later 0.252 single 0.521 exh10 0.881; fixed_reserve later 0.401 single 0.566 exh10 1.000
+C P1 later pending-reserve: -0.0264 [-0.0450,-0.0069]
+C P2 single pending-reserve: -0.1636 [-0.1817,-0.1461]
+C P3 exh10 pending-reserve: -0.9561 [-0.9656,-0.9467]
+C P4 later pending-de: +0.1819 [+0.1628,+0.2017]
+C rep later hpp-reserve: -0.0714 [-0.0872,-0.0558]
+C rep single hpp-reserve: -0.1128 [-0.1278,-0.0978]
+C later hpp-de: +0.1369 [+0.1208,+0.1531]
+C later pending-hpp: +0.0450 [+0.0289,+0.0614]
+C single pending-de: -0.1228 [-0.1406,-0.1050]
+   C arm means: hpp later 0.461 single 0.593 exh10 0.539; hpp_pending later 0.506 single 0.542 exh10 0.044; de later 0.324 single 0.664 exh10 0.922; fixed_reserve later 0.532 single 0.705 exh10 1.000
+
+=== REVEAL order (primary = event)
+A P1 later pending-reserve: +0.0842 [+0.0658,+0.1022]
+A P2 single pending-reserve: -0.0675 [-0.0853,-0.0497]
+A P3 exh10 pending-reserve: -0.9433 [-0.9533,-0.9322]
+A P4 later pending-de: +0.1328 [+0.1139,+0.1511]
+A rep later hpp-reserve: +0.1039 [+0.0872,+0.1208]
+A rep single hpp-reserve: -0.0131 [-0.0289,+0.0028]
+A later hpp-de: +0.1525 [+0.1347,+0.1700]
+A later pending-hpp: -0.0197 [-0.0361,-0.0028]
+A single pending-de: -0.0467 [-0.0658,-0.0280]
+   A arm means: hpp later 0.549 single 0.614 exh10 0.109; hpp_pending later 0.530 single 0.560 exh10 0.056; de later 0.397 single 0.606 exh10 0.421; fixed_reserve later 0.446 single 0.627 exh10 0.999
+C P1 later pending-reserve: +0.1469 [+0.1297,+0.1642]
+C P2 single pending-reserve: +0.0067 [-0.0089,+0.0222]
+C P3 exh10 pending-reserve: -0.9511 [-0.9606,-0.9411]
+C P4 later pending-de: +0.1756 [+0.1575,+0.1939]
+C rep later hpp-reserve: +0.1167 [+0.1000,+0.1333]
+C rep single hpp-reserve: +0.0089 [-0.0056,+0.0233]
+C later hpp-de: +0.1453 [+0.1278,+0.1628]
+C later pending-hpp: +0.0303 [+0.0153,+0.0456]
+C single pending-de: +0.0119 [-0.0042,+0.0283]
+   C arm means: hpp later 0.681 single 0.762 exh10 0.112; hpp_pending later 0.712 single 0.759 exh10 0.049; de later 0.536 single 0.748 exh10 0.350; fixed_reserve later 0.565 single 0.753 exh10 1.000
+
+Per cell, event order, later-episode detection (hpp_pending - reserve | pending - de):
+  A geometric 25: +0.032 | +0.245
+  A geometric 100: -0.212 | -0.078
+  A bursty 25: +0.113 | +0.268
+  A bursty 100: -0.223 | -0.010
+  A tariff 25: +0.125 | +0.248
+  A tariff 100: -0.032 | +0.020
+  C geometric 25: +0.087 | +0.358
+  C geometric 100: -0.328 | -0.160
+  C bursty 25: +0.133 | +0.395
+  C bursty 100: -0.242 | +0.015
+  C tariff 25: +0.217 | +0.297
+  C tariff 100: -0.025 | +0.187
+
+Gates (event order, both families):
+A: P1 False P2 False P3 True (pending exh tariff-25 0.060) P4 False (geo-100 pending-de -0.078)
+C: P1 False P2 False P3 True (pending exh tariff-25 0.053) P4 False (geo-100 pending-de -0.160)
+P5 pre-onset alarms {'de': 2, 'fixed_reserve': 1, 'hpp': 2, 'hpp_pending': 2} violations 0 -> NOT MET
+PROMOTE two-mode framing: False
