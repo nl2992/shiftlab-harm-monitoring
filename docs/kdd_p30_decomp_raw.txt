@@ -1,0 +1,10 @@
+in-window alarm scoring: a run whose first alarm falls inside the benign window has nat_alarm = 0 (no detection) and no budget at the change.
+  in-window alarm rate hpp: 0.492
+  in-window alarm rate de_cusum: 0.491
+  runs with no in-window alarm in either arm: 0.438
+all runs n 2160
+   detection: hpp 0.376, de_cusum 0.323, difference +0.053 [+0.014,+0.092] over 18 tasks, positive on 12
+   budget left: hpp 0.853, de_cusum 0.837, difference +0.015 [-0.021,+0.044] over 15 tasks, positive on 11
+no in-window alarm in either arm n 945
+   detection: hpp 0.733, de_cusum 0.636, difference +0.077 [-0.018,+0.171] over 15 tasks, positive on 7
+   budget left: hpp 0.854, de_cusum 0.836, difference +0.015 [-0.021,+0.044] over 15 tasks, positive on 11
