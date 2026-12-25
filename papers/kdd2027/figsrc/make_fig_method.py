@@ -99,7 +99,22 @@ S.append(tx("reveal", dx + 94, dy + 19, 6.4))
 S.append(path(f"M{dx+34},{dy-3} Q{dx+64},{dy-18} {dx+94},{dy-3}"))
 S.append(tx("*d_t*", dx + 64, dy - 14, 6.4))
 S.append(tx("Spend at purchase, evidence at reveal", dx + 71, dy + 33, 6.4))
+# ---- panel e: running example
+ey, ex0, ew = 198, 30, 440
+S.append(tx("e", 3, 170, 8.5, "start", bold=True)); S.append(tx("Running example: budget left (top) along a stream with a benign burst, then a regression", 14, 170, 6.6, "start"))
+seg = [(0, 0.28, "k", ""), (0.28, 0.52, "o", "benign burst"), (0.52, 0.72, "k", ""), (0.72, 1.0, "p", "regression")]
+for a0, a1, c, lab in seg:
+    S.append(f'<rect x="{ex0+a0*ew}" y="{ey}" width="{(a1-a0)*ew}" height="9" fill="{COL[c][0]}" stroke="{COL[c][1]}" stroke-width="0.8"/>')
+    if lab: S.append(tx(lab, ex0 + (a0 + a1) / 2 * ew, ey + 6.8, 6.0))
+S.append(f'<line x1="{ex0}" y1="{ey+9}" x2="{ex0+ew+14}" y2="{ey+9}" stroke="#000" stroke-width="0.8" marker-end="url(#ah)"/>' + tx("event *t*", ex0 + ew + 14, ey + 17.5, 6, "end"))
+X = lambda f: ex0 + f * ew
+top, bot = ey - 22, ey - 3
+S.append(f'<line x1="{ex0}" y1="{top-2}" x2="{ex0}" y2="{bot+2}" stroke="#000" stroke-width="0.7"/>' + tx("full", ex0 - 3, top + 2, 5.6, "end") + tx("empty", ex0 - 3, bot + 2, 5.6, "end"))
+S.append(f'<polyline points="{X(0)},{top} {X(0.28)},{top+1} {X(0.40)},{bot-1} {X(1.0)},{bot}" fill="none" stroke="#9A9A9A" stroke-width="1.4" stroke-dasharray="3 2"/>')
+S.append(f'<polyline points="{X(0)},{top} {X(0.28)},{top+1} {X(0.52)},{top+5} {X(0.72)},{top+7} {X(0.93)},{top+11}" fill="none" stroke="{COL["g"][1]}" stroke-width="1.5"/>')
+S.append(tx("HPP keeps capacity", X(0.62), top + 2.5, 6.2, "start", fill="#3E7A2C")); S.append(tx("unpaced monitor spends it in the burst", X(0.45), bot - 5, 6.2, "start", fill="#6E6E6E"))
+S.append(f'<circle cx="{X(0.93)}" cy="{ey+4.5}" r="2.6" fill="#C0392B"/>' + tx("alarm", X(0.93), ey + 17.5, 6.0, fill="#9B2C20"))
 # note box
 S.append(f'<rect x="10" y="150" width="0" height="0"/>')
-svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 165" width="504pt" height="165pt" font-family="Arial, Helvetica, sans-serif">{"".join(S)}</svg>'
-open("fig_method.html", "w").write(f'<!doctype html><html><head><meta charset="utf-8"><style>@page{{size:504pt 165pt;margin:0}}html,body{{margin:0;padding:0;background:#fff}}svg{{display:block}}</style></head><body>{svg}</body></html>')
+svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 220" width="504pt" height="220pt" font-family="Arial, Helvetica, sans-serif">{"".join(S)}</svg>'
+open("fig_method.html", "w").write(f'<!doctype html><html><head><meta charset="utf-8"><style>@page{{size:504pt 220pt;margin:0}}html,body{{margin:0;padding:0;background:#fff}}svg{{display:block}}</style></head><body>{svg}</body></html>')
