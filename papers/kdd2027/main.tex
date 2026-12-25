@@ -355,6 +355,7 @@ C & outcome-dependent & 20\% & 1.45 & 4.60 & stress\\
 \end{table}
 
 \section{Pseudocode of horizon-paced pausing}\label{sec:app-alg}
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{fig_method.pdf}\caption{Horizon-paced pausing. (a) Each event passes the pacing rate, the evidence pause and the budget test before a label is bought; purchases wait $d_t$ events, then feed the SR e-process and the pause statistic. (b) A benign burst raises the demand estimate $m_t$ and lowers the rate $q_t$. (c) Benign evidence pushes $S_t$ below zero and switches acquisition off. (d) Spend is booked at purchase and the e-process reads labels at reveal. Panels (b) and (c) are schematic.}\label{fig:method}\end{figure*}
 \begin{figure}[h]\small\centering\fbox{\parbox{0.94\columnwidth}{%
 \textbf{Input:} budget $B$, horizon $n$, validation events (disagreement $A$, tariff $P$), largest tariff $\pi_{\max}$, constants $h=0.03$, $b=0.002$, scale $20$, $q_{\min}=0.02$, window $400$.\\
 \textbf{Init:} $S\gets0$; $R\gets B$; $m\gets$ mean of $A_sP_s$ over the last 400 validation events (a window of 400 values).\\
