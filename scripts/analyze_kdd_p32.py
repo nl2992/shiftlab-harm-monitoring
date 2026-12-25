@@ -34,7 +34,9 @@ for fam in "AC":
     ok[(fam, "S2")] = lo is not None and lo[0] < 0 and lo[1] < 0.05
     ok[(fam, "S4")] = (fam, ">2") in rr and rr[(fam, ">2")][1][1] > 0 and rr[(fam, ">2")][0][1] > 0
     n_hi = 0 if hi is None else hi[3]; print(f"{fam}: S1 {ok[(fam,'S1')]} (above-2 pairs {n_hi}{' UNDERPOWERED' if n_hi < 1500 else ''}) S2 {ok[(fam,'S2')]} S4 {ok[(fam,'S4')]}")
-cell = CONST.groupby(["family", "budget", "benign_len", "mean"]).apply(lambda g: pd.Series(dict(ratio=g.ratio.mean(), diff=pair(g, "hpp", "fixed_reserve").mean())), include_groups=False).reset_index()
+pp = CONST.pivot_table(index=["family", "budget", "benign_len", "mean", "rep"], columns="arm", values="detected"); pp["diff"] = pp.hpp - pp.fixed_reserve
+rt = CONST[CONST.arm == "hpp"].groupby(["family", "budget", "benign_len", "mean", "rep"]).ratio.first()
+cell = pd.concat([pp["diff"], rt], axis=1).groupby(level=["family", "budget", "benign_len", "mean"]).mean().reset_index()
 rho = spearmanr(cell.ratio, cell["diff"])[0]; B = []
 for _ in range(10000):
     s = cell.iloc[rng.integers(0, len(cell), len(cell))]; B.append(spearmanr(s.ratio, s["diff"])[0])
