@@ -52,7 +52,7 @@ S.append(f'<polyline points="{bx},{by+bh2-6} {bx+50},{by+bh2-6} {bx+54},{by+3} {
 S.append(f'<polyline points="{bx},{by+4} {bx+50},{by+4} {bx+55},{by+bh2-3} {bx+76},{by+bh2-3} {bx+88},{by+9} {bx+bw2},{by+6}" fill="none" stroke="{COL["g"][1]}" stroke-width="1.3" stroke-dasharray="4 2"/>')
 S.append(tx("*m_t*", bx + 66, by - 6, 6.6, fill=COL["o"][1]).replace(f'fill="{COL["o"][1]}"', f'fill="#8A5410"'))
 S.append(tx("*q_t*", bx + bw2 - 12, by + 16, 6.6, fill="#3E7A2C"))
-S.append(tx("A benign burst raises *m_t*, so the", bx + bw2 / 2, by + bh2 + 19, 6.2)); S.append(tx("rate per disagreement falls and the budget lasts.", bx + bw2 / 2, by + bh2 + 26.5, 6.2))
+S.append(tx("Burst raises *m_t*, lowers *q_t*", bx + bw2 / 2, by + bh2 + 19, 6.4))
 # ---- panel c: pausing
 cx, cy = 182, 112
 S.append(axes(cx, cy, bw2, bh2, "event *t*", ""))
@@ -62,7 +62,7 @@ S.append(tx("off", cx + 68, cy + 25, 6.2))
 S.append(f'<polyline points="{cx},{cy+8} {cx+20},{cy+5} {cx+32},{cy+8} {cx+48},{cy+10} {cx+48},{cy+bh2-2} {cx+88},{cy+10} {cx+100},{cy+6} {cx+118},{cy+2} {cx+bw2},{cy+1}" fill="none" stroke="{COL["o"][1]}" stroke-width="1.3"/>')
 S.append(tx("*S_t*", cx + 12, cy - 1.5, 6.6, fill="#8A5410"))
 S.append(tx("−*h*", cx - 3, cy + bh2 - 1, 6, "end"))
-S.append(tx("Benign evidence drives *S_t* below 0; acquisition", cx + bw2 / 2, cy + bh2 + 19, 6.2)); S.append(tx("stops (about *h*/*b* = 15 events) unless harm evidence returns.", cx + bw2 / 2, cy + bh2 + 26.5, 6.2))
+S.append(tx("Benign evidence pauses acquisition", cx + bw2 / 2, cy + bh2 + 19, 6.4))
 # ---- panel d: delay timeline
 dx, dy = 352, 124
 S.append(f'<line x1="{dx}" y1="{dy+8}" x2="{dx+142}" y2="{dy+8}" stroke="#000" stroke-width="0.7"/>' + tx("event clock", dx + 142, dy + 3, 6, "end"))
@@ -73,8 +73,8 @@ S.append(f'<rect x="{dx+89}" y="{dy-2}" width="10" height="7" rx="2" fill="{COL[
 S.append(tx("reveal", dx + 94, dy + 19, 6.4))
 S.append(path(f"M{dx+34},{dy-3} Q{dx+64},{dy-18} {dx+94},{dy-3}"))
 S.append(tx("*d_t*", dx + 64, dy - 14, 6.4))
-S.append(tx("The budget is spent at purchase; the e-process", dx + 71, dy + 33, 6.2)); S.append(tx("sees labels at reveal, in event order.", dx + 71, dy + 40.5, 6.2))
+S.append(tx("Spend at purchase, evidence at reveal", dx + 71, dy + 33, 6.4))
 # note box
 S.append(f'<rect x="10" y="150" width="0" height="0"/>')
-svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 172" width="504pt" height="172pt" font-family="Arial, Helvetica, sans-serif">{"".join(S)}</svg>'
-open("fig_method.html", "w").write(f'<!doctype html><html><head><meta charset="utf-8"><style>@page{{size:504pt 172pt;margin:0}}html,body{{margin:0;padding:0;background:#fff}}svg{{display:block}}</style></head><body>{svg}</body></html>')
+svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 158" width="504pt" height="158pt" font-family="Arial, Helvetica, sans-serif">{"".join(S)}</svg>'
+open("fig_method.html", "w").write(f'<!doctype html><html><head><meta charset="utf-8"><style>@page{{size:504pt 158pt;margin:0}}html,body{{margin:0;padding:0;background:#fff}}svg{{display:block}}</style></head><body>{svg}</body></html>')
