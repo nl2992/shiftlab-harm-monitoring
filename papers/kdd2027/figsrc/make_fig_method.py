@@ -65,7 +65,7 @@ ya = y0 - 9
 S.append(path(f"M{xs[4]+bw/2},{y0} V{ya} H{xs[2]+bw/2} V{y0-1}", dash=True))
 S.append(tx("revealed increments *r_t* update *S_t*", (xs[2] + xs[4] + bw) / 2 - 2, ya - 2.5, 6.2))
 S.append(f'<rect x="{xs[4]-6}" y="{yb-1}" width="{xs[5]+bw-xs[4]+6}" height="15" rx="4" fill="#FBE4E4" stroke="#C97B7B" stroke-width="0.8"/>')
-S.append(tx("Hard cap: buy only if *R_t* ≥ π_max, so spend ≤ *B* on every path", (xs[4] - 6 + xs[5] + bw) / 2, yb + 9, 6, italic=False))
+S.append(tx("Hard cap: buy only if *R_t* ≥ π_max, so spend ≤ *B* on every path", (xs[4] - 6 + xs[5] + bw) / 2, yb + 9, 5.6, italic=False))
 # ---- panel b: pacing
 def axes(x, y, w, h, xl, yl):
     return (f'<line x1="{x}" y1="{y+h}" x2="{x+w}" y2="{y+h}" stroke="#000" stroke-width="0.7"/><line x1="{x}" y1="{y}" x2="{x}" y2="{y+h}" stroke="#000" stroke-width="0.7"/>'
@@ -101,7 +101,7 @@ S.append(tx("*d_t*", dx + 64, dy - 14, 6.4))
 S.append(tx("Spend at purchase, evidence at reveal", dx + 71, dy + 33, 6.4))
 # ---- panel e: running example
 ey, ex0, ew = 198, 30, 440
-S.append(tx("e", 3, 170, 8.5, "start", bold=True)); S.append(tx("Running example: budget left (top) along a stream with a benign burst, then a regression", 14, 170, 6.6, "start"))
+S.append(tx("e", 3, 170, 8.5, "start", bold=True)); S.append(tx("Illustration of the Fig. 1 setting: budget left along a stream with a benign burst, then a regression", 14, 170, 6.6, "start"))
 seg = [(0, 0.28, "k", ""), (0.28, 0.52, "o", "benign burst"), (0.52, 0.72, "k", ""), (0.72, 1.0, "p", "regression")]
 for a0, a1, c, lab in seg:
     S.append(f'<rect x="{ex0+a0*ew}" y="{ey}" width="{(a1-a0)*ew}" height="9" fill="{COL[c][0]}" stroke="{COL[c][1]}" stroke-width="0.8"/>')
@@ -110,9 +110,10 @@ S.append(f'<line x1="{ex0}" y1="{ey+9}" x2="{ex0+ew+14}" y2="{ey+9}" stroke="#00
 X = lambda f: ex0 + f * ew
 top, bot = ey - 22, ey - 3
 S.append(f'<line x1="{ex0}" y1="{top-2}" x2="{ex0}" y2="{bot+2}" stroke="#000" stroke-width="0.7"/>' + tx("full", ex0 - 3, top + 2, 5.6, "end") + tx("empty", ex0 - 3, bot + 2, 5.6, "end"))
-S.append(f'<polyline points="{X(0)},{top} {X(0.28)},{top+1} {X(0.40)},{bot-1} {X(1.0)},{bot}" fill="none" stroke="#9A9A9A" stroke-width="1.4" stroke-dasharray="3 2"/>')
-S.append(f'<polyline points="{X(0)},{top} {X(0.28)},{top+1} {X(0.52)},{top+5} {X(0.72)},{top+7} {X(0.93)},{top+11}" fill="none" stroke="{COL["g"][1]}" stroke-width="1.5"/>')
-S.append(tx("HPP keeps capacity", X(0.62), top + 2.5, 6.2, "start", fill="#3E7A2C")); S.append(tx("unpaced monitor spends it in the burst", X(0.45), bot - 5, 6.2, "start", fill="#6E6E6E"))
+Y = lambda f: bot - f * (bot - top)
+S.append(f'<polyline points="{X(0)},{Y(1.0)} {X(0.28)},{Y(1.0)} {X(0.40)},{Y(0.6)} {X(0.52)},{Y(0.23)} {X(0.72)},{Y(0.23)} {X(1.0)},{Y(0.2)}" fill="none" stroke="#9A9A9A" stroke-width="1.4" stroke-dasharray="3 2"/>')
+S.append(f'<polyline points="{X(0)},{Y(1.0)} {X(0.28)},{Y(1.0)} {X(0.52)},{Y(0.78)} {X(0.72)},{Y(0.73)} {X(0.93)},{Y(0.6)}" fill="none" stroke="{COL["g"][1]}" stroke-width="1.5"/>')
+S.append(tx("HPP (about 0.73 left at onset)", X(0.60), Y(0.92), 6.2, "start", fill="#3E7A2C")); S.append(tx("DE-CuSum-style pausing (about 0.23)", X(0.56), Y(0.36), 6.2, "start", fill="#6E6E6E"))
 S.append(f'<circle cx="{X(0.93)}" cy="{ey+4.5}" r="2.6" fill="#C0392B"/>' + tx("alarm", X(0.93), ey + 17.5, 6.0, fill="#9B2C20"))
 # note box
 S.append(f'<rect x="10" y="150" width="0" height="0"/>')
