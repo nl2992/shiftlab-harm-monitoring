@@ -1,0 +1,24 @@
+rows 688500 violations 0 tuned res|0.7|0.5
+
+H-T1 pooled over burst cells (len 600,1000) at budgets 5%,10%: HPP minus tuned reserve
+  family A: -0.025 [-0.056,+0.002] cells 36
+  family C: -0.039 [-0.084,+0.000] cells 36
+H-T2 all cells: A: -0.047 [-0.067,-0.029] | C: -0.066 [-0.092,-0.041]
+H-T3 vs hindsight reserve: A: -0.080 [-0.097,-0.063] | C: -0.114 [-0.137,-0.091]
+H-T4 max pre-onset alarm rate 0.0002 violations 0
+
+Secondary: by onset fraction and budget (HPP minus tuned | HPP minus DE | HPP minus hindsight)
+  onset 0.50 budget 0.05: -0.081 | -0.005 | -0.081
+  onset 0.50 budget 0.10: -0.247 | -0.022 | -0.247
+  onset 0.50 budget 0.20: -0.193 | +0.019 | -0.193
+  onset 0.75 budget 0.05: +0.018 | +0.015 | -0.086
+  onset 0.75 budget 0.10: +0.043 | +0.050 | -0.132
+  onset 0.75 budget 0.20: -0.062 | +0.033 | -0.109
+  onset 0.90 budget 0.05: +0.005 | +0.005 | -0.001
+  onset 0.90 budget 0.10: +0.006 | +0.010 | -0.016
+  onset 0.90 budget 0.20: +0.001 | +0.006 | -0.006
+  by burst length: {0: np.float64(-0.071), 600: np.float64(-0.048), 1000: np.float64(-0.052)}
+  fraction of cells x reserve settings with HPP ahead: 0.412; settings where pooled HPP minus reserve > 0: 7 of 15
+
+Gates: H-T1 False | H-T2 False | H-T3 False | H-T4 True
+PROMOTE tuned-reserve statement: False
