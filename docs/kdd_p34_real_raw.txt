@@ -1,0 +1,7 @@
+rows 119000 violations 0 tuned res|0.7|0.5
+  b=0.05 m=2: HPP-tuned +0.001 [-0.086,+0.091] n=35 | HPP-DE +0.449
+  b=0.05 m=4: HPP-tuned +0.026 [-0.055,+0.126] n=35 | HPP-DE +0.519
+  b=0.10 m=1: HPP-tuned -0.024 [-0.113,+0.060] n=35 | HPP-DE +0.035
+  b=0.10 m=2: HPP-tuned -0.056 [-0.116,-0.011] n=35 | HPP-DE +0.419
+  b=0.20 m=1: HPP-tuned -0.057 [-0.114,-0.014] n=35 | HPP-DE +0.014
+high-demand pooled HPP-tuned: -0.010 [-0.075,+0.056] n=35
